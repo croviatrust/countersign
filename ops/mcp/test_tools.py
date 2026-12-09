@@ -13,6 +13,7 @@ import re
 import tempfile
 import unittest
 import urllib.request
+from unittest.mock import Mock, patch
 from pathlib import Path
 
 
@@ -171,6 +172,25 @@ class Contracts(unittest.TestCase):
                              "params": {"protocolVersion": "2024-11-05"}})
         self.assertEqual(init["result"]["protocolVersion"], "2024-11-05")
         self.assertEqual(self.mcp.SUPPORTED_PROTOCOLS, ("2025-06-18", "2025-03-26", "2024-11-05"))
+
+    def test_operator_pin_contract(self):
+        bundle = {"seal": {}, "query": {}, "proof": {}}
+        key = "ab" * 32
+        wrapped = Mock()
+        wrapped.verify_wrapped.return_value = {"ok": True}
+        modules = {"crovia_seal": Mock(), "tacet.wrap": wrapped}
+        with patch.dict("sys.modules", modules):
+            for bad in ("", None, "z" * 64):
+                reply = self.mcp.tool_verify_seal({"seal": bundle, "expected_operator_pubkey_hex": bad})
+                self.assertIs(reply["ok"], False)
+            reply = self.mcp.tool_verify_seal({"seal": {}, "expected_operator_pubkey_hex": key})
+            self.assertIs(reply["ok"], False)
+            wrapped.verify_wrapped.assert_not_called()
+            args = {"seal": bundle, "expected_operator_pubkey_hex": key.upper()}
+            self.assertTrue(self.mcp.tool_verify_seal(args)["ok"])
+            self.assertEqual(wrapped.verify_wrapped.call_args.kwargs["expected_operator_pubkey_hex"], key)
+            wrapped.verify_wrapped.return_value = {"ok": False}
+            self.assertFalse(self.mcp.tool_verify_seal(args)["ok"])
 
     def test_verify_seal_rejects_other_hosts_without_a_fetch(self):
         before = len(self.calls)
