@@ -258,11 +258,19 @@ def tool_verify_seal(a: dict) -> dict:
         import crovia_seal  # type: ignore
     except ImportError:
         return {"ok": None, "error": "verifier not available in this process", "offline": "pip install crovia-seal && python -c 'import crovia_seal'"}
+    pin = a.get("expected_operator_pubkey_hex")
+    if "expected_operator_pubkey_hex" in a:
+        if not isinstance(pin, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", pin):
+            return {"ok": False, "error": "expected_operator_pubkey_hex requires 64 hexadecimal characters"}
+        if not all(field in obj for field in ("seal", "query", "proof")):
+            return {"ok": False, "error": "operator key pinning requires a wrapped TACET proof"}
     check_network = bool(a.get("check_anchors", False))
     if "seal" in obj and "query" in obj and "proof" in obj:
         try:
             from tacet.wrap import verify_wrapped  # type: ignore
             kwargs: dict[str, Any] = {}
+            if pin is not None:
+                kwargs["expected_operator_pubkey_hex"] = pin.lower()
             beacon = anchors = None
             try:
                 from tacet_operator import drand as drand_mod  # type: ignore
@@ -394,6 +402,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {
          "seal": {"type": ["object", "string"], "description": "The seal or wrapped proof, as a JSON object or a JSON string. Omit it when url is set."},
          "url": {"type": "string", "description": "https://croviatrust.com/ URL of a JSON seal. Any other host is rejected. Fetching it uses the network."},
+         "expected_operator_pubkey_hex": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$", "description": "Optional trusted Ed25519 operator key from an independent trust root. Applies only to wrapped TACET proofs."},
          "check_anchors": {"type": "boolean", "default": False, "description": "Default false. True checks the drand round and the Bitcoin anchors over the network. False does not."},
      }},
      "annotations": _OPEN, "_fn": tool_verify_seal},
