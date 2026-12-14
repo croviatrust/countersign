@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crovia — Silence you can verify · TACET, the public log of AI training-data disclosure</title>
-<meta name="description" content="Crovia runs TACET: every hour, a public randomness beacon opens an epoch, Crovia fetches AI model cards, runs a published predicate, commits the results to a sparse Merkle map, signs the sheet and anchors it in Bitcoin. When a lab stays silent about training data, the silence becomes a proof anyone can verify offline. LACUNA certificates. EU AI Act Article 53 observatory.">
+<meta name="description" content="Crovia runs TACET: every hour, a public randomness beacon opens an epoch, Crovia fetches AI model cards, runs a published predicate, commits the results to a sparse Merkle map, signs the sheet and anchors it in Bitcoin. When a lab stays silent about training data, the silence becomes a signed proof whose structure and signatures can be checked offline. LACUNA certificates. EU AI Act Article 53 observatory.">
 <link rel="canonical" href="https://croviatrust.com/">
 <link rel="icon" type="image/png" href="https://croviatrust.com/logo.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -96,7 +96,7 @@
   <section class="cv-hero" id="verify">
     <div class="cv-eyebrow">TACET · verifiable silence · EU AI Act Art. 53 observatory</div>
     <h1>Silence you can <em>verify.</em></h1>
-    <p class="cv-lede">Every hour, a public randomness beacon opens an epoch. Crovia fetches the model cards of the AI systems under watch, runs a <strong>published predicate</strong> over the bytes — <em>does this card name its training data?</em> — commits every answer to a sparse Merkle map, signs the sheet and anchors it in <strong>Bitcoin</strong>. When a lab stays silent, the silence stops being an opinion and becomes a <strong>proof anyone can verify offline</strong>.</p>
+    <p class="cv-lede">Every hour, a public randomness beacon opens an epoch. Crovia fetches the model cards of the AI systems under watch, runs a <strong>published predicate</strong> over the bytes — <em>does this card name its training data?</em> — commits every answer to a sparse Merkle map, signs the sheet and anchors it in <strong>Bitcoin</strong>. When a lab stays silent, the silence stops being an opinion and becomes a <strong>proof whose signatures and structure anyone can check offline</strong>.</p>
     <div class="cv-hero-cta">
       <a class="cv-btn cv-btn-primary" href="/registry/tacet/">Watch the live log</a>
       <a class="cv-btn" href="/registry/tacet/#verify">Verify a proof yourself</a>
@@ -183,7 +183,8 @@
     <div class="hx-verify">
       <ol>
         <li><strong>Read the log.</strong> Every epoch sheet, snapshot and map change is public JSON under <code>/registry/data/tacet/</code>. Start with <a href="/registry/data/tacet/latest.json">latest.json</a>.</li>
-        <li><strong>Verify a silence proof yourself.</strong> <code>pip install</code> the reference implementation, download a <code>.seal.json</code> from <a href="/registry/tacet/#proofs">proofs/</a>, run <code>tacet-operator verify</code>. It recomputes every root and checks every signature from the file, compares each drand round with the public relays and each anchor with the Bitcoin block header over the network — with no Crovia server in the loop — and names anything it could not check. <a href="/registry/tacet/#verify">Step by step →</a></li>
+        <li><strong>Verify a silence proof offline.</strong> Download a <code>.seal.json</code> from <a href="/registry/tacet/#proofs">proofs/</a> and open the <a href="/registry/seal/verify/">browser verifier</a>. Turn off network checks, check the signatures and proof structure, and compare the operator key with your trusted copy of the TACET trust root. To independently confirm the drand rounds and Bitcoin anchors, run the verification again with network checks enabled. <a href="/registry/tacet/#verify">Command-line guide →</a></li>
+        <li><strong>Reproduce the ARL pilot.</strong> The <a href="https://github.com/armanalabsai/arlcoin.io/blob/e6da123625591bf2a869ce73020f21aa9ef5a9d1/examples/partners/crovia-tacet/pilot/spec.json">pinned specification for job #9</a> links to the exact proof and trust root and records their SHA-256 digests. The <a href="https://arlcoin.io/explorer?q=ARL-9">public job record</a> shows the result on Base. The pilot ran the offline check; it did not independently verify drand or Bitcoin.</li>
         <li><strong>Re-run the predicate.</strong> The predicate is versioned and hashed into every snapshot. Fetch the same card and run it yourself; if you disagree with the verdict, the disagreement is about public code, not about Crovia.</li>
         <li><strong>Check the 2026 archive.</strong> The earlier AXIOM ledger (January–June 2026) is still public at <code>/registry/data/substrate/</code>, with its Bitcoin anchor manifest and an <a href="/proof.html">in-browser signature check</a>.</li>
       </ol>
