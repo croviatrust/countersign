@@ -6,7 +6,7 @@
     "pnx_001_fingerprints.json": "19092bcbdfa6e1a0a0ba2a0ea77ab554cac13b042659a289671d19c0b8690672",
     "pnx_002_proofs.json": "cf828477037c284952b7b3ea8290a256e7b3163073fc1d3b692ddc0542df885b",
     "pnx_003_invalid.json": "9fe265facd8df34ec11537baba8450fd5d5b3665ec223ea70d72da964abd5e82",
-    "pnx_004_sealed.json": "441009a6bf8570f0e5626ce4edbfeae27ed853561f34a4344d0f2689e28b52d7",
+    "pnx_004_sealed.json": "0e13823e320d4890fd2ed25b5dc2b7986ab41049e77d7997c3d8353e6b0c2f8d",
     "pnx_005_reach.json": "bcc8e87ea5ea6b639a6b907cb8a0092fba6acf07884cdb4cd9ea4b2e19de97a8",
     "sheets_001_chain.json": "be048cfd695201dc25c6038d216b71eec5ce27939e74fc741979a1b3d6eb7663",
     "silence_001_level1.json": "abce91189a6fb231b174f406d5e9a5dfb3605a3d5eba69b8b7e44e7f04298d26",
@@ -14,8 +14,8 @@
     "silence_003_level3.json": "dc12f566e75d98f3051152f58080d306715b0e92f684ba7b0b7210121e8dcead",
     "silence_004_before_disclosure.json": "ea6a2d93335784bea434aaa1aec73365e8dc25f1f5c20c28dedb63aeb1fb97a9",
     "snapshots_001_negative.json": "140c2d10f3fb144cec30f918c0f3d2ef2c20ebf5e8eab28db330ffa69e7b865b",
-    "wrapped_001_level3.json": "b3df92613ee82fa29b139752a5054daa8f03373dbf43fd287d55188f6bf02ab1",
-    "wrapped_002_invalid.json": "552343a176c742b4be92db3bc8583577c92772a1fb58f918607adf8ca1c7c8c2"
+    "wrapped_001_level3.json": "5923647d587995919a196a13db0f18424ab1b484081fc8264bb11617e0a300d1",
+    "wrapped_002_invalid.json": "6ed4479479446d45cd4ed33cdc12cb44bd26e39e8651b3a40527b03546584a93"
   },
   "vectors_version": "crovia.tacet.vectors.v1"
 }
