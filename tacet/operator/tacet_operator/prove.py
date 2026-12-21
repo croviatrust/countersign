@@ -122,12 +122,15 @@ class OtsChecker:
         if not self.fetch:
             self.details.append(f"{ref}: not fetched (offline); block {closed.get('block_height')} taken as claimed")
             return None
+        from .ots_fetch import fetch_anchor
+
         try:
-            req = urllib.request.Request(ref, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                data = r.read()
-        except Exception as e:  # noqa: BLE001 - unreachable proof file: unchecked, not failed
-            self.details.append(f"{ref}: not fetched ({e})")
+            data = fetch_anchor(ref, USER_AGENT)
+        except ValueError:
+            self.details.append("anchor reference or response rejected")
+            return False
+        except OSError:
+            self.details.append("anchor unavailable")
             return None
         verdict, detail = verify_sheet_anchor(data, sheet_hash_bytes, int(closed.get("block_height", -1)), self.header_source)
         self.details.append(detail)
