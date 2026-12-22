@@ -1,0 +1,31 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://croviatrust.com/registry/tacet/",
+      "service-desc": [
+        {
+          "href": "https://croviatrust.com/.well-known/tacet-openapi.yaml",
+          "type": "application/yaml"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://croviatrust.com/registry/tacet/api.md",
+          "type": "text/markdown"
+        }
+      ],
+      "service-meta": [
+        {
+          "href": "https://croviatrust.com/.well-known/tacet-api-access.json",
+          "type": "application/json"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://croviatrust.com/registry/data/tacet/latest.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

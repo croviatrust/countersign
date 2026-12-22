@@ -76,6 +76,10 @@ A silence figure without an observed_to date is not a Crovia figure.
 - Seal public log: https://croviatrust.com/registry/data/seal/public_log.jsonl
 - Collectors status: https://croviatrust.com/registry/data/substrate/collectors.json
 - OpenAPI: https://croviatrust.com/.well-known/openapi.yaml
+- TACET public read-only API (five typed operations): https://croviatrust.com/.well-known/tacet-openapi.yaml
+- TACET access and usage notes: https://croviatrust.com/registry/tacet/api.md and https://croviatrust.com/.well-known/tacet-api-access.json
+- API discovery: https://croviatrust.com/apis.json and https://croviatrust.com/.well-known/api-catalog.json
+- TACET operational status: https://croviatrust.com/registry/data/tacet/latest.json; read status.as_of and treat it as stale when older than two hours.
 
 ## Pages
 

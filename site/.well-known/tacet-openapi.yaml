@@ -1,0 +1,619 @@
+openapi: 3.1.0
+info:
+  title: Crovia TACET Public Data API
+  version: 1.0.0
+  description: Read-only, credential-free public TACET data files. This contract covers
+    only the five listed operations, not the legacy Registry, signing services, partner
+    APIs or MCP tool execution. Read the usage notes before integrating.
+  contact:
+    name: Crovia Trust
+    email: info@croviatrust.com
+    url: https://croviatrust.com
+  license:
+    name: CC BY 4.0 (public data)
+    url: https://creativecommons.org/licenses/by/4.0/
+servers:
+- url: https://croviatrust.com
+security: []
+tags:
+- name: TACET
+  description: Public status, model summaries, trust root, sheets and proof index.
+externalDocs:
+  description: Getting started, access and operational limits
+  url: https://croviatrust.com/registry/tacet/api.md
+paths:
+  /registry/data/tacet/latest.json:
+    get:
+      operationId: getTacetLatest
+      tags:
+      - TACET
+      summary: Read observation and anchoring status
+      description: Live summary. Inspect status.state, status.as_of and status.rule.
+        Treat data older than two hours as stale even if the cached status says ok.
+        This is not a cryptographic proof or uptime guarantee.
+      security: []
+      responses:
+        '200':
+          description: Public JSON document. HTTP success alone does not establish
+            freshness or cryptographic validity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Latest'
+        default:
+          description: Unexpected HTTP response. Treat the requested document as unavailable;
+            do not treat an error as evidence of silence.
+  /registry/data/tacet/targets.json:
+    get:
+      operationId: getTacetTargets
+      tags:
+      - TACET
+      summary: List observed models and last verdict
+      description: Public summary per model. The number of anchored negative epochs
+        is not a claim about surfaces outside the documented predicate.
+      security: []
+      responses:
+        '200':
+          description: Public JSON document. HTTP success alone does not establish
+            freshness or cryptographic validity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Targets'
+        default:
+          description: Unexpected HTTP response. Treat the requested document as unavailable;
+            do not treat an error as evidence of silence.
+  /registry/data/tacet/trust_root.json:
+    get:
+      operationId: getTacetTrustRoot
+      tags:
+      - TACET
+      summary: Read published verification trust root
+      description: Public operator, observer and issuer keys and protocol parameters.
+        Pin the expected trust root independently before verifying; discovery is not
+        authentication.
+      security: []
+      responses:
+        '200':
+          description: Public JSON document. HTTP success alone does not establish
+            freshness or cryptographic validity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrustRoot'
+        default:
+          description: Unexpected HTTP response. Treat the requested document as unavailable;
+            do not treat an error as evidence of silence.
+  /registry/data/tacet/sheets/{epoch}.json:
+    get:
+      operationId: getTacetSheet
+      tags:
+      - TACET
+      summary: Read an epoch sheet
+      description: Signed epoch sheet. Inspect its closure state; pending epochs do
+        not count as confirmed Bitcoin anchors. Verify signatures and chain with the
+        reference implementation.
+      security: []
+      responses:
+        '200':
+          description: Public JSON document. HTTP success alone does not establish
+            freshness or cryptographic validity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sheet'
+        default:
+          description: Unexpected HTTP response. Treat the requested document as unavailable;
+            do not treat an error as evidence of silence.
+        '404':
+          description: No document available for the requested epoch.
+      parameters:
+      - name: epoch
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 0
+        description: Non-negative epoch identifier.
+  /registry/data/tacet/proofs/index.json:
+    get:
+      operationId: getTacetProofsIndex
+      tags:
+      - TACET
+      summary: Find featured silence proofs
+      description: Returns proof URLs, hashes and observation bounds. Featured URLs
+        may be refreshed; persist exact bytes and their SHA-256 if citing a specific
+        version. Offline checks do not confirm external time anchors.
+      security: []
+      responses:
+        '200':
+          description: Public JSON document. HTTP success alone does not establish
+            freshness or cryptographic validity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProofIndex'
+        default:
+          description: Unexpected HTTP response. Treat the requested document as unavailable;
+            do not treat an error as evidence of silence.
+components:
+  schemas:
+    ObservationHealth:
+      type: object
+      properties:
+        last_observed_epoch:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        last_observed_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        age_seconds:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        run_delay_seconds:
+          type:
+          - integer
+          - 'null'
+        late_runs_24h:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+        empty_epochs_24h:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+      required:
+      - last_observed_epoch
+      - last_observed_at
+      - age_seconds
+      - run_delay_seconds
+      - late_runs_24h
+      - empty_epochs_24h
+      additionalProperties: true
+    AnchorHealth:
+      type: object
+      properties:
+        pending_epochs:
+          type: integer
+          minimum: 0
+        oldest_pending_epoch:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        oldest_pending_age_seconds:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+      required:
+      - pending_epochs
+      - oldest_pending_epoch
+      - oldest_pending_age_seconds
+      additionalProperties: true
+    Health:
+      type: object
+      properties:
+        state:
+          type: string
+          enum:
+          - ok
+          - degraded
+          - stale
+        as_of:
+          type: string
+          format: date-time
+        reasons:
+          type: array
+          items:
+            type: string
+        rule:
+          type: string
+        observation:
+          $ref: '#/components/schemas/ObservationHealth'
+        anchoring:
+          $ref: '#/components/schemas/AnchorHealth'
+      required:
+      - state
+      - as_of
+      - reasons
+      - rule
+      - observation
+      - anchoring
+      additionalProperties: true
+    LatestSheet:
+      type: object
+      properties:
+        epoch:
+          type: integer
+          minimum: 0
+        epoch_start:
+          type: string
+          format: date-time
+        epoch_end:
+          type: string
+          format: date-time
+        size:
+          type: integer
+          minimum: 0
+        snapshots:
+          type: integer
+          minimum: 0
+        negative:
+          type: integer
+          minimum: 0
+        root:
+          type: string
+          pattern: ^sha256:[0-9a-f]{64}$
+        sheet_hash:
+          type: string
+          pattern: ^sha256:[0-9a-f]{64}$
+        closed:
+          type: string
+          enum:
+          - pending
+          - bitcoin
+        block_height:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        beacon_round:
+          type: integer
+          minimum: 0
+        first_fetched_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        last_fetched_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+      required:
+      - epoch
+      - epoch_start
+      - epoch_end
+      - size
+      - snapshots
+      - negative
+      - root
+      - sheet_hash
+      - closed
+      - block_height
+      - beacon_round
+      additionalProperties: true
+    Latest:
+      type: object
+      properties:
+        latest_version:
+          type: string
+          const: crovia.tacet.latest.v1
+        map_id:
+          type: string
+          description: Identifier for the disclosed transparency map, not a secret.
+        latest_epoch:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        epochs:
+          type: integer
+          minimum: 0
+        anchored_epochs:
+          type: integer
+          minimum: 0
+        map_size:
+          type: integer
+          minimum: 0
+        snapshots_total:
+          type: integer
+          minimum: 0
+        negative_snapshots_total:
+          type: integer
+          minimum: 0
+        latest_sheet:
+          anyOf:
+          - $ref: '#/components/schemas/LatestSheet'
+          - type: 'null'
+        status:
+          $ref: '#/components/schemas/Health'
+        generated_at:
+          type: string
+          format: date-time
+      required:
+      - latest_version
+      - map_id
+      - latest_epoch
+      - epochs
+      - anchored_epochs
+      - map_size
+      - snapshots_total
+      - negative_snapshots_total
+      - latest_sheet
+      - status
+      - generated_at
+      additionalProperties: true
+    Target:
+      type: object
+      properties:
+        target_id:
+          type: string
+        observations:
+          type: integer
+          minimum: 0
+        negative:
+          type: integer
+          minimum: 0
+        negative_anchored_epochs:
+          type: integer
+          minimum: 0
+        first_seen:
+          type: string
+          format: date-time
+        last_seen:
+          type: string
+          format: date-time
+        last_result:
+          type: boolean
+        last_surface:
+          type: string
+          format: uri
+      required:
+      - target_id
+      - observations
+      - negative
+      - negative_anchored_epochs
+      - first_seen
+      - last_seen
+      - last_result
+      - last_surface
+      additionalProperties: true
+    Targets:
+      type: object
+      properties:
+        targets_version:
+          type: string
+          const: crovia.tacet.targets.v1
+        map_id:
+          type: string
+          description: Identifier for the disclosed transparency map, not a secret.
+        count:
+          type: integer
+          minimum: 0
+        targets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Target'
+        generated_at:
+          type: string
+          format: date-time
+      required:
+      - targets_version
+      - map_id
+      - count
+      - targets
+      - generated_at
+      additionalProperties: true
+    PublicIdentity:
+      type: object
+      properties:
+        id:
+          type: string
+        pubkey:
+          type: object
+          properties:
+            alg:
+              type: string
+              const: ed25519
+            key_hex:
+              type: string
+              pattern: ^[0-9a-f]{64}$
+          required:
+          - alg
+          - key_hex
+          additionalProperties: true
+      required:
+      - id
+      - pubkey
+      additionalProperties: true
+    TrustRoot:
+      type: object
+      properties:
+        trust_root_version:
+          type: string
+          const: crovia.tacet.trust_root.v1
+        map_id:
+          type: string
+          description: Identifier for the disclosed transparency map, not a secret.
+        generated_at:
+          type: string
+          format: date-time
+        genesis:
+          type: string
+          format: date-time
+        epoch_seconds:
+          type: integer
+          minimum: 1
+        operator:
+          $ref: '#/components/schemas/PublicIdentity'
+        proof_issuer:
+          $ref: '#/components/schemas/PublicIdentity'
+        observers:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicIdentity'
+        beacon:
+          type: object
+        anchor:
+          type: object
+        layout:
+          type: object
+        predicates:
+          type: array
+          items:
+            type: object
+        spec:
+          type: string
+          format: uri
+      required:
+      - trust_root_version
+      - map_id
+      - generated_at
+      - genesis
+      - epoch_seconds
+      - operator
+      - proof_issuer
+      - observers
+      - beacon
+      - anchor
+      - layout
+      - predicates
+      - spec
+      additionalProperties: true
+    Sheet:
+      type: object
+      properties:
+        sheet_version:
+          type: string
+          const: crovia.tacet.epoch.v1
+        epoch:
+          type: integer
+          minimum: 0
+        epoch_start:
+          type: string
+          format: date-time
+        epoch_end:
+          type: string
+          format: date-time
+        map_id:
+          type: string
+          description: Identifier for the disclosed transparency map, not a secret.
+        root:
+          type: string
+          pattern: ^sha256:[0-9a-f]{64}$
+        size:
+          type: integer
+          minimum: 0
+        snapshots_root:
+          type: string
+          pattern: ^sha256:[0-9a-f]{64}$
+        prev_sheet_hash:
+          anyOf:
+          - type: string
+            pattern: ^sha256:[0-9a-f]{64}$
+          - type: 'null'
+        operator:
+          $ref: '#/components/schemas/PublicIdentity'
+        opened:
+          type: object
+        closed:
+          type: object
+        signature:
+          type: object
+      required:
+      - sheet_version
+      - epoch
+      - epoch_start
+      - epoch_end
+      - map_id
+      - root
+      - size
+      - snapshots_root
+      - prev_sheet_hash
+      - operator
+      - opened
+      - closed
+      - signature
+      additionalProperties: true
+    ProofEntry:
+      type: object
+      properties:
+        target_id:
+          type: string
+        slug:
+          type: string
+        url:
+          type: string
+          format: uri
+        strength:
+          type: integer
+          minimum: 1
+          maximum: 3
+        from_epoch:
+          type: integer
+          minimum: 0
+        to_epoch:
+          type: integer
+          minimum: 0
+        observed_epochs:
+          type: integer
+          minimum: 0
+        silence_days:
+          type: string
+          pattern: ^[0-9]+(?:\.[0-9]+)?$
+          description: Decimal days represented as text; not a current-age counter.
+        observed_from:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        observed_to:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        seal_id:
+          type: string
+        bytes:
+          type: integer
+          minimum: 1
+        sha256:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+      required:
+      - target_id
+      - slug
+      - url
+      - strength
+      - from_epoch
+      - to_epoch
+      - observed_epochs
+      - silence_days
+      - observed_from
+      - observed_to
+      - seal_id
+      - bytes
+      - sha256
+      additionalProperties: true
+    ProofIndex:
+      type: object
+      properties:
+        proofs_version:
+          type: string
+          const: crovia.tacet.proofs_index.v1
+        map_id:
+          type: string
+          description: Identifier for the disclosed transparency map, not a secret.
+        generated_at:
+          type: string
+          format: date-time
+        proofs:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProofEntry'
+      required:
+      - proofs_version
+      - map_id
+      - generated_at
+      - proofs
+      additionalProperties: true

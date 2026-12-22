@@ -1,0 +1,86 @@
+{
+  "name": "Crovia Trust",
+  "description": "Public TACET data surface: dated observations, transparency status and proof discovery. This index covers the five documented TACET read operations; it is not a claim of comprehensive ecosystem availability.",
+  "url": "https://croviatrust.com/apis.json",
+  "specificationVersion": "0.20",
+  "type": "Index",
+  "tags": [
+    "Artificial Intelligence",
+    "Transparency",
+    "Public Data",
+    "Cryptographic Evidence"
+  ],
+  "apis": [
+    {
+      "name": "Crovia TACET Public Data API",
+      "description": "Public unauthenticated read-only TACET JSON documents. No registration or fees for these five operations; CC BY 4.0 data.",
+      "humanURL": "https://croviatrust.com/registry/tacet/api.md",
+      "baseURL": "https://croviatrust.com",
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://croviatrust.com/.well-known/tacet-openapi.yaml"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://croviatrust.com/registry/tacet/"
+        },
+        {
+          "type": "GettingStarted",
+          "url": "https://croviatrust.com/registry/tacet/api.md"
+        },
+        {
+          "type": "Authentication",
+          "url": "https://croviatrust.com/.well-known/tacet-api-access.json"
+        },
+        {
+          "type": "Pricing",
+          "url": "https://croviatrust.com/.well-known/tacet-api-access.json"
+        },
+        {
+          "type": "RateLimits",
+          "url": "https://croviatrust.com/.well-known/tacet-api-access.json"
+        },
+        {
+          "type": "StatusPage",
+          "url": "https://croviatrust.com/registry/data/tacet/latest.json"
+        },
+        {
+          "type": "CLI",
+          "url": "https://pypi.org/project/crovia-tacet-operator/"
+        },
+        {
+          "type": "X-ReferenceImplementation",
+          "url": "https://pypi.org/project/crovia-tacet/",
+          "description": "Python reference library for TACET verification, not an HTTP API SDK."
+        }
+      ],
+      "image": "https://croviatrust.com/og-tacet.png",
+      "aid": "croviatrust-com:tacet-public-data"
+    }
+  ],
+  "common": [
+    {
+      "type": "Website",
+      "url": "https://croviatrust.com"
+    },
+    {
+      "type": "Security",
+      "url": "https://croviatrust.com/.well-known/security.txt"
+    },
+    {
+      "type": "GitHubOrganization",
+      "url": "https://github.com/croviatrust"
+    },
+    {
+      "type": "LlmsText",
+      "url": "https://croviatrust.com/llms.txt"
+    }
+  ],
+  "maintainers": [
+    {
+      "FN": "Crovia Trust",
+      "email": "info@croviatrust.com"
+    }
+  ]
+}
