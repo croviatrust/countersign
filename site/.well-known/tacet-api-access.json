@@ -1,0 +1,50 @@
+{
+  "schema": "crovia.tacet.public-access.v1",
+  "scope": {
+    "contract": "https://croviatrust.com/.well-known/tacet-openapi.yaml",
+    "operations": [
+      "getTacetLatest",
+      "getTacetTargets",
+      "getTacetTrustRoot",
+      "getTacetSheet",
+      "getTacetProofsIndex"
+    ],
+    "methods": [
+      "GET"
+    ],
+    "public": true,
+    "authentication": "none",
+    "api_key_required": false,
+    "registration_required": false,
+    "mutation": false
+  },
+  "pricing": {
+    "read_access": "free",
+    "paid_features_in_scope": false,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Crovia Trust (https://croviatrust.com)"
+  },
+  "rate_limits": {
+    "published_enforced_quota": null,
+    "recommended_max_requests_per_second": 1,
+    "recommendation": "Cache locally; the ledger is published hourly. Honor HTTP 429 and Retry-After when supplied. This is guidance, not an SLA or guaranteed quota."
+  },
+  "availability": {
+    "status_url": "https://croviatrust.com/registry/data/tacet/latest.json",
+    "state_field": "status.state",
+    "as_of_field": "status.as_of",
+    "stale_after_seconds": 7200,
+    "guaranteed_sla": null
+  },
+  "contact": {
+    "documentation": "https://croviatrust.com/registry/tacet/api.md",
+    "security": "https://croviatrust.com/.well-known/security.txt",
+    "support": "info@croviatrust.com"
+  },
+  "limitations": [
+    "Read-only scope only. No signing, writes, billing or partner check creation.",
+    "Offline verification does not independently confirm drand or Bitcoin anchors.",
+    "No legal or compliance conclusion. Do not equate failed fetches or missing observations with silence.",
+    "No claim that legacy endpoints are available."
+  ]
+}
