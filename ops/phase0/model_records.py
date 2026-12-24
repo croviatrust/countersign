@@ -119,17 +119,28 @@ def collect_records() -> Dict[str, Dict[str, Any]]:
         tid = c.get("target_id", "")
         if not valid_target(tid):
             continue
+        collector = c.get("source_collector") or "autonomous_observer"
+        # The candidate feed can also contain live TACET rows. They are not
+        # first-generation archive observations and must not overwrite those.
+        if collector != "autonomous_observer":
+            continue
         first, last = c.get("first_seen"), c.get("last_seen")
-        if not first or not last:
+        if not isinstance(first, str) or not isinstance(last, str):
             continue
         t0, t1 = parse_ts(first), parse_ts(last)
-        observed_days = int(c.get("days_monitored") or (max(0, (t1 - t0).days) if t0 and t1 else 0))
+        if t0 is None or t1 is None:
+            continue
+        t0 = t0.replace(tzinfo=dt.timezone.utc) if t0.tzinfo is None else t0.astimezone(dt.timezone.utc)
+        t1 = t1.replace(tzinfo=dt.timezone.utc) if t1.tzinfo is None else t1.astimezone(dt.timezone.utc)
+        if t0 > t1 or t1.date() > dt.date.fromisoformat(ARCHIVE_PAUSED):
+            continue
+        observed_days = int(c.get("days_monitored") or max(0, (t1 - t0).days))
         arch = {
             "first_seen": first,
             "last_seen": last,
             "observations": int(c.get("observation_count") or 0),
             "observed_days": observed_days,
-            "collector": c.get("source_collector") or "autonomous_observer",
+            "collector": collector,
             "axiom_id": c.get("axiom_id"),
         }
         rec = records.setdefault(tid, {"target_id": tid, "live": None, "archive": None})
