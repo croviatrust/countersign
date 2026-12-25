@@ -11,6 +11,7 @@ ranks or motives; every figure carries the URL of the file it was read from.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import re
@@ -25,6 +26,7 @@ from typing import Any
 DATA = Path(os.environ.get("CROVIA_DATA", "/var/www/registry/data"))
 WEB = Path(os.environ.get("CROVIA_WEB", "/var/www/crovia"))
 SITE = "https://croviatrust.com"
+ARCHIVE_PAUSED = "2026-06-01"
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 SERVER_INFO = {"name": "crovia", "title": "Crovia — verifiable silence (TACET) and Crovia Seal", "version": "2.0.1"}
 INSTRUCTIONS = (
@@ -118,6 +120,24 @@ def _proof_for(model: str) -> dict | None:
     return None
 
 
+def _legacy_archive(archive: Any) -> dict | None:
+    """Do not label live or out-of-period rows as the frozen legacy archive."""
+    if not isinstance(archive, dict) or not archive:
+        return None
+    if (archive.get("collector") or "autonomous_observer") != "autonomous_observer":
+        return None
+    try:
+        dates = [dt.datetime.fromisoformat(archive[field].replace("Z", "+00:00"))
+                 for field in ("first_seen", "last_seen")]
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+    first, last = (d.replace(tzinfo=dt.timezone.utc) if d.tzinfo is None
+                   else d.astimezone(dt.timezone.utc) for d in dates)
+    if first > last or last.date() > dt.date.fromisoformat(ARCHIVE_PAUSED):
+        return None
+    return archive
+
+
 def tool_lookup_model(a: dict) -> dict:
     model = (a.get("model") or a.get("model_id") or "").strip()
     if not model:
@@ -129,7 +149,13 @@ def tool_lookup_model(a: dict) -> dict:
         return {"model": model, "observed": False, "meaning": "Crovia has no observation of this id; absence of a record is not a finding.",
                 "browse": f"{SITE}/m/", "source": src("model_records.json")}
     live = rec.get("live") or {}
-    arch = rec.get("archive") or {}
+    # Also guard against previously generated mixed inventories during rollout.
+    arch = _legacy_archive(rec.get("archive"))
+    if not live and not arch:
+        return {"model": key, "observed": False,
+                "meaning": "This record has no qualifying live or legacy archive observation; "
+                           "absence of qualifying evidence is not a finding.",
+                "browse": f"{SITE}/m/", "source": src("model_records.json")}
     proof = _proof_for(key)
     if live:
         if live.get("last_result") is True:
@@ -154,7 +180,7 @@ def tool_lookup_model(a: dict) -> dict:
                           "observed_epochs": proof.get("observed_epochs"), "seal_id": proof.get("seal_id"), "url": proof.get("url"),
                           "verify_in_browser": f"{SITE}/registry/seal/verify/?url={proof.get('url')}"} if proof else None,
         "archive_2026": {"observed_days": arch.get("observed_days"), "observations": arch.get("observations"), "first_seen": arch.get("first_seen"),
-                         "last_seen": arch.get("last_seen"), "collector": arch.get("collector"), "paused_since": "2026-06-01",
+                         "last_seen": arch.get("last_seen"), "collector": arch.get("collector"), "paused_since": ARCHIVE_PAUSED,
                          "meaning": "Observation-bounded: days between the first and last negative observation of the 2026 archive collector, "
                                     "with the number of checks made; the collector is paused and these figures no longer grow."} if arch else None,
         "badge": {"svg": f"{SITE}/badge/m/{key}.svg", "shields_json": f"{SITE}/badge/m/{key}.json"},

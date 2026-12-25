@@ -83,6 +83,101 @@ class Contracts(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
+    def test_legacy_archive_classification_in_lookup(self):
+        live = {"last_result": False, "negative": 3, "anchored": 2, "observations": 4,
+                "first_seen": "2026-09-19T18:00:00Z", "last_seen": "2026-12-24T18:00:00Z",
+                "surface": "hf"}
+        legacy = {"collector": "autonomous_observer", "observations": 69, "observed_days": 118,
+                  "first_seen": "2026-01-31T08:00:01Z", "last_seen": "2026-05-29T21:00:07Z"}
+        cases = [
+            ("valid historical", legacy, True),
+            ("legacy missing collector", {k: v for k, v in legacy.items() if k != "collector"}, True),
+            ("live duplicate", dict(legacy, collector="tacet", first_seen=live["first_seen"],
+                                    last_seen=live["last_seen"]), False),
+            ("post-pause date", dict(legacy, last_seen=live["last_seen"]), False),
+            ("missing date", dict(legacy, last_seen=None), False),
+            ("unknown collector", dict(legacy, collector="unknown"), False),
+            ("inverted dates", dict(legacy, first_seen="2026-06-01", last_seen="2026-05-01"), False),
+        ]
+        for label, archive, allowed in cases:
+            with self.subTest(case=label):
+                rec = {"target_id": "Qwen/Qwen3-32B", "live": live, "archive": archive}
+                with patch.object(self.mcp, "_records", return_value={"Qwen/Qwen3-32B": rec}):
+                    result = self.mcp.rpc({"jsonrpc": "2.0", "id": 9, "method": "tools/call",
+                                          "params": {"name": "lookup_model", "arguments": {"model": "Qwen/Qwen3-32B"}}})
+                out = json.loads(result["result"]["content"][0]["text"])
+                self.assertEqual(out["verdict"], "no_disclosure_found")
+                self.assertEqual(out["live"]["observations"], 4)
+                self.assertEqual(out["live"]["last_seen"], live["last_seen"])
+                if allowed:
+                    self.assertEqual(out["archive_2026"]["observations"], 69)
+                    self.assertEqual(out["archive_2026"]["paused_since"], "2026-06-01")
+                else:
+                    self.assertIsNone(out["archive_2026"])
+
+    def test_archive_only_stale_record_does_not_assert_legacy_observation(self):
+        rec = {"target_id": "old/model", "live": None, "archive": {
+            "collector": "tacet", "first_seen": "2026-09-19", "last_seen": "2026-12-24"}}
+        with patch.object(self.mcp, "_records", return_value={"old/model": rec}):
+            out = self.mcp.tool_lookup_model({"model": "old/model"})
+        self.assertIs(out.get("observed"), False)
+        self.assertNotEqual(out.get("verdict"), "archive_only")
+
+    def test_archive_only_valid_legacy_record_remains_available(self):
+        archive = {"collector": "autonomous_observer", "first_seen": "2026-01-31",
+                   "last_seen": "2026-06-01", "observations": 69, "observed_days": 118}
+        rec = {"target_id": "old/model", "live": None, "archive": archive}
+        with patch.object(self.mcp, "_records", return_value={"old/model": rec}):
+            out = self.mcp.tool_lookup_model({"model": "old/model"})
+        self.assertEqual(out["verdict"], "archive_only")
+        self.assertIsNone(out["live"])
+        self.assertEqual(out["archive_2026"]["observations"], 69)
+        self.assertEqual(out["archive_2026"]["paused_since"], "2026-06-01")
+
+    def test_generator_keeps_legacy_and_live_distinct(self):
+        module_path = Path(__file__).resolve().parents[1] / "phase0" / "model_records.py"
+        spec = importlib.util.spec_from_file_location("model_records_under_test", module_path)
+        generator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(generator)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / "data"
+            web = root / "web"
+            write(data / "tacet/targets.json", {"targets": [
+                {"target_id": "Qwen/Qwen3-32B", "observations": 4, "negative": 3,
+                 "negative_anchored_epochs": 2, "last_result": False,
+                 "first_seen": "2026-09-19T18:00:00Z", "last_seen": "2026-12-24T18:00:00Z"},
+                {"target_id": "live/model", "observations": 2, "negative": 2,
+                 "negative_anchored_epochs": 1, "last_result": False,
+                 "first_seen": "2026-09-19", "last_seen": "2026-12-24"},
+            ]})
+            legacy = {"source_collector": "autonomous_observer", "target_id": "Qwen/Qwen3-32B",
+                      "first_seen": "2026-01-31T08:00:01Z", "last_seen": "2026-05-29T21:00:07Z",
+                      "days_monitored": 118, "observation_count": 69, "axiom_id": "legacy_fixture"}
+            duplicate = dict(legacy, source_collector="tacet", first_seen="2026-09-19",
+                             last_seen="2026-12-24", observation_count=2252)
+            write(data / "substrate/lacuna_candidates.json", {"candidates": [
+                legacy, duplicate, dict(duplicate, target_id="live/model"),
+                dict(duplicate, target_id="old/model"),
+                dict(legacy, target_id="archive/model"), dict(legacy, target_id="bad/date", last_seen="2026-12-24"),
+                dict(legacy, target_id="unknown/collector", source_collector="unknown"),
+            ]})
+            with patch.object(generator, "DATA_ROOT", data), patch.object(generator, "WEB_ROOT", web):
+                records = generator.collect_records()
+                self.assertEqual(records["Qwen/Qwen3-32B"]["archive"]["observations"], 69)
+                self.assertEqual(records["Qwen/Qwen3-32B"]["live"]["observations"], 4)
+                self.assertIsNone(records["live/model"]["archive"])
+                self.assertIsNotNone(records["archive/model"]["archive"])
+                self.assertNotIn("old/model", records)
+                self.assertNotIn("bad/date", records)
+                self.assertNotIn("unknown/collector", records)
+                self.assertEqual(generator.main(), 0)
+                exported = json.loads((data / "model_records.json").read_text())
+                by_model = {r["target_id"]: r for r in exported["records"]}
+                self.assertEqual(by_model["Qwen/Qwen3-32B"]["archive"]["axiom_id"], "legacy_fixture")
+                self.assertIn("Also in the 2026 archive", (web / "m/Qwen/Qwen3-32B/index.html").read_text())
+                self.assertNotIn("Also in the 2026 archive", (web / "m/live/model/index.html").read_text())
+
     def test_unknown_term_is_an_error_and_names_the_allowed_terms(self):
         out = self.mcp.tool_explain({"term": "blockchain"})
         self.assertIn("error", out)
