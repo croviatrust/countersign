@@ -445,6 +445,122 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
      "annotations": _CLOSED, "_fn": tool_crovia_vs_causari},
 ]
+# MCP 2025-06-18 supports outputSchema over structuredContent.
+# Preserve forwarded publisher fields, nulls and existing error variants.
+# Schema metadata describes the public contract, not evidence validity.
+def _shape(properties: dict, required: tuple | None = None) -> dict:
+    return {"type": "object", "properties": properties,
+            "required": list(properties if required is None else required)}
+
+
+def _array(items: dict) -> dict:
+    return {"type": "array", "items": items}
+
+
+def _nullable(schema: dict) -> dict:
+    return {"anyOf": [schema, {"type": "null"}]}
+
+
+def _variants(*shapes: dict) -> dict:
+    return {"type": "object", "anyOf": list(shapes)}
+
+
+_STR = {"type": "string"}
+_INT = {"type": "integer"}
+_BOOL = {"type": "boolean"}
+_STR_N = _nullable(_STR)
+_INT_N = _nullable(_INT)
+_BOOL_N = _nullable(_BOOL)
+_STR_LIST = _array(_STR)
+# The verifier computes decimal strings; older public fixtures use numbers.
+_DAYS = {"type": ["string", "number", "null"],
+         "description": "Observation-bounded days; not elapsed wall-clock days."}
+_EPOCH = {"type": ["integer", "string", "null"]}
+# The index item and whole bundle are publisher-owned pass-throughs.
+_PROOF_FIELDS = {"target_id": _STR_N, "silence_days": _DAYS,
+                 "observed_from": _STR_N, "observed_to": _STR_N,
+                 "observed_epochs": _INT_N, "seal_id": _STR_N, "url": _STR_N}
+_PROOF = _shape(_PROOF_FIELDS, ("target_id", "url"))
+_LIVE = _shape({"observations": _INT_N, "negative_snapshots": _INT_N,
+                "anchored_negative_epochs": _INT_N, "first_seen": _STR_N,
+                "last_seen": _STR_N, "surface": _STR_N})
+_ARCHIVE = _shape({"observed_days": _DAYS, "observations": _INT_N,
+                   "first_seen": _STR_N, "last_seen": _STR_N, "collector": _STR_N,
+                   "paused_since": {"const": ARCHIVE_PAUSED}, "meaning": _STR})
+_LOOKUP_BASE = {"model": _STR, "meaning": _STR}
+_SEARCH_ROW = _shape({"model": _STR, "live": _BOOL, "last_result": _BOOL_N,
+                      "negative_snapshots": _INT_N, "record_url": _STR_N})
+_REPORT_FIELDS = {"week": _STR, "week_start": _STR, "week_end_exclusive": _STR,
+                  "closed_week": _BOOL, "generated_at": _STR,
+                  "epochs_week": _INT, "epochs_anchored_week": _INT,
+                  "epochs_pending_week": _INT, "observed_source": _STR,
+                  "block_range": _nullable(_array(_INT)), "snapshots_week": _INT,
+                  "negative_week": _INT, "targets_observed_week": _INT,
+                  "targets_negative_week": _INT, "proofs_total": _INT,
+                  "proofs_new_week": _INT, "top_proofs": _array(_PROOF),
+                  "totals": _shape({k: _INT for k in ("epochs", "epochs_anchored",
+                      "negative_snapshots", "snapshots", "targets", "map_size",
+                      "bitcoin_anchors_confirmed")}, ()),
+                  "first_epoch_start": _STR_N, "latest_epoch": _EPOCH,
+                  "map_id": _STR_N}
+_SEAL_BASE = {"ok": _BOOL, "seal_id": _STR_N, "issuer_id": _STR_N,
+              "errors": _STR_LIST, "warnings": _STR_LIST, "meaning": _STR}
+_OUTPUT_SCHEMAS = {
+    "crovia_status": _shape({
+        "as_of": _STR_N, "tacet": _shape({
+            "map_id": _STR_N, "epochs_closed": _INT_N, "epochs_anchored_in_bitcoin": _INT_N,
+            "models_on_map": _INT_N, "snapshots_total": _INT_N,
+            "negative_snapshots_total": _INT_N, "signed_silence_proofs": _INT,
+            "latest_epoch": _EPOCH, "live_since": _STR}),
+        "longest_verifiable_silence": _nullable(_shape({
+            "model": _STR_N, "silence_days": _DAYS, "observed_from": _STR_N,
+            "observed_to": _STR_N, "proof_url": _STR_N})),
+        "silence_report": _nullable(_shape({"week": _STR_N, "url": _STR_N, "feed": _STR})),
+        "meaning": _STR, "sources": _STR_LIST}),
+    "lookup_model": _variants(
+        _shape({**_LOOKUP_BASE, "observed": {"const": False}, "browse": _STR, "source": _STR}),
+        _shape({**_LOOKUP_BASE, "record_url": _STR_N,
+                "verdict": {"enum": ["disclosure_found", "no_disclosure_found", "pending", "archive_only"]},
+                "verdict_text": _STR, "live": _nullable(_LIVE),
+                "silence_proof": _nullable(_shape({**{k: v for k, v in _PROOF_FIELDS.items() if k != "target_id"},
+                                                  "verify_in_browser": _STR})),
+                "archive_2026": _nullable(_ARCHIVE),
+                "badge": _shape({"svg": _STR, "shields_json": _STR}),
+                "predicate": {}, "sources": _STR_LIST}),
+        _shape({"error": _STR, "candidates": _STR_LIST, "hint": _STR}, ("error",))),
+    "search_models": _shape({"query": _STR, "results": _array(_SEARCH_ROW),
+                             "count": _INT, "total_records": _INT, "returned": _INT,
+                             "matched": _INT, "catalog_total": _INT, "limit": _INT,
+                             "source": _STR}),
+    "get_silence_proof": _variants(
+        _shape({"proofs": _array(_PROOF), "source": _STR}),
+        _shape({"model": _STR, "proof": {"type": "null"}, "meaning": _STR, "all_proofs": _STR}),
+        _shape({"model": _STR, "proof": _PROOF, "bundle": _nullable({"type": "object"}),
+                "verify": _shape({"browser": _STR, "python": _STR, "mcp": _STR}), "meaning": _STR})),
+    "verify_seal": _variants(
+        _shape({"ok": _BOOL_N, "error": _STR, "kind": {"enum": ["crovia.seal.v1", "tacet_silence_proof"]},
+                "offline": _STR}, ("ok", "error")),
+        _shape({**_SEAL_BASE, "kind": {"const": "crovia.seal.v1"}}),
+        _shape({**_SEAL_BASE, "kind": {"const": "tacet_silence_proof"}, "seal_ok": _BOOL,
+                "strength_verified": _INT, "silence": {"type": "object"},
+                "network_checks": _BOOL, "beacon": _STR_LIST, "anchors": _STR_LIST},
+               ("ok", "kind", "network_checks", "meaning"))),
+    "silence_report": _variants(
+        _shape({**_REPORT_FIELDS, "latest": _STR_N, "url": _STR_N, "feed": _STR, "index": _STR},
+               ("feed", "index")),
+        _shape({**_REPORT_FIELDS, "url": _STR, "card": _STR}, ("url", "card")),
+        _shape({"error": _STR, "index": _STR}, ("error",))),
+    "explain": _variants(
+        _shape({"terms": {"type": "object", "additionalProperties": _STR}}),
+        _shape({"term": _STR, "definition": _STR}),
+        _shape({"error": _STR, "allowed_terms": _STR_LIST})),
+    "crovia_vs_causari": _shape({"crovia": _shape({"url": _STR, "is": _STR}),
+                                "causari": _shape({"url": _STR, "is": _STR}), "shared": _STR}),
+}
+for tool in TOOLS:
+    tool["outputSchema"] = _OUTPUT_SCHEMAS[tool["name"]]
+
+
 TOOL_BY_NAME = {t["name"]: t for t in TOOLS}
 
 RESOURCES = [
@@ -459,7 +575,7 @@ RESOURCE_BY_URI = {r["uri"]: r for r in RESOURCES}
 
 # ---------------------------------------------------------------------------- JSON-RPC
 
-def rpc(req: dict) -> dict | None:
+def rpc(req: dict, protocol_version: str = SUPPORTED_PROTOCOLS[0]) -> dict | None:
     mid, method, params = req.get("id"), req.get("method"), req.get("params") or {}
     if method == "initialize":
         want = params.get("protocolVersion")
@@ -472,6 +588,8 @@ def rpc(req: dict) -> dict | None:
         return {"jsonrpc": "2.0", "id": mid, "result": {}}
     if method == "tools/list":
         shown = ("name", "title", "description", "inputSchema", "annotations")
+        if protocol_version == "2025-06-18":
+            shown += ("outputSchema",)
         return {"jsonrpc": "2.0", "id": mid, "result": {"tools": [{k: t[k] for k in shown} for t in TOOLS]}}
     if method == "tools/call":
         tool = TOOL_BY_NAME.get(params.get("name"))
@@ -541,7 +659,11 @@ class Handler(BaseHTTPRequestHandler):
             self._send(400, b'{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"parse error"}}')
             return
         batch = isinstance(req, list)
-        responses = [r for r in (rpc(x) for x in (req if batch else [req])) if r is not None]
+        # No session state: only advertise the new schema to clients using the
+        # negotiated 2025-06-18 protocol header. Headerless clients retain their
+        # prior response/metadata shape (transport fallback: 2025-03-26).
+        protocol = self.headers.get("MCP-Protocol-Version", "2025-03-26")
+        responses = [r for r in (rpc(x, protocol) for x in (req if batch else [req])) if r is not None]
         if not responses:
             self.send_response(202); self._cors(); self.end_headers()
             return
