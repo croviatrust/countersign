@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.croviatrust/crovia",
-  "title": "Crovia — verifiable silence (TACET) and Crovia Seal",
-  "description": "Signed, Bitcoin-anchored observations of AI training-data disclosure; verifies silence proofs, seals",
+  "title": "Crovia Trust - TACET AI disclosure evidence",
+  "description": "Public AI training-data transparency log, signed observations, silence proofs and Seal verification.",
   "version": "2.0.1",
   "websiteUrl": "https://croviatrust.com/",
   "repository": {
@@ -53,7 +53,38 @@
       ],
       "auth": "none",
       "data_license": "CC-BY-4.0",
-      "docs": "https://croviatrust.com/llms.txt"
+      "docs": "https://croviatrust.com/llms.txt",
+      "com.croviatrust": {
+        "publisher": "Crovia Trust",
+        "topics": [
+          "AI transparency",
+          "AI training-data disclosure",
+          "verifiable evidence",
+          "cryptographic receipts"
+        ],
+        "docs": {
+          "human": "https://croviatrust.com/registry/tacet/",
+          "machine": "https://croviatrust.com/llms.txt",
+          "specification": "https://croviatrust.com/registry/tacet/spec/"
+        },
+        "public_data": {
+          "status": "https://croviatrust.com/registry/data/tacet/latest.json",
+          "targets": "https://croviatrust.com/registry/data/tacet/targets.json",
+          "proofs": "https://croviatrust.com/registry/data/tacet/proofs/index.json",
+          "trust_root": "https://croviatrust.com/registry/data/tacet/trust_root.json",
+          "license": "CC-BY-4.0"
+        },
+        "verification": {
+          "guide": "https://croviatrust.com/registry/seal/verify/",
+          "scope": "Offline verification checks signatures and proof structure against a trusted root; external anchor confirmation is separate."
+        },
+        "limitations": "Observations concern named public model surfaces and observed epochs only; not a compliance determination or a provider rating.",
+        "related_product": {
+          "name": "Causari by Crovia Trust",
+          "website": "https://causari.dev",
+          "mcp_name": "io.github.croviatrust/causari"
+        }
+      }
     }
   }
 }
