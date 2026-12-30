@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://croviatrust.com/registry/lacuna/">
 <meta property="og:image" content="https://croviatrust.com/og-card.png?v=20260919">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
-<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230b">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   .lc-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
@@ -103,7 +103,7 @@
     <div><h2>Recorded LACUNA candidates</h2><p class="lc-note" style="margin-top:6px">Models in the retrieved TACET summary with at least one <span class="lc-pill neg">absent</span> observation. <b style="color:var(--text)">Anchored hours</b> are the ones that count toward silence; the rest are waiting for their Bitcoin confirmation. The table reflects the last recorded predicate result, not a live check of the model.</p></div>
     <div class="lc-filter"><input id="q" type="search" placeholder="filter · org/model" aria-label="filter models"><span class="meta" id="meta"></span></div>
   </div>
-  <div id="tbl"><div class="lc-empty">Loading…</div></div>
+  <div id="tbl" role="region" tabindex="0" aria-label="LACUNA candidate table, scroll horizontally if needed"><div class="lc-empty">Loading…</div></div>
   <p class="lc-note" id="foot-note"></p>
 
   <div class="lc-head" style="margin-top:56px"><div><h2>A signed certificate for a specific window</h2><p class="lc-note" style="margin-top:6px;max-width:760px">For a regulator submission, litigation hold, M&amp;A diligence or a newsroom fact-check: the TACET proof for the model and window you name, wrapped in a Seal we sign, with the predicate source, available archived surface copies, and an explanatory PDF that explains exactly what is and is not being asserted.</p></div></div>
@@ -128,7 +128,7 @@
   </div>
 </footer>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230c" defer></script>
 <script>
 (function(){
   var B='/registry/data/tacet/';

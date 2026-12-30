@@ -248,7 +248,7 @@ HEAD_TPL = Template("""<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="$site/og-card.png?v=20260919">
 <link rel="stylesheet" href="$site/assets/crovia.css?v=20260919c">
-<link rel="stylesheet" href="$site/assets/crovia-proof-first.css?v=20261230b">
+<link rel="stylesheet" href="$site/assets/crovia-proof-first.css?v=20261230c">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">$jsonld</script>
 <style>

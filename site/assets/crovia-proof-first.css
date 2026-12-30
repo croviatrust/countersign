@@ -55,3 +55,47 @@
 .cv-phase-two :is(.mr-hero,.rp-hero) h1{font:650 clamp(32px,5vw,64px)/1.07 var(--sans,system-ui);letter-spacing:-.05em;max-width:23ch;overflow-wrap:anywhere}
 .cv-phase-two :is(.mr-lead,.rp-lead){font-size:clamp(16px,1.5vw,19px);color:#cad7c9;line-height:1.6}
 @media(max-width:600px){.cv-phase-two :is(.mr-grid,.rp-grid){grid-template-columns:minmax(0,1fr)}.cv-phase-two :is(.mr-kv,table.rp){display:block;max-width:100%;overflow-x:auto}.cv-phase-two :is(.mr-wrap,.rp-wrap){padding-left:16px;padding-right:16px}}
+
+/* Review polish: content remains accessible; wide data scrolls locally, never the entire page. */
+.cv-proof-first .cv-sec-head{flex-wrap:wrap;gap:12px 24px;min-width:0}
+.cv-proof-first .cv-sec-head h2{min-width:0;overflow-wrap:anywhere}
+.cv-proof-first .cv-sec-head .cv-sec-meta{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.55}
+.cv-proof-first :is(.sp-cols,.sp-grid,.sp-toc,.sp-doc,.sp-wrap,.sp-strip,.tc-proof,.tc-grid2,.lc-grid)>*{min-width:0;max-width:100%}
+.cv-proof-first .sp-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.cv-proof-first :is(.sp-doc,.sp-toc,.sp-card,.sp-wrap){min-width:0;max-width:100%;overflow-wrap:anywhere}
+.cv-proof-first .sp-part{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+.cv-proof-first .sp-doc :is(pre,table){max-width:100%}
+.cv-proof-first .sp-doc pre{overflow-x:auto;min-width:0}
+.cv-proof-first .sp-doc code{overflow-wrap:anywhere;white-space:normal}
+.cv-proof-first .sp-doc pre code{white-space:pre;overflow-wrap:normal}
+.cv-proof-first .cv-table-scroll,.cv-proof-first #tbl,.cv-proof-first #latest-table{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-color:#719382 #10241d}
+.cv-proof-first .cv-table-scroll{margin:14px 0}
+.cv-proof-first .cv-table-scroll>table{margin:0;max-width:none}
+.cv-proof-first #tbl>.lc-table{display:table;min-width:620px;max-width:none}
+.cv-proof-first #latest-table>.tc-table{min-width:620px}
+.cv-proof-first .tc-proof{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,.9fr) minmax(0,auto)}
+.cv-proof-first .tc-proof :is(.t,.d,small,.mono,a){overflow-wrap:anywhere;white-space:normal}
+.cv-proof-first .tc-proof a.tc-btn{max-width:100%}
+.cv-proof-first .cv-ecosystem{max-width:1130px}
+.cv-ecosystem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cv-ecosystem-card{display:flex;flex-direction:column;min-width:0;gap:12px;padding:20px;border:1px solid #557565;border-radius:4px;background:#10241d;color:#f5f3e8;text-decoration:none}
+.cv-ecosystem-card:hover{border-color:#a9f3cb;background:#193027}
+.cv-ecosystem-card .cv-tool-k{font:600 11px/1.5 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#a9f3cb}
+.cv-ecosystem-card h3{margin:0;font:650 clamp(18px,2vw,24px)/1.2 var(--sans,system-ui);letter-spacing:-.03em;color:#f5f3e8}
+.cv-ecosystem-card p{margin:0;font:400 15px/1.6 var(--sans,system-ui);color:#cad7c9;overflow-wrap:anywhere}
+.cv-ecosystem-card .cv-tool-open{margin-top:auto;color:#a9f3cb;font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.cv-evidence-boundary{color:#cad7c9;font:500 14px/1.6 var(--sans,system-ui);margin:12px 0 0}
+@media (max-width:1000px){.cv-ecosystem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.cv-proof-first .sp-cols{grid-template-columns:minmax(0,1fr)}.cv-proof-first .sp-doc{padding:24px 18px}.cv-proof-first .cv-table-scroll>table{min-width:540px}.cv-proof-first .sp-toc a{overflow-wrap:anywhere}}
+@media (max-width:820px){.cv-proof-first .tc-proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cv-proof-first .cv-main{padding:36px 16px 54px}.cv-proof-first .cv-main>section{margin-bottom:58px}.cv-proof-first .cv-sec-head{margin-bottom:22px;padding-bottom:14px;gap:8px}.cv-proof-first .cv-evidence-grid{gap:20px}.cv-proof-first .cv-hero-cta .cv-btn{min-height:44px;justify-content:center}.cv-proof-first .cv-hero-cta{gap:10px}.cv-proof-first .sp-wrap{padding-left:16px;padding-right:16px}.cv-proof-first .sp-doc{padding:20px 14px}.cv-ecosystem-grid{grid-template-columns:minmax(0,1fr)}.cv-ecosystem-card{padding:18px}.cv-proof-first .tc-proof{grid-template-columns:minmax(0,1fr)}.cv-proof-first .cv-nav-burger{min-width:44px;min-height:44px}}
+
+/* Long identifiers remain legible on narrow viewports. */
+.cv-proof-first :is(.mr-wrap,.mr-card,.wp){min-width:0;max-width:100%;overflow-wrap:anywhere}
+.cv-proof-first :is(.mr-card,.wp) code{overflow-wrap:anywhere;white-space:normal}
+.cv-proof-first :is(.mr-card,.wp) pre code{white-space:pre;overflow-wrap:normal}
+.cv-proof-first :is(.mr-card,.wp) :is(img,svg){max-width:100%;height:auto}
+.cv-proof-first .wp pre{max-width:100%;overflow-x:auto}
+.cv-proof-first .modes{flex-wrap:wrap;min-width:0;max-width:100%}
+.cv-proof-first .cv-table-scroll>.tlog-table{min-width:650px}
+@media (max-width:600px){.cv-proof-first .wp{padding-left:16px;padding-right:16px}.cv-proof-first .modes{gap:4px}.cv-proof-first .modes button{min-width:0;max-width:100%}}

@@ -81,7 +81,7 @@
   .tc-notclaim .tc-card h4{font:600 14px var(--sans);margin-bottom:6px}
   .tc-notclaim .tc-card p{font-size:13px;color:var(--text-soft)}
 </style>
-<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230b">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 </head>
 <body class="cv-proof-first">
 <nav class="cv-topbar">
@@ -134,7 +134,7 @@
       <div><h2>The latest epoch, as observed</h2><p class="sub">Negative snapshots first. <span class="tc-pill neg">absent</span> means the predicate found no training-data disclosure in the bytes fetched; <span class="tc-pill pos">present</span> means it did. Unreachable surfaces produce no row at all.</p></div>
       <div class="meta" id="latest-meta"></div>
     </div>
-    <div id="latest-table"><div class="tc-empty">loading snapshots…</div></div>
+    <div id="latest-table" role="region" tabindex="0" aria-label="Latest observations, scroll horizontally if needed"><div class="tc-empty">loading snapshots…</div></div>
     <p class="tc-foot-note">Predicate 1.0.0 accepts a disclosure that is thin (a <span class="mono">datasets:</span> tag, a paragraph under a training-data heading). TACET records absence; it does not grade quality. Quantities alone ("trained on 15T tokens") are not a disclosure of provenance.</p>
   </section>
 
@@ -159,7 +159,7 @@ tacet-operator verify <span class="a" id="v-slug2">mistralai__Mistral-7B-v0.1</s
   --operator-pubkey <span id="v-opkey">…</span></div>
       <div class="tc-card">
         <h3 style="font:600 15px var(--sans);margin-bottom:10px">Trust root</h3>
-        <table class="tc-table" id="trust-table"><tbody>
+        <div class="cv-table-scroll" role="region" tabindex="0" aria-label="TACET trust keys, scroll horizontally if needed"><table class="tc-table" id="trust-table"><tbody>
           <tr><td>map</td><td class="mono">urn:crovia:tacet:map:disclosure</td></tr>
           <tr><td>genesis</td><td class="mono" id="t-genesis">—</td></tr>
           <tr><td>operator key</td><td class="mono" id="t-op">—</td></tr>
@@ -167,7 +167,7 @@ tacet-operator verify <span class="a" id="v-slug2">mistralai__Mistral-7B-v0.1</s
           <tr><td>proof issuer</td><td class="mono" id="t-iss">—</td></tr>
           <tr><td>beacon</td><td class="mono" id="t-beacon">drand · 8990e7… · 30 s</td></tr>
           <tr><td>anchor</td><td class="mono">OpenTimestamps → Bitcoin</td></tr>
-        </tbody></table>
+        </tbody></table></div>
         <p class="tc-small" style="margin-top:12px">Pin these keys. Everything under <a href="/registry/data/tacet/" class="mono">/registry/data/tacet/</a> is CC-BY-4.0 and fetchable directly; <a href="/registry/data/tacet/trust_root.json" class="mono">trust_root.json</a> is the only file you need to trust once.</p>
       </div>
     </div>
@@ -212,7 +212,7 @@ tacet-operator verify <span class="a" id="v-slug2">mistralai__Mistral-7B-v0.1</s
   </div>
 </footer>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a"></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230c"></script>
 <script>
 (function(){
   var B='/registry/data/tacet/';

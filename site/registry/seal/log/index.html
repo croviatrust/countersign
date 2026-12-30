@@ -7,7 +7,7 @@
 <meta name="description" content="Public append-only log of Crovia Seal receipts. Download the chain, verify offline, prove a seal was issued — or was not.">
 <link rel="icon" type="image/png" href="https://croviatrust.com/logo.png">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
-<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230b">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   .tlog-pill{display:inline-flex;padding:6px 14px;border:1px solid rgba(168,123,250,.35);background:rgba(168,123,250,.08);color:#c4b5fd;font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;border-radius:999px;margin-bottom:20px}
@@ -95,10 +95,10 @@
     <span class="cv-sec-meta">newest first · click seal id to verify</span>
   </div>
 
-  <table class="tlog-table">
+  <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Receipt log table 1, scroll horizontally if needed"><table class="tlog-table">
     <thead><tr><th>#</th><th>Seal ID</th><th>Issuer</th><th>Generator</th><th>Modality</th><th>Emitted</th></tr></thead>
     <tbody id="tbody"><tr><td colspan="6" style="color:var(--text-faint)">Loading…</td></tr></tbody>
-  </table>
+  </table></div>
 
   <div class="tlog-issuers" id="issuers"></div>
 
@@ -120,7 +120,7 @@
   </div>
 </footer>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a"></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230c"></script>
 <script>
 (function(){
   var LOG = '/registry/data/seal/public_log.jsonl';

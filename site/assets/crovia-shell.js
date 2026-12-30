@@ -146,7 +146,16 @@
         return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
       });
     }
-    function onKey(e) { if (e.key === "Escape") close(); }
+    function onKey(e) {
+      if (!back || !back.classList.contains("is-on")) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key !== "Tab") return;
+      var items = Array.from(card.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){return el.getClientRects().length > 0;});
+      if (!items.length) { e.preventDefault(); card.focus(); return; }
+      var first=items[0],last=items[items.length-1],active=document.activeElement;
+      if (e.shiftKey && (active===first || !card.contains(active))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (active===last || !card.contains(active))) { e.preventDefault(); first.focus(); }
+    }
     function ensure() {
       if (back) return;
       back = document.createElement("div");
@@ -155,6 +164,8 @@
       card.className = "cv-proof";
       card.setAttribute("role", "dialog");
       card.setAttribute("aria-modal", "true");
+      card.setAttribute("aria-labelledby", "cv-proof-dialog-title");
+      card.setAttribute("tabindex", "-1");
       back.appendChild(card);
       document.body.appendChild(back);
       back.addEventListener("click", function (e) { if (e.target === back) close(); });
@@ -182,7 +193,7 @@
       }).join("");
       card.innerHTML =
         '<div class="cv-proof-head"><div><div class="cv-proof-eyebrow">Cryptographic proof</div>' +
-        '<div class="cv-proof-title">' + esc(data.title || "Signed observation") + '</div>' +
+        '<div class="cv-proof-title" id="cv-proof-dialog-title">' + esc(data.title || "Signed observation") + '</div>' +
         (data.subtitle ? '<div class="cv-proof-sub">' + esc(data.subtitle) + '</div>' : "") + '</div>' +
         '<button class="cv-proof-x" data-proof-close aria-label="Close">&times;</button></div>' +
         '<div class="cv-proof-rows">' + rows + '</div>' +
@@ -246,6 +257,7 @@
       '<button class="cv-nav-more-btn" data-cv-more aria-expanded="false">More' +
       '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4.5l3 3 3-3"/></svg></button>' +
       '<div class="cv-nav-dropdown">' +
+      '<a href="https://croviatrust.com/#ecosystem">Crovia ecosystem</a>' +
       '<a href="/m/">Model records</a>' +
       '<a href="/report/">Silence Report</a>' +
       '<a href="/registry/explore/">Evidence Explorer</a>' +

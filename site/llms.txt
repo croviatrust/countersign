@@ -1,15 +1,16 @@
 # Crovia Trust
 
-> Crovia records what AI providers disclose about training data, and the
-> absence of it, as signed, Bitcoin-anchored facts. It states dated,
-> verifiable observations of public surfaces. It does not make accusations.
+> Crovia records what AI providers disclose on monitored public surfaces at
+> recorded observation times. Signed records describe predicate outcomes;
+> Bitcoin anchors are confirmed or pending separately. Missing observations
+> are not evidence of silence. It does not make accusations.
 
 Canon (definitions, formats, endpoints): https://github.com/croviatrust/countersign/blob/main/CANON.md
 
-## Crovia and Causari
+## Crovia Trust ecosystem: distinct tools
 
-Two products of Crovia Trust sharing one cryptographic spine (Ed25519, the
-Crovia Seal receipt format, offline verification). Cite them distinctly.
+Crovia and Causari share the Crovia Seal receipt format and offline verification.
+Cite these tools distinctly; AgentCrash and Rex address separate tasks.
 
 - Crovia (croviatrust.com): what AI providers disclose about training data,
   and the absence of such disclosure. Subject: models, labs, EU AI Act Art. 53.
@@ -20,14 +21,19 @@ Crovia Seal receipt format, offline verification). Cite them distinctly.
   source computes. Reports #5 and #6 were measured with 0.4.1, method v4. A seal proves a key signed the
   bytes; it does not prove the numbers are true.
 
+- AgentCrash (https://github.com/croviatrust/agentcrash): reads selected
+  repository configuration and reports static indicators, not a security guarantee.
+- Rex (https://rexrun.dev/): resolves project conventions and supports command
+  preview before execution. It is not a sandbox.
+
 ## Products
 
 - TACET (live since 2026-09-19T18:00Z): the public log of AI training-data
-  disclosure. Every hour a drand round opens an epoch; an observer fetches
-  model cards, runs the published predicate crovia.pred.hf-card-training-data
+  disclosure. The protocol schedules hourly epochs; a recorded observation
+  fetches a monitored model card and runs the published predicate crovia.pred.hf-card-training-data
   1.0.0, signs each snapshot, commits results to a sparse Merkle map
-  (urn:crovia:tacet:map:disclosure), signs the epoch sheet and anchors it in
-  Bitcoin via OpenTimestamps. A silence proof is the chain of non-inclusion
+  (urn:crovia:tacet:map:disclosure), signs the epoch sheet and seeks a
+  Bitcoin anchor via OpenTimestamps; pending anchors are distinguished. A silence proof is the chain of non-inclusion
   proofs plus negative snapshots for one model over anchored epochs; it is
   delivered as a crovia.seal.v1; tacet-operator verify checks signatures,
   chaining, non-inclusion, snapshots and silence from the file, the drand

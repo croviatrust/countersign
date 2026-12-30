@@ -7,7 +7,7 @@
     <meta name="description" content="Technical whitepaper v2: From cryptographic observation to behavioral attribution. A six-layer evidence stack for AI training data transparency. Ed25519, Merkle trees, Bitcoin timestamping, game-theoretic incentives.">
     <link rel="icon" type="image/png" href="/logo.png">
     <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
-<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230b">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -222,13 +222,13 @@
 
     <p>The EU AI Act mandates training data transparency starting 2026. The US has proposed similar legislation. Japan, Canada, Australia, and others are drafting frameworks. But <strong>no infrastructure exists</strong> to verify compliance with any of them.</p>
 
-    <table>
+    <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Archived whitepaper table 1, scroll horizontally if needed"><table>
         <tr><th>Challenge</th><th>Impact</th></tr>
         <tr><td>No training receipts</td><td>$50B+ content at risk of unauthorized use</td></tr>
         <tr><td>Unverifiable opt-outs</td><td>GDPR fines up to 4% of global revenue</td></tr>
         <tr><td>No settlement mechanism</td><td>Creators receive $0 from AI training</td></tr>
         <tr><td>Undetectable data usage</td><td>No forensic tools for regulators or rights holders</td></tr>
-    </table>
+    </table></div>
 
     <p>The gap is not political will. The gap is <strong>infrastructure</strong>. Crovia builds that infrastructure.</p>
 
@@ -289,14 +289,14 @@
     <h3>Crovia Evidence Protocol (CEP) <span class="badge badge-live">LIVE</span></h3>
     <p>Evidence capsules that package multiple proof types into a single, verifiable bundle. A CEP capsule can contain TPA proofs, DDF fingerprints, compliance maps, and forensic results — all anchored to a common Merkle root.</p>
 
-    <table>
+    <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Archived whitepaper table 2, scroll horizontally if needed"><table>
         <tr><th>Cryptographic Primitive</th><th>Algorithm</th><th>Standard</th></tr>
         <tr><td>Hashing</td><td>SHA-256, BLAKE3</td><td>FIPS 180-4</td></tr>
         <tr><td>Signatures</td><td>Ed25519</td><td>RFC 8032</td></tr>
         <tr><td>Timestamps</td><td>RFC 3161</td><td>ITU-T X.509</td></tr>
         <tr><td>Merkle Trees</td><td>SHA-256</td><td>Bitcoin standard</td></tr>
         <tr><td>Commitments</td><td>Pedersen (BN254)</td><td>zkSNARK-compatible</td></tr>
-    </table>
+    </table></div>
 
     <!-- ============================================================ -->
     <h2 id="intelligence">6. Layer 2 — Intelligence</h2>
@@ -385,13 +385,13 @@
 
     <p>When both GDNA (structural ancestry) and CDS (behavioral advantage) point to the same conclusion, the combined evidence is substantially stronger than either alone:</p>
 
-    <table>
+    <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Archived whitepaper table 3, scroll horizontally if needed"><table>
         <tr><th>GDNA</th><th>CDS</th><th>Combined Verdict</th><th>Strength</th></tr>
         <tr><td style="color:var(--green)">Positive</td><td style="color:var(--green)">Positive</td><td>Converging Evidence</td><td style="color:var(--green)">Strong</td></tr>
         <tr><td style="color:var(--green)">Positive</td><td>Negative</td><td>Structural Only</td><td style="color:var(--yellow)">Moderate</td></tr>
         <tr><td>Negative</td><td style="color:var(--green)">Positive</td><td>Behavioral Only</td><td style="color:var(--yellow)">Moderate</td></tr>
         <tr><td>Negative</td><td>Negative</td><td>No Evidence</td><td style="color:var(--muted)">None</td></tr>
-    </table>
+    </table></div>
 
     <h3>NEC#1 Integration</h3>
     <p>CDS scores feed directly into NEC#1 (data provenance) compliance assessment. A strong CDS signal on an undisclosed dataset increases the NEC#1 severity modifier — the compliance gap becomes not just "they didn't say" but "we have behavioral evidence they should have said."</p>
@@ -422,7 +422,7 @@
 
     <p>Current system state as of March 2026:</p>
 
-    <table>
+    <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Archived whitepaper table 4, scroll horizontally if needed"><table>
         <tr><th>Component</th><th>Status</th><th>Volume</th></tr>
         <tr><td>Observer</td><td><span class="badge badge-live">LIVE</span></td><td>3,500+ unique targets, 500 observations/day</td></tr>
         <tr><td>TPA Chain</td><td><span class="badge badge-live">LIVE</span></td><td>6,800+ models, chain height 12,500+</td></tr>
@@ -434,7 +434,7 @@
         <tr><td>Model Sonar</td><td><span class="badge badge-live">LIVE</span></td><td>16+ models × 5 domains</td></tr>
         <tr><td>GDNA Agent</td><td><span class="badge badge-live">LIVE</span></td><td>10 model families, streaming shard analysis</td></tr>
         <tr><td>CDS v3 Engine</td><td><span class="badge badge-prog">IN PROGRESS</span></td><td>Batch scanner operational</td></tr>
-    </table>
+    </table></div>
 
     <!-- ============================================================ -->
     <h2 id="usecases">11. Use Cases</h2>
@@ -454,7 +454,7 @@
     <!-- ============================================================ -->
     <h2 id="comparison">12. Competitive Analysis</h2>
 
-    <table>
+    <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Archived whitepaper table 5, scroll horizontally if needed"><table>
         <tr>
             <th>Capability</th>
             <th>Crovia</th>
@@ -506,14 +506,14 @@
             <td>Settlement Engine</td>
             <td style="color:var(--muted)">Planned</td><td>No</td><td>No</td><td>No</td>
         </tr>
-    </table>
+    </table></div>
 
     <p style="color:var(--muted);font-size:13px;">Crovia addresses a different problem space than C2PA (content provenance), Spawning (opt-out), or Fairly Trained (ethical certification). These approaches are complementary. Crovia is the only system that combines observation, cryptographic evidence, behavioral forensics, and dataset attribution in a single stack.</p>
 
     <!-- ============================================================ -->
     <h2 id="business">13. Business Model</h2>
 
-    <table>
+    <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Archived whitepaper table 6, scroll horizontally if needed"><table>
         <tr><th>Tier</th><th>Status</th><th>Includes</th></tr>
         <tr>
             <td><strong>Open</strong></td>
@@ -530,12 +530,12 @@
             <td><span class="badge badge-plan">Planned</span></td>
             <td>On-premise deployment, custom model family monitoring, DPI integration, settlement engine, dedicated support</td>
         </tr>
-    </table>
+    </table></div>
 
     <!-- ============================================================ -->
     <h2 id="roadmap">14. Roadmap</h2>
 
-    <table>
+    <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Archived whitepaper table 7, scroll horizontally if needed"><table>
         <tr><th>Phase</th><th>Timeline</th><th>Status</th><th>Milestones</th></tr>
         <tr>
             <td>Foundation</td><td>Q4 2025 – Q1 2026</td>
@@ -562,7 +562,7 @@
             <td><span class="badge badge-plan">Planned</span></td>
             <td>CPCS seals, CFIC certificates, royalty distribution, enterprise integrations</td>
         </tr>
-    </table>
+    </table></div>
 
 <footer class="cv-foot">
   <div class="cv-foot-inner">
@@ -588,6 +588,6 @@
   </div>
 </footer>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a"></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230c"></script>
 </body>
 </html>
