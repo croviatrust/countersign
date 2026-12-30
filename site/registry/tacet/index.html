@@ -81,8 +81,9 @@
   .tc-notclaim .tc-card h4{font:600 14px var(--sans);margin-bottom:6px}
   .tc-notclaim .tc-card p{font-size:13px;color:var(--text-soft)}
 </style>
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230a">
 </head>
-<body>
+<body class="cv-proof-first">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -94,9 +95,9 @@
 
 <main class="tc-wrap">
   <section class="tc-hero">
-    <div class="tc-eyebrow">TACET · verifiable silence · protocol v0.1-draft · live since 2026-09-19 18:00 UTC</div>
+    <div class="tc-eyebrow">TACET · verifiable silence · protocol v0.1-draft · genesis 2026-09-19 18:00 UTC</div>
     <h1>Silence you can <em>verify</em>.</h1>
-    <p class="tc-lead">Every hour, Crovia opens an epoch with a public randomness beacon, fetches the model cards of the AI systems under watch, runs a <b>published predicate</b> over the bytes, signs what it saw, and closes the hour with a Bitcoin anchor. A model that never discloses its training data accumulates <b>anchored negative observations</b> — and nothing else. No observation, no silence.</p>
+    <p class="tc-lead">TACET schedules hourly epochs using a public randomness beacon, fetches the model cards of the AI systems under watch, runs a <b>published predicate</b> over the bytes, signs what it saw, and closes the hour with a Bitcoin anchor. A reachable card that fails the disclosure predicate accumulates <b>anchored negative observations</b> — and nothing else. No observation, no silence.</p>
     <div class="tc-actions">
       <a class="tc-btn is-primary" href="#proofs">Download a proof</a>
       <a class="tc-btn" href="#verify">Verify it yourself</a>
@@ -104,6 +105,7 @@
       <a class="tc-btn" href="/registry/tacet/api.md">Public API guide</a>
     </div>
 
+    <div class="cv-evidence-panel cv-evidence-inline"><div class="cv-evidence-top"><h2>Observation status</h2><span id="tc-health" class="cv-health-chip" data-state="unknown" role="status">Checking data</span></div><p id="tc-health-detail">Freshness has not been evaluated. Absence of an observation is not evidence of silence.</p><a href="/registry/data/tacet/latest.json">Read source JSON ↗</a></div>
     <div class="tc-strip" id="strip">
       <div class="tc-stat"><div class="n" id="s-epochs">—</div><div class="l">epochs emitted</div><div class="p" id="s-epochs-p">hourly since genesis</div></div>
       <div class="tc-stat"><div class="n" id="s-anchored">—</div><div class="l">epochs confirmed in Bitcoin</div><div class="p">only these count</div></div>
@@ -210,47 +212,37 @@ tacet-operator verify <span class="a" id="v-slug2">mistralai__Mistral-7B-v0.1</s
   </div>
 </footer>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a"></script>
 <script>
 (function(){
   var B='/registry/data/tacet/';
   function $(id){return document.getElementById(id)}
-  function n(x){return (x==null)?'—':Number(x).toLocaleString('en-US')}
+  var H=window.CroviaHealth;
+  function n(x){return H.format(x)}
   function short(h,k){if(!h)return '—';h=String(h).replace(/^sha256:/,'');return h.slice(0,k||10)+'…'+h.slice(-6)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function ago(iso){if(!iso)return '';var m=Math.round((Date.now()-new Date(iso).getTime())/60000);return m<60?m+' min ago':Math.round(m/60)+' h ago'}
   function get(p){return fetch(B+p,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(p+' '+r.status);return r.text()})}
-  function json(p){return get(p).then(JSON.parse)}
+  function json(p){return fetch(B+p,{cache:'no-store'}).then(H.read)}
 
   json('latest.json').then(function(L){
-    var s=L.latest_sheet||{};
+    var h=H.classify(L);H.paint('tc-health',h);H.text('tc-health-detail',h.reason+' Last observation: '+h.observed+' · Latest epoch: '+h.epoch+' · Summary generated: '+h.generated);
+    if(!H.validLatest(L)){['s-epochs','s-epochs-p','s-anchored','s-neg','s-map','hour-meta'].forEach(function(id){H.text(id,'Unavailable');});throw new Error('Invalid latest summary');}
+    var s=L.latest_sheet;
     $('s-epochs').textContent=n(L.epochs); $('s-epochs-p').textContent='latest #'+(L.latest_epoch==null?'—':L.latest_epoch)+' · '+(s.epoch_start||'').replace('T',' ').replace('Z',' UTC');
     $('s-anchored').textContent=n(L.anchored_epochs); if(!L.anchored_epochs)$('s-anchored').classList.add('is-muted');
     $('s-neg').textContent=n(L.negative_snapshots_total);
     $('s-map').textContent=n(L.map_size);
     $('hour-meta').textContent='epoch #'+L.latest_epoch+' · '+(s.epoch_start||'')+' → '+(s.epoch_end||'')+' · generated '+ago(L.generated_at);
-    /* Operational status, fail-closed: the file's own verdict, overridden to STALE when the file itself
-       stopped updating (older than two epochs) or when it predates the status block. */
-    (function(){
-      var st=L.status, ageMin=Math.round((Date.now()-new Date(L.generated_at).getTime())/60000), state, why=[];
-      if(!st){ state='unknown'; why.push('this latest.json carries no status block (operator older than 0.4.2)'); }
-      else { state=st.state; why=(st.reasons||[]).slice(); }
-      if(ageMin>120){ state='stale'; why.unshift('latest.json last written '+ago(L.generated_at)); }
-      var o=(st&&st.observation)||{}, a=(st&&st.anchoring)||{}, bits=[];
-      if(o.run_delay_seconds!=null) bits.push('last run began '+Math.round(o.run_delay_seconds/60)+' min after the hour');
-      if(o.late_runs_24h) bits.push(o.late_runs_24h.length+' late run'+(o.late_runs_24h.length===1?'':'s')+' in 24 h');
-      if(o.empty_epochs_24h&&o.empty_epochs_24h.length) bits.push(o.empty_epochs_24h.length+' hour'+(o.empty_epochs_24h.length===1?'':'s')+' without observation in 24 h');
-      if(a.pending_epochs!=null) bits.push(a.pending_epochs+' anchor'+(a.pending_epochs===1?'':'s')+' pending');
-      var cls=state==='ok'?'ok':(state==='degraded'?'pending':'neg');
-      var el=document.createElement('div'); el.className='tc-small'; el.id='ops-status'; el.style.cssText='margin:-6px 0 16px';
-      el.innerHTML='<span class="tc-pill '+cls+'">'+esc(state.toUpperCase())+'</span> '+esc(bits.join(' · '))+(why.length?' — '+esc(why.join('; ')):'')+' · <a href="'+B+'latest.json">status in latest.json</a>';
-      var head=$('hour-meta').closest('.tc-head'); head.parentNode.insertBefore(el,head.nextSibling);
-    })();
+    var a=L.status&&L.status.anchoring;
+    if(a&&H.number(a.pending_epochs)) H.text('tc-health-detail',h.reason+' Last observation: '+h.observed+' · Latest epoch: '+h.epoch+' · Summary generated: '+h.generated+' · '+H.format(a.pending_epochs)+' anchors pending.');
     $('v-round').textContent=n(s.beacon_round); $('v-snaps').textContent=n(s.snapshots); $('v-neg').textContent=n(s.negative);
     $('v-size').textContent=n(s.size); $('v-root').textContent=short(s.root,12); $('v-sheet').textContent=short(s.sheet_hash,12);
     $('v-closed').innerHTML=s.closed==='bitcoin'?'<span class="tc-pill ok">bitcoin · block '+n(s.block_height)+'</span>':'<span class="tc-pill pending">pending calendar</span>';
     return json('sheets/'+L.latest_epoch+'.json').then(function(sh){ $('v-snaproot').textContent=short(sh.snapshots_root,12); return get('snapshots/'+L.latest_epoch+'.jsonl'); }).then(function(txt){
-      var rows=txt.split('\n').filter(Boolean).map(JSON.parse);
+      var rows=txt.split('\n').filter(function(line){return line.trim();}).map(JSON.parse);
+      if(rows.length!==s.snapshots)throw new Error('Snapshot count does not match latest summary');
+      if(!rows.length){H.text('latest-meta','0 snapshots in this published epoch');$('latest-table').innerHTML='<div class="tc-empty">No observations in this epoch. No absence or presence verdict was recorded, and no silence accrues from this gap.</div>';return;}
       rows.sort(function(a,b){return (a.result===b.result)?a.target_id.localeCompare(b.target_id):(a.result?1:-1)});
       if(rows.length){$('v-pred').textContent=short(rows[0].predicate.code_hash,12)}
       $('latest-meta').textContent=rows.length+' snapshots · '+rows.filter(function(r){return r.result===false}).length+' absent';
@@ -264,9 +256,9 @@ tacet-operator verify <span class="a" id="v-slug2">mistralai__Mistral-7B-v0.1</s
       });
       $('latest-table').innerHTML=h+'</tbody></table>';
     });
-  }).catch(function(e){ $('latest-table').innerHTML='<div class="tc-empty">The log is not reachable right now ('+esc(e.message)+'). Try <a href="'+B+'latest.json">latest.json</a> directly.</div>'; });
+  }).catch(function(e){ var el=$('tc-health');if(el&&el.textContent==='Checking data'){H.paint('tc-health',H.classify(null));H.text('tc-health-detail','Latest summary unavailable or invalid. No observations or verification result inferred.');['s-epochs','s-epochs-p','s-anchored','s-neg','s-map','hour-meta'].forEach(function(id){H.text(id,'Unavailable');});} H.text('latest-meta','Snapshots unavailable');$('latest-table').innerHTML='<div class="tc-empty">The latest detail could not be read ('+esc(e.message)+'). Try <a href="'+B+'latest.json">latest.json</a> directly.</div>'; });
 
-  json('targets.json').then(function(T){ $('s-targets').textContent=n(T.count); }).catch(function(){});
+  json('targets.json').then(function(T){ $('s-targets').textContent=n(T.count); }).catch(function(){H.text('s-targets','Unavailable');});
   json('trust_root.json').then(function(R){
     $('t-genesis').textContent=R.genesis+' · '+R.epoch_seconds+' s epochs';
     $('t-op').textContent=R.operator.pubkey.key_hex; $('t-obs').textContent=R.observers[0].pubkey.key_hex; $('t-iss').textContent=R.proof_issuer.id+' · '+R.proof_issuer.pubkey.key_hex;

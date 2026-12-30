@@ -78,15 +78,16 @@
   .hx-foot a:hover{color:var(--accent)}
   .hx-foot .row{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px;font-family:var(--mono);font-size:12px}
 </style>
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230a">
 </head>
-<body>
+<body class="cv-proof-first">
 
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
     <button class="cv-nav-burger" data-cv-burger aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <div class="cv-nav-links" id="cv-nav-links"></div>
-    <div class="cv-nav-status is-ok" id="cv-nav-status"><span class="dot"></span><span data-cv-status>connecting</span></div>
+    <div class="cv-nav-status is-warn" id="cv-nav-status"><span class="dot"></span><span data-cv-status>connecting</span></div>
   </div>
 </nav>
 
@@ -94,14 +95,21 @@
 
   <!-- ================= HERO ================= -->
   <section class="cv-hero" id="verify">
+    <div class="cv-evidence-grid"><div>
     <div class="cv-eyebrow">TACET · verifiable silence · EU AI Act Art. 53 observatory</div>
-    <h1>Silence you can <em>verify.</em></h1>
-    <p class="cv-lede">Every hour, a public randomness beacon opens an epoch. Crovia fetches the model cards of the AI systems under watch, runs a <strong>published predicate</strong> over the bytes — <em>does this card name its training data?</em> — commits every answer to a sparse Merkle map, signs the sheet and anchors it in <strong>Bitcoin</strong>. When a lab stays silent, the silence stops being an opinion and becomes a <strong>proof whose signatures and structure anyone can check offline</strong>.</p>
+    <h1>Evidence.<br><em>Not promises.</em></h1>
+    <p class="cv-lede">TACET uses hourly epochs opened by a public randomness beacon. Crovia fetches the model cards of the AI systems under watch, runs a <strong>published predicate</strong> over the bytes — <em>does this card name its training data?</em> — commits every answer to a sparse Merkle map, signs the sheet and anchors it in <strong>Bitcoin</strong>. When a lab stays silent, the silence stops being an opinion and becomes a <strong>proof whose signatures and structure anyone can check offline</strong>.</p>
     <div class="cv-hero-cta">
-      <a class="cv-btn cv-btn-primary" href="/registry/tacet/">Watch the live log</a>
+      <a class="cv-btn cv-btn-primary" href="/registry/tacet/">Explore the public log</a>
       <a class="cv-btn" href="/registry/tacet/#verify">Verify a proof yourself</a>
     </div>
 
+    </div><aside class="cv-evidence-panel" aria-labelledby="evidence-heading">
+      <div class="cv-evidence-top"><h2 id="evidence-heading">The evidence clock</h2><span id="home-health" class="cv-health-chip" role="status" data-state="unknown">Checking data</span></div>
+      <dl class="cv-evidence-list"><div><dt>01 · last observation</dt><dd id="home-observed">Checking…</dd></div><div><dt>02 · latest published epoch (end)</dt><dd id="home-epoch">Checking…</dd></div><div><dt>03 · summary generated</dt><dd id="home-generated">Checking…</dd></div></dl>
+      <p class="cv-health-detail" id="home-health-detail">Freshness has not been evaluated. Unobserved hours contribute no silence.</p><a href="/registry/data/tacet/latest.json">Read source JSON ↗</a>
+      <p class="cv-health-detail" id="archive-health" role="status">Archive summary: checking…</p><a href="/proof.html">Verify the archive seal separately ↗</a>
+    </aside></div>
     <div class="hx-strip" id="strip">
       <div class="hx-stat" data-proof="epochs"><div class="n" id="s-epochs">—</div><div class="l">hourly epochs · <span id="s-epochs-anchored">—</span> in Bitcoin</div><div class="p">proof ›</div></div>
       <div class="hx-stat" data-proof="models"><div class="n" id="s-models">—</div><div class="l">models observed since genesis</div><div class="p">proof ›</div></div>
@@ -138,7 +146,7 @@
     <div class="cv-thesis">
       <p><strong>FMTI</strong> rates what companies <em>choose</em> to disclose. <strong>Ranking sites</strong> rank what's popular. Both measure <span class="mono">presence</span>.</p>
       <p>Crovia certifies, with a public randomness beacon on one side and a Bitcoin block on the other, what a company did <strong>not</strong> disclose — and for exactly which hours. We call the protocol <a href="/registry/tacet/"><span class="mono">TACET</span></a>: verifiable silence.</p>
-      <p>Presence is easy: it's already published. Absence is the hard part — you have to prove a negative, contemporaneously, in a way that survives cross-examination. <strong>It's the only part that holds up in court.</strong></p>
+      <p>Presence is easy: it's already published. Absence is the hard part — you have to prove a negative, contemporaneously, in a way that survives cross-examination. <strong>The recorded observations can be checked independently; this is not a guarantee of legal admissibility.</strong></p>
     </div>
   </section>
 
@@ -155,12 +163,12 @@
           <span>not damages</span>
         </div>
         <div class="cv-hero-cta" style="margin-top:26px">
-          <a class="cv-btn cv-btn-primary" href="/registry/lacuna/">Live LACUNA candidates</a>
+          <a class="cv-btn cv-btn-primary" href="/registry/lacuna/">LACUNA candidates</a>
           <a class="cv-btn" href="mailto:info@croviatrust.com?subject=LACUNA%20certificate%20request&body=Target%20(org%2Fmodel)%3A%0AWindow%20(from%20%E2%80%93%20to)%3A%0AUse%20(regulator%20%2F%20litigation%20%2F%20diligence%20%2F%20press)%3A%0A">Request a signed certificate</a>
         </div>
       </div>
       <div class="hx-term">
-        <div class="hx-term-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span style="margin-left:6px">tacet · latest epoch sheet</span><span class="live" id="term-live">LIVE</span></div>
+        <div class="hx-term-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span style="margin-left:6px">tacet · latest epoch sheet</span><span class="live" id="term-live" data-state="unknown" role="status">CHECKING</span></div>
         <div class="hx-term-body" id="term">loading latest.json…</div>
       </div>
     </div>
@@ -168,10 +176,10 @@
 
   <!-- ================= HOW IT WORKS ================= -->
   <section id="ledger">
-    <div class="cv-sec-head"><h2>How a silence becomes evidence</h2><span class="cv-sec-meta">every hour · nothing can be backdated</span></div>
+    <div class="cv-sec-head"><h2>How a silence becomes evidence</h2><span class="cv-sec-meta">hourly schedule · observation boundaries</span></div>
     <div class="cv-steps">
       <div class="cv-card"><div class="cv-card-title">01 · Open</div><p style="color:var(--text-soft);font-size:14px;line-height:1.6">The epoch starts with a <strong style="color:#fff">drand</strong> beacon round nobody can predict. Anything committed under it provably happened <em>after</em> that hour began.</p></div>
-      <div class="cv-card"><div class="cv-card-title">02 · Observe</div><p style="color:var(--text-soft);font-size:14px;line-height:1.6">Crovia fetches each model card over TLS, keeps the bytes, and runs the <a href="/registry/tacet/#hour">public predicate</a>. Result, hash of the page, certificate and IP are signed as a snapshot.</p></div>
+      <div class="cv-card"><div class="cv-card-title">02 · Observe</div><p style="color:var(--text-soft);font-size:14px;line-height:1.6">Crovia fetches each model card over TLS and records the page's hash, length and predicate outcome using the <a href="/registry/tacet/#hour">public predicate</a>. Result, hash of the page, certificate and IP are signed as a snapshot.</p></div>
       <div class="cv-card"><div class="cv-card-title">03 · Commit</div><p style="color:var(--text-soft);font-size:14px;line-height:1.6">Every snapshot updates one slot in a <strong style="color:#fff">sparse Merkle map</strong>. The new root, the previous sheet and the beacon go into a signed epoch sheet. Slots move forward only.</p></div>
       <div class="cv-card"><div class="cv-card-title">04 · Anchor</div><p style="color:var(--text-soft);font-size:14px;line-height:1.6">The sheet hash is timestamped on <strong style="color:#fff">Bitcoin</strong> via OpenTimestamps. Now the hour is sandwiched: after the beacon, before the block. A silence proof is the chain of those sandwiches.</p></div>
     </div>
@@ -200,19 +208,19 @@
   <section id="score">
     <div class="cv-sec-head"><h2>One cryptographic spine</h2><span class="cv-sec-meta">every door opens onto the same map</span></div>
     <div class="cv-artifacts-grid">
-      <a class="cv-artifact" href="/registry/tacet/"><div class="cv-artifact-num">01 · THE PROTOCOL</div><div class="cv-artifact-title">TACET</div><div class="cv-artifact-desc">Hourly epochs, sparse Merkle map, drand + Bitcoin sandwich, silence proofs. Specification, reference implementation, live operator.</div><span class="cv-artifact-cta">Open →</span></a>
+      <a class="cv-artifact" href="/registry/tacet/"><div class="cv-artifact-num">01 · THE PROTOCOL</div><div class="cv-artifact-title">TACET</div><div class="cv-artifact-desc">Hourly epochs, sparse Merkle map, drand + Bitcoin sandwich, silence proofs. Specification, reference implementation, observation status.</div><span class="cv-artifact-cta">Open →</span></a>
       <a class="cv-artifact" href="/registry/lacuna/"><div class="cv-artifact-num">02 · PROOF OF ABSENCE</div><div class="cv-artifact-title">LACUNA Certificates</div><div class="cv-artifact-desc">A signed silence proof for a named model and window. For litigators, regulators, journalists and due diligence.</div><span class="cv-artifact-cta">Open →</span></a>
       <a class="cv-artifact" href="/registry/seal/"><div class="cv-artifact-num">03 · THE STANDARD</div><div class="cv-artifact-title">Crovia Seal — IETF draft</div><div class="cv-artifact-desc">An open, tamper-evident receipt for any AI output. Every TACET proof is a Seal. Verifiable offline in three lines.</div><span class="cv-artifact-cta">Open →</span></a>
-      <a class="cv-artifact" href="/registry/embed/silence.html"><div class="cv-artifact-num">04 · LIVE SIGNAL</div><div class="cv-artifact-title">The Silence Index</div><div class="cv-artifact-desc">One number per model that only grows while its card stays silent. Embed it on any page in one line.</div><span class="cv-artifact-cta">Open →</span></a>
+      <a class="cv-artifact" href="/registry/embed/silence.html"><div class="cv-artifact-num">04 · ARCHIVE SIGNAL</div><div class="cv-artifact-title">The Silence Index</div><div class="cv-artifact-desc">One number per model that only grows while its card stays silent. Embed it on any page in one line.</div><span class="cv-artifact-cta">Open →</span></a>
     </div>
   </section>
 
   <!-- ================= 2026 ARCHIVE ================= -->
   <section id="archive">
-    <div class="cv-sec-head"><h2>The 2026 archive</h2><span class="cv-sec-meta">AXIOM ledger · January–June 2026 · read-only</span></div>
-    <p class="cv-lede" style="margin-bottom:18px">Before TACET, Crovia ran a first generation of collectors that produced an append-only, Ed25519-signed ledger of disclosure observations. Observation on that ledger <strong style="color:#fff">paused on 2026-06-01</strong>; its silence figures stop there and do not accrue. The ledger and its Bitcoin anchors remain public and verifiable.</p>
+    <div class="cv-sec-head"><h2>The 2026 archive</h2><span class="cv-sec-meta">AXIOM ledger · silence figures January–June 2026</span></div>
+    <p class="cv-lede" style="margin-bottom:18px">Before TACET, Crovia ran a first generation of collectors that produced an append-only, Ed25519-signed ledger of disclosure observations. Silence figures for that archive <strong style="color:#fff">stop on 2026-06-01</strong> and do not accrue. Later envelopes are continued collection, not TACET epochs or silence proofs. The published anchor and seal files have independent retrieval and verification status.</p>
     <div class="hx-archive">
-      <div class="cv-card"><div class="n" id="a-env">—</div><div class="l">signed observations</div></div>
+      <div class="cv-card"><div class="n" id="a-env">—</div><div class="l">envelopes in the ledger</div></div>
       <div class="cv-card"><div class="n" id="a-targets">—</div><div class="l">models observed</div></div>
       <div class="cv-card"><div class="n" id="a-days">—</div><div class="l">days of documented silence, observation-bounded</div></div>
       <div class="cv-card"><div class="n" id="a-median">—</div><div class="l">median silence per model (days)</div></div>
@@ -225,7 +233,7 @@
     <div class="cv-sec-head"><h2>When "we observed silence" isn't enough</h2><span class="cv-sec-meta">professional · confidential</span></div>
     <div class="hx-two">
       <div>
-        <p class="cv-lede" style="margin-bottom:22px">For active litigation and regulatory work, Crovia produces court-ready forensic dossiers: the TACET proof for your model and window, the archived surface copies, the predicate source, memorization probes on closed models, and a per-model EU AI Act Art. 53 timeline — every claim backed by a signed, anchored object.</p>
+        <p class="cv-lede" style="margin-bottom:22px">For active litigation and regulatory work, Crovia produces forensic dossiers for review: the TACET proof for your model and window, available archived surface copies, the predicate source, memorization probes on closed models, and a per-model EU AI Act Art. 53 timeline — with signed and anchored evidence identified where available.</p>
         <div class="cv-hero-cta">
           <a class="cv-btn cv-btn-primary" href="mailto:info@croviatrust.com?subject=Forensic%20Dossier%20request&body=Model(s)%20or%20organization(s)%20of%20interest%3A%0ACase%20context%20(litigation%2C%20regulatory%2C%20M%26A)%3A%0ADeadline%3A%0A">Request a forensic dossier</a>
           <a class="cv-btn" href="mailto:info@croviatrust.com?subject=EU%20AI%20Act%20Art.%2053%20monitoring&body=Organization%3A%0AModels%20to%20monitor%3A%0A">EU AI Act monitoring</a>
@@ -257,7 +265,7 @@
 
   <footer class="hx-foot">
     <p>Crovia — Silence you can verify · <span id="foot-date"></span> · All observation data CC-BY-4.0</p>
-    <p style="margin-top:6px;font-size:12px">Every number on this page is read live from a public file; click it to see the source.</p>
+    <p style="margin-top:6px;font-size:12px">Numbers are read from public files; freshness and retrieval errors are shown separately. Click for the source.</p>
     <div class="row">
       <a href="/registry/tacet/">TACET</a>
       <a href="/registry/lacuna/">LACUNA</a>
@@ -272,12 +280,13 @@
 
 </main>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g"></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a"></script>
 <script>
 (function(){
   var DATA='/registry/data/';
-  function j(rel){return fetch(DATA+rel,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
-  function n(x){return (x==null||typeof x!=='number')?'—':x.toLocaleString('en-US');}
+  var H=window.CroviaHealth;
+  function j(rel){return fetch(DATA+rel,{cache:'no-store'}).then(H.read);}
+  function n(x){return H.format(x);}
   function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
   function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   var L=null, T=null, PU=null;
@@ -287,47 +296,47 @@
     T  = res[1].status==='fulfilled'?res[1].value:null;
     PU = res[2].status==='fulfilled'?res[2].value:null;
 
-    if(L){
+    var h=H.classify(L); H.paint('home-health',h); H.text('home-health-detail',h.reason); H.text('home-observed',h.observed); H.text('home-epoch',h.epoch); H.text('home-generated',h.generated);
+    H.paint('term-live',h);
+    if(H.validLatest(L)){
       set('s-epochs', n(L.epochs));
       set('s-epochs-anchored', n(L.anchored_epochs));
       set('s-neg', n(L.negative_snapshots_total));
       renderSheet(L);
     } else {
-      document.getElementById('term').innerHTML='<span class="no">latest.json unreachable</span>';
-      set('term-live','OFFLINE');
+      set('term','Latest summary unavailable or invalid; no outcome is inferred.');
+      ['s-epochs','s-epochs-anchored','s-neg'].forEach(function(id){set(id,'Unavailable');});
     }
-    if(T){ set('s-models', n(T.count)); }
-    if(PU){
+    set('s-models', n(T&&T.count));
+    if(H.pulseValid(PU)){
       var s=PU.silence||{}, l=PU.ledger||{}, a=PU.anchors||{};
-      set('watch-meta', n(s.n_targets)+' models observed in 2026 · observation paused 2026-06-01');
+      set('watch-meta', n(s.n_targets)+' models in archive silence figures · pause 2026-06-01');
       set('scn-targets', n(s.n_targets)+' models');
       set('a-env', n(l.n_envelopes_total));
       set('a-targets', n(s.n_targets));
       set('a-days', n(s.total_days));
       set('a-median', n(s.median_silence_days));
       set('s-btc', n(a.distinct_roots));
+      set('archive-health','Archive summary retrieved; verification is a separate check.');
+    }else{
+      ['a-env','a-targets','a-days','a-median','s-btc','watch-meta','scn-targets'].forEach(function(id){set(id,'Unavailable');});
+      set('archive-health','Archive summary unavailable or invalid. Missing data is not zero.');
     }
   });
 
-  function fmtLeft(ms){ if(ms<0)return '0:00'; var s=Math.floor(ms/1000), m=Math.floor(s/60); s=s%60; return m+':'+(s<10?'0':'')+s; }
   function renderSheet(L){
-    var sh=L.latest_sheet||{}; var body=document.getElementById('term'); if(!body)return;
-    var anchored = sh.closed && sh.closed!=='pending';
-    var end = sh.epoch_end?new Date(sh.epoch_end).getTime():null;
-    var draw=function(){
-      var left = end?fmtLeft((end+5*60*1000)-Date.now()):'—';
-      body.innerHTML =
-        '<span class="cm">$ curl -s croviatrust.com/registry/data/tacet/latest.json</span>\n'+
-        '<span class="k">map         </span><span class="v">'+esc(L.map_id)+'</span>\n'+
-        '<span class="k">epoch       </span><span class="v">#'+esc(sh.epoch)+'  '+esc((sh.epoch_start||'').replace('T',' ').slice(0,16))+' → '+esc((sh.epoch_end||'').slice(11,16))+' UTC</span>\n'+
-        '<span class="k">opened_by   </span><span class="ok">drand round '+esc(sh.beacon_round)+'</span>\n'+
-        '<span class="k">observed    </span><span class="v">'+esc(sh.snapshots)+' cards</span> · <span class="no">'+esc(sh.negative)+' silent</span> · <span class="ok">'+esc((sh.snapshots||0)-(sh.negative||0))+' disclose</span>\n'+
-        '<span class="k">root        </span><span class="v">'+esc(String(sh.root||'').slice(0,42))+'…</span>\n'+
-        '<span class="k">sheet_hash  </span><span class="v">'+esc(String(sh.sheet_hash||'').slice(0,42))+'…</span>\n'+
-        '<span class="k">closed_by   </span>'+(anchored?'<span class="ok">Bitcoin block '+esc(sh.block_height)+' ✓</span>':'<span class="wt">OpenTimestamps pending · Bitcoin confirmation in progress</span>')+'\n\n'+
-        '<span class="cm">next epoch sheet in '+left+'</span>';
-    };
-    draw(); setInterval(draw, 1000);
+    var sh=L.latest_sheet, body=document.getElementById('term'), h=H.classify(L);
+    if(!body)return;
+    var anchored=sh.closed==='bitcoin'&&Number.isSafeInteger(sh.block_height)&&sh.block_height>=0;
+    var lines=["$ curl -s croviatrust.com/registry/data/tacet/latest.json", "map         "+(L.map_id||"Unavailable"),
+      "epoch       #"+sh.epoch+" · "+H.iso(sh.epoch_start)+" → "+H.iso(sh.epoch_end),
+      "opened_by   drand round "+H.format(sh.beacon_round),
+      "observed    "+H.format(sh.snapshots)+" cards · "+H.format(sh.negative)+" absent · "+H.format(sh.snapshots-sh.negative)+" present",
+      "root        "+(typeof sh.root==='string'?sh.root.slice(0,42)+'…':'Unavailable'),
+      "sheet_hash  "+(typeof sh.sheet_hash==='string'?sh.sheet_hash.slice(0,42)+'…':'Unavailable'),
+      "closed_by   "+(anchored?"Reported Bitcoin block "+H.format(sh.block_height):sh.closed==='pending'?"Anchor pending":"Anchor status unavailable"),
+      "generated   "+h.generated, "status      "+h.label+" — "+h.reason];
+    body.textContent=lines.join('\n');
   }
 
   // proof-on-click for the hero stats
@@ -346,10 +355,10 @@
       actions:[{label:'Open anchor manifest',href:'https://croviatrust.com/registry/data/substrate/ots_anchors.json',external:true,primary:true}]}
   };
   document.querySelectorAll('.hx-stat').forEach(function(el){
-    el.addEventListener('click',function(){
-      var p=PROOFS[el.getAttribute('data-proof')];
-      if(p&&window.CroviaProof)window.CroviaProof.open(p);
-    });
+    el.setAttribute('tabindex','0');el.setAttribute('role','button');
+    function openProof(){var p=PROOFS[el.getAttribute('data-proof')];if(p&&window.CroviaProof)window.CroviaProof.open(p);}
+    el.addEventListener('click',openProof);
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openProof();}});
   });
 
   var fd=document.getElementById('foot-date');

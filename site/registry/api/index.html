@@ -69,7 +69,8 @@ h1 .accent{color:var(--accent)}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://croviatrust.com/og-card.png?v=20260919">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "DataCatalog", "name": "Crovia public data", "url": "https://croviatrust.com/registry/api/", "publisher": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "license": "https://creativecommons.org/licenses/by/4.0/", "dataset": [{"@type": "Dataset", "@id": "https://croviatrust.com/registry/data/tacet/#dataset", "name": "TACET disclosure map — epoch sheets, snapshots and silence proofs", "url": "https://croviatrust.com/registry/tacet/", "license": "https://creativecommons.org/licenses/by/4.0/", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.20111130"}, "creator": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://croviatrust.com/registry/data/tacet/index.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://croviatrust.com/registry/data/tacet/targets.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://croviatrust.com/registry/data/tacet/proofs/index.json"}]}, {"@type": "Dataset", "name": "Crovia model records", "description": "One record per observed AI model: live TACET verdict and/or 2026-archive observation-bounded silence, with verification pointers.", "url": "https://croviatrust.com/m/", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://croviatrust.com/registry/data/model_records.json"}]}, {"@type": "Dataset", "name": "Crovia Silence Report (weekly facts)", "url": "https://croviatrust.com/report/", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://croviatrust.com/report/report.json"}, {"@type": "DataDownload", "encodingFormat": "application/rss+xml", "contentUrl": "https://croviatrust.com/feed.xml"}]}]}</script>
-</head><body>
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230a">
+</head><body class="cv-proof-first">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -80,44 +81,45 @@ h1 .accent{color:var(--accent)}
 </nav>
 
 <div class="container">
-<div class="eyebrow">data · 30+ endpoints · cron-refreshed</div>
+<div class="eyebrow">data · public catalogue · freshness varies</div>
 <h1>JSON <span class="accent">API</span></h1>
 <p class="tagline">
-Every aggregation, ranking, dossier, graph, and TPA receipt that powers Crovia is exposed as <strong>plain JSON</strong> at a stable URL. Refreshed by cron, served via global CDN, no API key required for read access. Use them to <strong>build dashboards, plug into research pipelines, or audit our claims</strong>.
+Every aggregation, ranking, dossier, graph, and TPA receipt that powers Crovia is exposed as <strong>plain JSON</strong> at a stable URL. Scheduled publication, served via CDN; actual endpoint freshness and availability may vary. No API key required for public read access. Use them to <strong>build dashboards, plug into research pipelines, or audit our claims</strong>.
 </p>
 
+<aside class="cv-evidence-panel cv-evidence-inline"><div class="cv-evidence-top"><h2>Read data with its status</h2><span id="api-health" class="cv-health-chip" data-state="unknown" role="status">Checking TACET</span></div><p id="api-health-detail">Actual summary status is checked from the public endpoint. The dates and sizes in the catalogue are historical snapshots, not live monitoring or guarantees.</p><p>HTTP 200 alone does not establish a valid result. Validate JSON, timestamps and schema before consuming; treat missing, empty, stale or invalid results as unavailable.</p><a href="/registry/data/tacet/latest.json">Inspect latest JSON ↗</a> · <a href="/proof.html">Archive verifier ↗</a></aside>
 <div class="tier-banner">
   <div class="ti">✓</div>
   <div class="tb"><strong>Free tier · read access · no key required.</strong> All endpoints below are public, CORS-enabled, and licensed CC-BY-4.0 with attribution to <code style="background:rgba(34,197,94,0.13);color:#86efac;padding:1px 6px;border-radius:3px;font:500 11px var(--mono)">croviatrust.com</code>. Reasonable scraping is fine; please cache locally if you make more than ~1 request/second.</div>
 </div>
 
 <section class="group">
-  <div class="group-head"><h2 class="group-title">Live observatory</h2><span class="group-tier">free</span></div>
+  <div class="group-head"><h2 class="group-title">Observatory data</h2><span class="group-tier">free</span></div>
   <p class="group-desc">Aggregate feeds and pulse stats designed for embedding and dashboards.</p>
   <div class="endpoints">
     <div class="ep">
       <a class="ep-path" href="/registry/data/observatory/feed.json" target="_blank" rel="noopener">/registry/data/observatory/feed.json</a>
-      <div class="ep-desc">Aggregated 80-event feed across all 6 streams. Refreshed every 5 minutes.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>20.4 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;09:00:01Z</div>
+      <div class="ep-desc">Aggregated 80-event feed across all 6 streams. Scheduled every 5 minutes; inspect the timestamp in the response.</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>20.4 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;09:00:01Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/_home_pulse.json" target="_blank" rel="noopener">/registry/data/_home_pulse.json</a>
-      <div class="ep-desc">Real-time pulse: ledger totals, 24h sparkline, silence watch, bitcoin anchors. TTL 60s.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>1.5 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;09:01:02Z</div>
+      <div class="ep-desc">Pulse summary: ledger totals, silence watch and Bitcoin anchors. A missing or invalid response is not a zero value.</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>1.5 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;09:01:02Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/pipeline_status.json" target="_blank" rel="noopener">/registry/data/pipeline_status.json</a>
       <div class="ep-desc">Per-pipeline freshness and status. Use to detect stale streams.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>2.4 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:30:01Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>2.4 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:30:01Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/run_summaries.json" target="_blank" rel="noopener">/registry/data/run_summaries.json</a>
       <div class="ep-desc">Per-collector last-run summary across all 15 collectors.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>20.4 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;04:30:11Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>20.4 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;04:30:11Z</div>
     </div>
   </div>
 </section>
@@ -128,28 +130,28 @@ Every aggregation, ranking, dossier, graph, and TPA receipt that powers Crovia i
     <div class="ep">
       <a class="ep-path" href="/registry/data/global_ranking.json">/registry/data/global_ranking.json</a>
       <div class="ep-desc">6,867 ranked models + 2,083 ranked orgs with scores, severity, present/absent counts.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>2.1 MB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-09&amp;nbsp;14:30:02Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>2.1 MB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-09&amp;nbsp;14:30:02Z</div>
     </div>
     <div class="ep">
       <span class="ep-path" title="professional tier">/registry/data/forensic_dossiers.json</span>
       <div class="ep-desc">48 deep-dive forensic dossiers (verdict, confidence, 5 evidence-layer scores).</div>
       <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">access</span>professional &middot; <a href="mailto:info@croviatrust.com">on request</a></div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>282.1 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-09&amp;nbsp;19:05:02Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>282.1 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-09&amp;nbsp;19:05:02Z</div>
     </div>
     <div class="ep">
       <span class="ep-path" title="professional tier">/registry/data/forensic_report.json</span>
       <div class="ep-desc">Aggregate forensic statistics across the dossier set.</div>
       <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">access</span>professional &middot; <a href="mailto:info@croviatrust.com">on request</a></div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>54.5 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;09:00:01Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>54.5 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;09:00:01Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/tpa_pressure.json" target="_blank" rel="noopener">/registry/data/tpa_pressure.json</a>
       <div class="ep-desc">Temporal Pressure Index: per-model urgency + days observed.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>170.2 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-09&amp;nbsp;12:00:02Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>170.2 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-09&amp;nbsp;12:00:02Z</div>
     </div>
   </div>
 </section>
@@ -160,38 +162,38 @@ Every aggregation, ranking, dossier, graph, and TPA receipt that powers Crovia i
     <div class="ep">
       <a class="ep-path" href="/registry/data/tpa_latest.json">/registry/data/tpa_latest.json</a>
       <div class="ep-desc">Latest TPA receipt for every observed model. Includes merkle root, temporal anchor, jurisdiction exposures.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>9.4 MB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:49:13Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>9.4 MB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:49:13Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/tpa_summary.json">/registry/data/tpa_summary.json</a>
       <div class="ep-desc">TPA aggregates: per-tier counts, severity rollup.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>7.5 MB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-03-14&amp;nbsp;15:10:03Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>7.5 MB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-03-14&amp;nbsp;15:10:03Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/tpa_pressure.json" target="_blank" rel="noopener">/registry/data/tpa_pressure.json</a>
       <div class="ep-desc">Per-model temporal pressure (alias of compliance entry above).</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>170.2 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-09&amp;nbsp;12:00:02Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>170.2 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-09&amp;nbsp;12:00:02Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/tpa_cep.json" target="_blank" rel="noopener">/registry/data/tpa_cep.json</a>
       <div class="ep-desc">TPA — Continuity Evidence Package companion records.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>1.7 MB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:12:01Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>1.7 MB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:12:01Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/tpa_stats.json" target="_blank" rel="noopener">/registry/data/tpa_stats.json</a>
       <div class="ep-desc">Headline TPA counters.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>138 B</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:49:14Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>138 B</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:49:14Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/tpa_meta.json" target="_blank" rel="noopener">/registry/data/tpa_meta.json</a>
       <div class="ep-desc">Schema metadata for TPA records.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>172 B</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-03-14&amp;nbsp;15:10:03Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>172 B</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-03-14&amp;nbsp;15:10:03Z</div>
     </div>
   </div>
 </section>
@@ -202,68 +204,68 @@ Every aggregation, ranking, dossier, graph, and TPA receipt that powers Crovia i
     <div class="ep">
       <a class="ep-path" href="/registry/data/lineage_graph.json" target="_blank" rel="noopener">/registry/data/lineage_graph.json</a>
       <div class="ep-desc">Compact public lineage graph: 249 nodes + 327 edges with severity &amp; compliance.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>111.5 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:49:48Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>111.5 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:49:48Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/substrate/predecessors_map.json" target="_blank" rel="noopener">/registry/data/substrate/predecessors_map.json</a>
       <div class="ep-desc">Full predecessor map across all observed models.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>16.1 MB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:58:05Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>16.1 MB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:58:05Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/substrate/chains.json" target="_blank" rel="noopener">/registry/data/substrate/chains.json</a>
       <div class="ep-desc">Reconstructed finetuning / inheritance chains.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>9.7 MB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:58:06Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>9.7 MB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:58:06Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/substrate/consensus.json" target="_blank" rel="noopener">/registry/data/substrate/consensus.json</a>
       <div class="ep-desc">Multi-source consensus weights for each observation.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>3.6 MB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:19:05Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>3.6 MB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:19:05Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/substrate/diamond.json" target="_blank" rel="noopener">/registry/data/substrate/diamond.json</a>
       <div class="ep-desc">Triple-witnessed nodes (the diamonds of evidence).</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>150.2 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:19:05Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>150.2 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:19:05Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/substrate/lacuna_candidates.json" target="_blank" rel="noopener">/registry/data/substrate/lacuna_candidates.json</a>
       <div class="ep-desc">Identified gaps in the evidence layer.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>424.9 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:37:31Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>424.9 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:37:31Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/substrate/target_index.json" target="_blank" rel="noopener">/registry/data/substrate/target_index.json</a>
       <div class="ep-desc">Searchable index of all observed targets.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>1.8 MB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:37:31Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>1.8 MB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:37:31Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/substrate/recent.json" target="_blank" rel="noopener">/registry/data/substrate/recent.json</a>
       <div class="ep-desc">Latest signed events, raw.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>90.5 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:37:31Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>90.5 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:37:31Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/substrate/ots_anchors.json" target="_blank" rel="noopener">/registry/data/substrate/ots_anchors.json</a>
       <div class="ep-desc">OpenTimestamps bitcoin anchor index.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>5.5 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;04:00:10Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>5.5 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;04:00:10Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/substrate/collectors.json" target="_blank" rel="noopener">/registry/data/substrate/collectors.json</a>
       <div class="ep-desc">Active collector roster.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>4.6 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:17:06Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>4.6 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:17:06Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/substrate/quality_report.json" target="_blank" rel="noopener">/registry/data/substrate/quality_report.json</a>
       <div class="ep-desc">Substrate-wide quality + freshness check.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>1.4 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:21:08Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>1.4 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:21:08Z</div>
     </div>
   </div>
 </section>
@@ -274,26 +276,26 @@ Every aggregation, ranking, dossier, graph, and TPA receipt that powers Crovia i
     <div class="ep">
       <a class="ep-path" href="/registry/data/sonar_chains.json">/registry/data/sonar_chains.json</a>
       <div class="ep-desc">Sonar probe chains (continuous host monitoring).</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>884.3 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;02:27:00Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>884.3 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;02:27:00Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/search_targets.json" target="_blank" rel="noopener">/registry/data/search_targets.json</a>
       <div class="ep-desc">Search-engine visibility tracking targets.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>185.8 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;08:15:01Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>185.8 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;08:15:01Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/outreach_status.json" target="_blank" rel="noopener">/registry/data/outreach_status.json</a>
       <div class="ep-desc">Vendor outreach status tracker.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>72.2 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-05-10&amp;nbsp;07:04:19Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>72.2 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-05-10&amp;nbsp;07:04:19Z</div>
     </div>
     <div class="ep">
       <a class="ep-path" href="/registry/data/outreach_tracker.json" target="_blank" rel="noopener">/registry/data/outreach_tracker.json</a>
       <div class="ep-desc">Outreach campaign progress.</div>
-      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">size</span>3.0 KB</div>
-      <div class="ep-stat"><span class="lbl">refreshed</span>2026-02-12&amp;nbsp;05:12:50Z</div>
+      <div class="ep-stat" style="color:var(--text-bright)"><span class="lbl">catalogued size</span>3.0 KB</div>
+      <div class="ep-stat"><span class="lbl">catalogue snapshot</span>2026-02-12&amp;nbsp;05:12:50Z</div>
     </div>
   </div>
 </section>
@@ -325,8 +327,9 @@ curl -s https://croviatrust.com/registry/data/lineage_graph.json | jq '.metrics'
 </div>
 
 <div class="footer">
-<span>Crovia — every endpoint signed, anchored, citable. Read-access free under CC-BY-4.0.</span>
+<span>Crovia — public evidence and data catalogue; inspect each artifact for its verification scope. Read-access free under CC-BY-4.0.</span>
 <span>Schemas at <a href="https://github.com/croviatrust">github.com/croviatrust</a></span>
 </div>
-</div><script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+</div><script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a"></script>
+<script>(function(){var H=window.CroviaHealth;fetch('/registry/data/tacet/latest.json',{cache:'no-store'}).then(H.read).then(function(v){var h=H.classify(v);H.paint('api-health',h);H.text('api-health-detail',h.reason+' Last observation: '+h.observed+' · Summary generated: '+h.generated+'. Catalogue dates and sizes below are historical, not live.');}).catch(function(){var h=H.classify(null);H.paint('api-health',h);H.text('api-health-detail','TACET summary could not be retrieved or parsed. Catalogue dates and sizes are historical, not live.');});})();</script>
 </body></html>
