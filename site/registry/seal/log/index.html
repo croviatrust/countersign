@@ -7,6 +7,7 @@
 <meta name="description" content="Public append-only log of Crovia Seal receipts. Download the chain, verify offline, prove a seal was issued — or was not.">
 <link rel="icon" type="image/png" href="https://croviatrust.com/logo.png">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230b">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   .tlog-pill{display:inline-flex;padding:6px 14px;border:1px solid rgba(168,123,250,.35);background:rgba(168,123,250,.08);color:#c4b5fd;font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;border-radius:999px;margin-bottom:20px}
@@ -50,7 +51,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://croviatrust.com/og-seal.png?v=20260919">
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
@@ -65,8 +66,8 @@
 
   <section class="tlog-hero">
     <span class="tlog-pill">RFC 9162-style · append-only · verifiable</span>
-    <h1>The receipts<br><em>cannot be un-issued</em>.</h1>
-    <p class="cv-lede">Every Crovia Seal that enters this log is a permanent, signed commitment. Download the chain as <span style="font-family:var(--mono);color:var(--accent)">public_log.jsonl</span>, verify offline, and prove inclusion — or prove a seal was never submitted. No account. No trust us.</p>
+    <h1>Inspect the<br><em>published receipt log.</em></h1>
+    <p class="cv-lede">Each published entry is a signed commitment. Retention and append-only consistency require independently retained records and supporting proofs. Download the chain as <span style="font-family:var(--mono);color:var(--accent)">public_log.jsonl</span>, verify offline, and inspect the downloaded entries; absence from this copy does not prove a seal was never submitted. No account. No trust us.</p>
   </section>
 
   <div class="tlog-banner">
@@ -80,7 +81,7 @@
     <div class="tlog-stat"><div class="k">Updated</div><div class="v" id="s-upd" style="font-size:14px">—</div></div>
   </div>
 
-  <div class="tlog-chain ok" id="chain-status">Loading chain integrity…</div>
+  <div class="tlog-chain ok" id="chain-status">Loading signature checks…</div>
 
   <div class="tlog-bar">
     <a class="tlog-btn primary" href="/registry/data/seal/public_log.jsonl" download>Download full log (.jsonl)</a>
@@ -119,7 +120,7 @@
   </div>
 </footer>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g"></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a"></script>
 <script>
 (function(){
   var LOG = '/registry/data/seal/public_log.jsonl';
@@ -166,17 +167,18 @@
   });
 
   Promise.all([
-    fetch(LOG, {cache:'no-store'}).then(function(r){ return r.text(); }),
+    fetch(LOG, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }),
     fetch(META, {cache:'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {}; })
   ]).then(async function(res){
     var text = res[0], meta = res[1];
     var lines = text.trim().split('\n').filter(Boolean);
+    if (!lines.length) throw new Error('No log entries were returned; verification unavailable');
     var seals = lines.map(function(l){ return JSON.parse(l); });
 
     document.getElementById('s-total').textContent = meta.stats ? meta.stats.total_seals : seals.length;
     document.getElementById('s-seq').textContent = meta.stats ? meta.stats.head_sequence : (seals[seals.length-1].chain||{}).sequence;
     document.getElementById('s-issuers').textContent = meta.issuers ? meta.issuers.length : '—';
-    document.getElementById('s-upd').textContent = (meta.updated_at||'').slice(0,10) || 'live';
+    document.getElementById('s-upd').textContent = (meta.updated_at||'').slice(0,10) || 'Unknown';
 
     var el = document.getElementById('chain-status');
     el.className = 'tlog-chain';
@@ -189,7 +191,7 @@
     }
     var allOk = okCount === seals.length;
     el.className = 'tlog-chain ' + (allOk ? 'ok' : 'bad');
-    el.textContent = (allOk ? '✓ ' : '✗ ') + okCount + '/' + seals.length + ' signatures verified live in this browser · CSC-1 + Ed25519, no server · download the log and re-check offline';
+    el.textContent = (allOk ? '✓ ' : '✗ ') + okCount + '/' + seals.length + ' entry signatures checked in this browser · CSC-1 + Ed25519 · signer trust and append-only completeness are separate';
 
     var tbody = document.getElementById('tbody');
     tbody.innerHTML = '';

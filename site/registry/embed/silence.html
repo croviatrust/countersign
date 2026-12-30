@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
   :root {
-    --bg: #000; --surface: #0a1018; --border: rgba(30,197,255,.18);
-    --accent: #1ec5ff; --red: #ef4444; --text: #e8e8e8; --muted: #6c7988;
+    --bg: #000; --surface: #10241d; --border: #557565;
+    --accent: #a9f3cb; --red: #ed9b91; --text: #f5f3e8; --muted: #b6c8bc;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
     --sans: Inter, system-ui, sans-serif;
   }
@@ -23,9 +23,9 @@
     line-height: 1.5;
   }
   .si-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-  .si-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 2s infinite; }
+  .si-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-  .si-label { font: 600 10px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--red); }
+  .si-label { font: 600 10px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
   .si-target { font: 600 15px var(--sans); color: #fff; margin-bottom: 4px; word-break: break-all; }
   .si-num { font: 800 42px/1 var(--mono); color: #fff; letter-spacing: -1px; }
   .si-unit { font: 500 13px var(--muted); margin-top: 4px; }
@@ -49,22 +49,22 @@
   var DATA = '/registry/data/silence_index.json';
 
   fetch(DATA, { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
     .then(function (d) {
       var row = null;
       if (target) {
         row = (d.top_100 || []).find(function (x) { return x.target_id === target; });
       }
-      if (!row) row = d.top_silent || (d.top_100 && d.top_100[0]);
-      if (!row) { el.innerHTML = '<div class="si-loading">No data</div>'; return; }
+      if (!target && !row) row = d.top_silent || (d.top_100 && d.top_100[0]);
+      if (!row) { el.innerHTML = '<div class="si-loading">No record for the requested model in this published index.</div>'; return; }
 
       var name = row.target_id.replace('/', ' / ');
       el.innerHTML =
-        '<div class="si-head"><span class="si-dot"></span><span class="si-label">Unexplained AI silence</span></div>' +
+        '<div class="si-head"><span class="si-dot"></span><span class="si-label">Archived observation interval</span></div>' +
         '<div class="si-target">' + esc(name) + '</div>' +
-        '<div class="si-num">' + row.silence_days + '</div>' +
-        '<div class="si-unit">days without verifiable disclosure update on public surfaces Crovia monitors</div>' +
-        '<div class="si-meta">Observed <strong>' + fmt(row.first_seen) + '</strong> → last check <strong>' + fmt(row.last_seen) + '</strong> · ledger <strong>' + (d.ledger_lines_scanned || '—').toLocaleString() + '</strong> envelopes</div>' +
+        '<div class="si-num">' + esc(row.silence_days == null ? '—' : row.silence_days) + '</div>' +
+        '<div class="si-unit">days between recorded observations; not continuous silence</div>' +
+        '<div class="si-meta">Observed <strong>' + fmt(row.first_seen) + '</strong> → last check <strong>' + fmt(row.last_seen) + '</strong> · ledger <strong>' + (d.ledger_lines_scanned == null ? '—' : d.ledger_lines_scanned).toLocaleString() + '</strong> envelopes</div>' +
         '<div class="si-foot">' +
           '<span class="si-brand"><a href="https://croviatrust.com/#watch" target="_blank" rel="noopener">Crovia</a> · Silence Index</span>' +
           '<span class="si-brand"><a href="https://croviatrust.com/registry/lacuna/" target="_blank" rel="noopener">LACUNA →</a></span>' +

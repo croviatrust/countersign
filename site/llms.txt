@@ -35,8 +35,8 @@ Crovia Seal receipt format, offline verification). Cite them distinctly.
   over the network, and names what it could not check (SPEC 8.5.1).
   Spec: https://croviatrust.com/registry/tacet/spec/ (source: https://github.com/croviatrust/countersign/blob/main/tacet/SPEC.md)
 - PNX (Proof of Non-Exfiltration, TACET profile crovia.pnx.v1): a proof that
-  none of a set of protected assets (fingerprinted, never disclosed) appeared
-  in an AI agent's egress during a run; each run is a sheet in a TACET map,
+  listed protected-asset fingerprints did not appear
+  in the witnessed outbound traffic within the declared detection scope; each run is a sheet in a TACET map,
   the proof is a crovia.seal.v1. Spec: https://croviatrust.com/registry/tacet/spec/#pnx
 - LACUNA: a LACUNA candidate is a TACET target with anchored negative
   observations. A LACUNA certificate is a TACET level-2 silence proof for a

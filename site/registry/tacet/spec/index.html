@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://croviatrust.com/og-tacet.png?v=20260919">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230b">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap" rel="stylesheet">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TACET Specification — verifiable silence proofs, with the PNX profile", "alternativeHeadline": "TACET 0.1-draft · crovia.pnx.v1 draft 0.4", "url": "https://croviatrust.com/registry/tacet/spec/", "author": {"@type": "Organization", "name": "Crovia Trust", "url": "https://croviatrust.com"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "inLanguage": "en", "isBasedOn": "https://datatracker.ietf.org/doc/draft-crovia-tacet/", "encodingFormat": "text/html", "identifier": ["sha256:7e36d4231084b235bf817f93129d83346406311fdf9f347ebf1f2ef135603d80", "sha256:89340b05334f681e74f312159342b1ec8d002af845dfe645bc41518cf86ff20b"], "dateModified": "2026-09-28", "about": [{"@type": "DefinedTerm", "name": "TACET", "description": "Verifiable silence proofs: offline-checkable evidence that a key stayed absent from a sparse Merkle transparency map across a contiguous range of anchored epochs."}, {"@type": "DefinedTerm", "name": "PNX", "description": "Proof of Non-Exfiltration: a TACET profile proving that none of a set of protected assets appeared in an AI agent's egress during a run."}]}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "crovia-tacet", "version": "0.5.1", "codeRepository": "https://github.com/croviatrust/countersign", "programmingLanguage": "Python", "license": "https://www.apache.org/licenses/LICENSE-2.0", "url": "https://pypi.org/project/crovia-tacet/", "author": {"@type": "Organization", "name": "Crovia Trust", "url": "https://croviatrust.com"}}]</script>
 <style>
@@ -98,7 +99,7 @@
   @media print{.cv-topbar,.sp-toc,.cv-foot{display:none}article.sp-doc{border:0;padding:0}}
 </style>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -108,6 +109,7 @@
   </div>
 </nav>
 <main class="sp-wrap">
+<aside class="cv-context-note " aria-label="Specification and releases"><strong>Specification and releases</strong><p>The normative text and vectors below are preserved. The reference version shown here is a documentation snapshot; see <a href="https://pypi.org/project/crovia-tacet/">published package history</a> for subsequent releases.</p></aside>
   <section class="sp-hero">
     <div class="sp-eyebrow">Specification · TACET 0.1-draft · PNX crovia.pnx.v1 · CC0</div>
     <h1>TACET: <em>verifiable silence</em>, and the PNX profile</h1>
@@ -1049,7 +1051,7 @@ pip install crovia-tacet-operator   # run an observatory of your own</pre></div>
     <div class="cv-foot-meta">&copy; 2026 Crovia Trust · observation facts only · all observation data CC-BY-4.0</div>
   </div>
 </footer>
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a" defer></script>
 <script>
 (function(){
   var d=document.querySelector('.sp-toc details'); if(d&&window.matchMedia('(max-width:900px)').matches)d.removeAttribute('open');

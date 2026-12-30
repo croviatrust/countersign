@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230b">
 <style>
   .vf-wrap { max-width: 900px; margin: 0 auto; padding: 48px 20px 96px; }
   .vf-pill {
@@ -86,7 +87,7 @@
   .vf-foot a { color: var(--accent); text-decoration: none; }
 </style>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
@@ -106,15 +107,14 @@
 </nav>
 
 <main class="vf-wrap">
-  <span class="vf-pill">crovia.seal.v1 &middot; client-side &middot; zero network</span>
+  <span class="vf-pill">crovia.seal.v1 &middot; client-side verification &middot; optional network checks</span>
   <h1>Verify a Crovia Seal.<br>Right here. Right now.</h1>
   <p class="vf-lede">
     Paste a seal below — or a whole <span class="mono">seals.jsonl</span> chain,
     one seal per line. Everything runs in your browser:
     <span class="mono">CSC-1</span> canonicalization, the
     <span class="mono">CROVIA-SEAL-v1</span> domain prefix, SHA-256 chain links,
-    Ed25519 signatures. Nothing is uploaded anywhere. Save this page to disk
-    and it still works, forever.
+    Ed25519 signatures. Pasted content is processed locally by the verifier. Example retrieval and optional anchor checks use network requests; offline use requires the verifier and its dependencies.
   </p>
 
   <textarea id="sealInput" spellcheck="false" placeholder='{"seal_version":"crovia.seal.v1", ...}   — or several seals, one per line'></textarea>
@@ -142,7 +142,7 @@
        <a href="/registry/tacet/spec/#tacet-86-checking-the-bitcoin-anchor-without-a-bitcoin-node">§8.6</a>:
        it parses each sheet's OpenTimestamps proof and matches its merkle root to the Bitcoin block header
        from a public explorer. Same checks as <span class="mono">tacet-operator verify</span>; no Bitcoin node,
-       no <span class="mono">ots</span> client, no Crovia server trusted.</p>
+       no <span class="mono">ots</span> client, verify against the relevant pinned public keys and external anchor data.</p>
     <div class="vf-row" style="margin-top:10px">
       <button class="vf-btn" id="btnTacet">Load a live TACET proof</button>
       <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-soft);cursor:pointer;max-width:560px;line-height:1.45">
@@ -183,8 +183,7 @@
 
   <div class="vf-sec">
     <h2>What a green verdict means</h2>
-    <p>The seal was signed by the private key matching the embedded public key, and not a
-       single byte of it changed since — algorithm, timestamps, hashes, chain position: all
+    <p>The seal was signed by the private key matching the embedded public key, and the signed canonical payload matches the signature — algorithm, timestamps, hashes, chain position: all
        covered by the signature. What it does <em>not</em> mean: that the issuer is honest.
        Pin the issuer key you trust (<a href="https://seal.croviatrust.com/trust-root.json" style="color:var(--accent)">Crovia's trust root</a>,
        or the <span style="font-family:var(--mono)">re seal issuer</span> pubkey of a Causari repo) and check it matches.</p>
@@ -366,6 +365,6 @@ $("btnTamper").addEventListener("click", () => {
   } catch (_) { $("btnExample").click(); }
 });
 </script>
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g"></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a"></script>
 </body>
 </html>

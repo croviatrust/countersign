@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LACUNA — Loss-of-Auditability Certificates · Crovia</title>
-<meta name="description" content="A LACUNA certificate states one defensible fact: during a defined window, Crovia observed no training-data disclosure on a model's public surfaces, hour by hour, bounded by drand and Bitcoin. Built on TACET silence proofs.">
+<meta name="description" content="LACUNA is a scoped, dated TACET silence proof for anchored negative observations. Gaps and unobserved surfaces are not covered.">
 <link rel="canonical" href="https://croviatrust.com/registry/lacuna/">
 <link rel="icon" type="image/png" href="https://croviatrust.com/logo.png">
 <meta property="og:title" content="LACUNA — Loss-of-Auditability Certificates">
-<meta property="og:description" content="When disclosure was not there, provably. Live candidates from the TACET log; signed certificates on request.">
+<meta property="og:description" content="Recorded candidates and published TACET silence proofs; request evidence for a defined observation window.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://croviatrust.com/registry/lacuna/">
 <meta property="og:image" content="https://croviatrust.com/og-card.png?v=20260919">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230b">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   .lc-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
@@ -61,7 +62,7 @@
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "LACUNA — loss-of-auditability, observation-bounded", "url": "https://croviatrust.com/registry/lacuna/", "publisher": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "about": {"@type": "DefinedTerm", "name": "LACUNA", "description": "A LACUNA is an observation-bounded interval during which Crovia checked a model's public surfaces hourly and found no training-data disclosure matching the published predicate. It is a record of what was not found where it was looked for, not a claim about the provider.", "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "Crovia canon", "url": "https://github.com/croviatrust/countersign/blob/main/CANON.md"}}, "isPartOf": {"@id": "https://croviatrust.com/#website"}}</script>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -74,8 +75,8 @@
 <main class="lc-wrap">
   <section class="lc-hero">
     <div class="lc-eyebrow">LACUNA · loss-of-auditability certificates · built on TACET silence proofs</div>
-    <h1>When disclosure <em>was not there</em>, provably.</h1>
-    <p class="lc-lead">A LACUNA certificate states one defensible fact: during a defined window, Crovia fetched a model's public surfaces hour by hour, ran a <b>published predicate</b> over the bytes, and found <b>no training-data disclosure</b> — each observation signed, each hour opened by a public randomness beacon and closed by a Bitcoin anchor. The certificate is a <a href="/registry/tacet/">TACET</a> level-2 silence proof, wrapped in a <a href="/registry/seal/">Crovia Seal</a>, verifiable offline by the opposing party.</p>
+    <h1>Evidence of <em>observed absence.</em></h1>
+    <p class="lc-lead">A LACUNA certificate states one defensible fact: at the recorded times in a defined window, Crovia fetched the named public surfaces, ran a <b>published predicate</b> over the bytes, and the predicate returned <b>no matching disclosure</b> — each observation signed, each counted epoch supported by the required temporal evidence. The certificate is a <a href="/registry/tacet/">TACET</a> level-2 silence proof, wrapped in a <a href="/registry/seal/">Crovia Seal</a>, verifiable offline by the opposing party.</p>
     <div class="lc-not">
       <span>not a fraud finding</span><span>not "evidence never existed"</span><span>not a claim of bad faith</span><span>not damages</span><span>not a quality grade</span><span>not an override of private records</span>
     </div>
@@ -83,12 +84,12 @@
 
   <div class="lc-grid">
     <div class="lc-card" id="featured">
-      <div class="k">Featured · longest anchored silence in the live log</div>
+      <div class="k">Featured · published silence proof</div>
       <div id="featured-body" style="color:var(--text-faint);font-size:13px">Loading from the TACET log…</div>
     </div>
     <div class="lc-card">
       <div class="k">Embed the silence index</div>
-      <p style="font-size:13px;color:var(--text-soft)">Paste this on any page. Live, no API key, no account.</p>
+      <p style="font-size:13px;color:var(--text-soft)">Paste this on any page. Archive-based widget, no API key or account.</p>
       <div class="lc-embed">&lt;iframe src="https://croviatrust.com/registry/embed/silence.html?target=mistralai/Mistral-7B-v0.1" width="420" height="220" style="border:0"&gt;&lt;/iframe&gt;</div>
       <p class="lc-note">Change <span style="color:var(--accent)">target=</span> to any model id from the table.</p>
       <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
@@ -99,13 +100,13 @@
   </div>
 
   <div class="lc-head">
-    <div><h2>Live LACUNA candidates</h2><p class="lc-note" style="margin-top:6px">Every model in the TACET log with at least one <span class="lc-pill neg">absent</span> observation. <b style="color:var(--text)">Anchored hours</b> are the ones that count toward silence; the rest are waiting for their Bitcoin confirmation. A model that discloses leaves this table at the next epoch.</p></div>
+    <div><h2>Recorded LACUNA candidates</h2><p class="lc-note" style="margin-top:6px">Models in the retrieved TACET summary with at least one <span class="lc-pill neg">absent</span> observation. <b style="color:var(--text)">Anchored hours</b> are the ones that count toward silence; the rest are waiting for their Bitcoin confirmation. The table reflects the last recorded predicate result, not a live check of the model.</p></div>
     <div class="lc-filter"><input id="q" type="search" placeholder="filter · org/model" aria-label="filter models"><span class="meta" id="meta"></span></div>
   </div>
   <div id="tbl"><div class="lc-empty">Loading…</div></div>
   <p class="lc-note" id="foot-note"></p>
 
-  <div class="lc-head" style="margin-top:56px"><div><h2>A signed certificate for a specific window</h2><p class="lc-note" style="margin-top:6px;max-width:760px">For a regulator submission, litigation hold, M&amp;A diligence or a newsroom fact-check: the TACET proof for the model and window you name, wrapped in a Seal we sign, with the predicate source, the archived surface copies, and a counsel-facing PDF that explains exactly what is and is not being asserted.</p></div></div>
+  <div class="lc-head" style="margin-top:56px"><div><h2>A signed certificate for a specific window</h2><p class="lc-note" style="margin-top:6px;max-width:760px">For a regulator submission, litigation hold, M&amp;A diligence or a newsroom fact-check: the TACET proof for the model and window you name, wrapped in a Seal we sign, with the predicate source, available archived surface copies, and an explanatory PDF that explains exactly what is and is not being asserted.</p></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
     <a class="lc-btn is-primary" href="mailto:info@croviatrust.com?subject=LACUNA%20certificate%20request&body=Target%20(org%2Fmodel)%3A%0AWindow%20(from%20%E2%80%93%20to)%3A%0AUse%20(regulator%20%2F%20litigation%20%2F%20diligence%20%2F%20press)%3A%0A">Request a signed LACUNA certificate</a>
     <a class="lc-btn" href="/registry/tacet/#vendors">I am the model provider</a>
@@ -127,7 +128,7 @@
   </div>
 </footer>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a" defer></script>
 <script>
 (function(){
   var B='/registry/data/tacet/';
@@ -169,7 +170,7 @@
     } else {
       var first=ROWS[0];
       $('featured-body').innerHTML='<div class="lc-big">'+n(L.negative_snapshots_total)+'<small>signed negative observations so far · '+n(L.anchored_epochs)+' epochs anchored</small></div>'+
-        '<p class="lc-note" style="margin-top:14px">The log started on 2026-09-19 at 18:00 UTC. A featured certificate appears here once the first epochs are confirmed in Bitcoin and the daily proof rebuild (04:50 UTC) has run. '+(first?'Most-observed silent model so far: <a href="https://huggingface.co/'+esc(first.target_id)+'" target="_blank" rel="noopener">'+esc(first.target_id)+'</a>.':'')+'</p>'+
+        '<p class="lc-note" style="margin-top:14px">The log started on 2026-09-19 at 18:00 UTC. No featured proof is available from the retrieved index; this does not establish that no proof exists. '+(first?'Highest count of recorded anchored negative epochs in this view: <a href="https://huggingface.co/'+esc(first.target_id)+'" target="_blank" rel="noopener">'+esc(first.target_id)+'</a>.':'')+'</p>'+
         '<div style="margin-top:16px"><a class="lc-btn" href="/registry/tacet/">Watch the log</a></div>';
     }
   }).catch(function(e){ $('tbl').innerHTML='<div class="lc-empty">The TACET log is not reachable right now ('+esc(e.message)+').</div>'; $('featured-body').textContent='—'; });

@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230b">
 <style>
 :root{
   --bg:#050a12;--surface:#0c1524;--surface-2:#111e33;--surface-3:#162640;
@@ -133,7 +134,7 @@ input{font:inherit;color:inherit}
 .loading-bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;transition:width .25s ease;z-index:100;box-shadow:0 0 8px var(--accent)}
 </style>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 
 <div class="loading-bar" id="loading-bar"></div>
 
@@ -158,9 +159,10 @@ input{font:inherit;color:inherit}
 <div class="container">
 
   <div class="page-head">
-    <div class="eyebrow">computed views · refreshed every 6h · signed</div>
+    <div class="eyebrow">computed views · source-dependent · not a legal determination</div>
     <h1>Compliance <span class="accent">Hub</span></h1>
-    <p>Aggregate views computed from the signed evidence layer. Model and organization rankings, Temporal Pressure Index for risk surfacing, and autonomous sonar runs that probe latent training-data presence.</p>
+<aside class="cv-context-note " aria-label="Legacy analytical view"><strong>Legacy analytical view</strong><p>Read the underlying observations and dates. These are historical computed indicators; use the <a href="/registry/tacet/">TACET log</a> for scoped absence proofs.</p></aside>
+    <p>Historical analytical views derived from available Crovia records. Scores and computed indicators are not regulator findings, proof of training-data inclusion or TACET silence verdicts.</p>
   </div>
 
   <div class="subtabs" role="tablist">
@@ -518,6 +520,6 @@ async function boot(){
 
 boot();
 </script>
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a" defer></script>
 </body>
 </html>

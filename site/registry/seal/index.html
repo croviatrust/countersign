@@ -5,7 +5,7 @@
 <title>Crovia Seal &mdash; The Open Provenance Receipt for AI Outputs</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Crovia Seal: a tamper-evident, cryptographically signed receipt attachable to any AI output. Verifiable offline in 3 lines of Python. Apache-2.0 + CC0. The DKIM of the AI era.">
+<meta name="description" content="Crovia Seal: a tamper-evident, cryptographically signed receipt attachable to any AI output. Check receipt integrity offline with the verifier and trusted key. Apache-2.0 + CC0. Open receipts for AI outputs.">
 <meta property="og:title" content="Crovia Seal &mdash; The Open Provenance Receipt for AI Outputs">
 <meta property="og:description" content="Tamper-evident receipts for AI outputs. Verifiable offline. Open standard.">
 <meta property="og:image" content="https://croviatrust.com/og-seal.png?v=20260919">
@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230b">
 <style>
   /* Seal-specific accents */
   .seal-pill {
@@ -162,7 +163,7 @@
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "Crovia Seal (crovia.seal.v1) — cryptographic receipts for AI outputs and observations", "url": "https://croviatrust.com/registry/seal/", "author": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "publisher": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "about": {"@type": "DefinedTerm", "name": "Crovia Seal", "description": "A crovia.seal.v1 object is an Ed25519-signed, canonically serialized receipt binding a subject digest, an issuer and a time to an optional beacon round and OpenTimestamps anchor. Specified in IETF draft-crovia-seal."}, "citation": "https://datatracker.ietf.org/doc/draft-crovia-seal/", "isPartOf": {"@id": "https://croviatrust.com/#website"}}, {"@type": "SoftwareSourceCode", "name": "crovia-seal reference implementation", "codeRepository": "https://github.com/croviatrust/crovia-seal", "programmingLanguage": ["Python", "TypeScript"], "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "downloadUrl": ["https://pypi.org/project/crovia-seal/", "https://www.npmjs.com/package/@crovia/seal"], "runtimePlatform": ["Python >= 3.10", "Node.js >= 18"]}]}</script>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 
 
 
@@ -188,7 +189,7 @@
   <!-- ============ HERO ============ -->
   <section class="cv-hero" style="margin-bottom: 56px;">
     <span class="seal-pill">Open Standard &middot; Apache 2.0 &middot; CC0 spec</span>
-    <h1>The DKIM of<br>the <em>AI era</em>.</h1>
+    <h1>Give AI outputs<br><em>a verifiable receipt.</em></h1>
     <p class="cv-lede">
       Crovia Seal is a tamper-evident, cryptographically signed receipt &mdash;
       about 500 bytes of canonical JSON &mdash; attachable to any AI output:
@@ -205,7 +206,7 @@
       <a class="cv-btn" href="/registry/seal/verify/">Verify a seal in your browser</a>
       <a class="cv-btn" href="/registry/seal/log/">Transparency log</a>
       <a class="cv-btn" href="/registry/seal/spec/">Spec &amp; reference impl</a>
-      <a class="cv-btn" href="#paths">Adopt in 60 seconds</a>
+      <a class="cv-btn" href="#paths">Choose an integration</a>
       <a class="cv-btn" href="#schema">See a seal</a>
     </div>
   </section>
@@ -215,7 +216,7 @@
     <div class="seal-stat">
       <div class="k">Spec version</div>
       <div class="v ok">v0.5</div>
-      <div class="f">draft &middot; impl-complete</div>
+      <div class="f">specification snapshot &middot; not package version</div>
     </div>
     <div class="seal-stat">
       <div class="k">Reference impls</div>
@@ -223,9 +224,9 @@
       <div class="f">Python &middot; TypeScript</div>
     </div>
     <div class="seal-stat">
-      <div class="k">Tests passing</div>
-      <div class="v ok">208 / 208</div>
-      <div class="f">across 4 packages</div>
+      <div class="k">Published Python package</div>
+      <div class="v"><a href="https://pypi.org/project/crovia-seal/">Release history ↗</a></div>
+      <div class="f">Release and test results may change</div>
     </div>
     <div class="seal-stat">
       <div class="k">IETF Internet-Draft</div>
@@ -236,50 +237,33 @@
 
   <!-- ============ EDITORIAL THESIS ============ -->
   <section class="cv-thesis" id="why">
-    <p>
-      AI outputs are generated billions of times per day with <strong>zero
-      forensic trail</strong>. When one causes harm &mdash; a copyright claim,
-      a defamation lawsuit, a regulatory inquiry &mdash; the evidence needed
-      to reconstruct what happened has already evaporated. The logprobs are
-      gone. The model state is gone. The input&ndash;output link is unverifiable.
-    </p>
-    <p>
-      Crovia Seal fixes this, by design, <strong>without requiring cooperation
-      from model vendors</strong>. The seal can be emitted client-side &mdash;
-      by a proxy, by a browser extension, by an IDE plugin. It becomes the
-      <span class="mono">DKIM</span> of the AI era: silent, ubiquitous,
-      eventually mandatory.
-    </p>
-    <p>
-      What Seal is <em>not</em>: not a judge, not a detector, not a blockchain,
-      not surveillance. A seal commits to <strong>hashes of input/output</strong>,
-      not the content itself. Privacy-preserving checks via optional ZK proof
-      bundles are part of the extended spec. The seal records facts; courts judge.
-    </p>
-  </section>
+ <p>AI-generated material often outlives the session that produced it. A receipt can bind hashes of input and output to a signer, declared metadata and chain position, so later reviewers can check that exact record.</p>
+ <p>Seal can be issued at the client, proxy or integration boundary. Verification checks the receipt and, when provided, the original bytes. It does not turn a client assertion into a model-provider attestation.</p>
+ <p><strong>Evidence, not attribution by assumption.</strong> The format is open; integrity, key identity, timestamp evidence and semantic truth are separate questions.</p>
+ </section>
 
   <!-- ============ FIVE KILLERS ============ -->
   <section style="margin-top: 96px;">
     <div class="cv-sec-head">
-      <h2>Five things only Seal does</h2>
-      <span class="cv-sec-meta">that no other receipt format does</span>
+      <h2>Five design choices</h2>
+      <span class="cv-sec-meta">commitments · verification · integration</span>
     </div>
 
     <div class="killer-grid">
       <div class="killer">
         <div class="name">01 &middot; CSC-1</div>
-        <h3>Canonicalization that cannot ambiguate</h3>
-        <p>A strict subset of <span class="mono">RFC 8785</span> that forbids floating-point in signed payloads. The exact bytes that get signed are fully derivable from the seal &mdash; with one canonicalization algorithm and no edge cases.</p>
+        <h3>Deterministic canonicalization</h3>
+        <p>A strict subset of <span class="mono">RFC 8785</span> that forbids floating-point in signed payloads. The exact bytes that get signed are fully derivable from the seal &mdash; with a defined canonicalization algorithm and validation rules.</p>
       </div>
       <div class="killer">
         <div class="name">02 &middot; CIM</div>
-        <h3>Invisible mark that survives copy-paste</h3>
-        <p>Crovia Invisible Mark: zero-width Unicode steganography that embeds the <span class="mono">seal_id</span> directly inside the AI output. The text travels through Word, Telegram, court filings &mdash; the seal id rides along, invisible.</p>
+        <h3>Optional invisible reference</h3>
+        <p>Crovia Invisible Mark: zero-width Unicode steganography that embeds the <span class="mono">seal_id</span> directly inside the AI output. Preservation depends on the destination and its text transformations; a missing mark does not establish anything about authorship.</p>
       </div>
       <div class="killer">
         <div class="name">03 &middot; drand anchor</div>
-        <h3>Cannot be back-dated, ever</h3>
-        <p>Optional anchor against public randomness beacons (<a href="https://drand.love/" target="_blank" rel="noopener">drand</a> by League of Entropy). A seal that anchors to round R proves it was created <em>after</em> the moment R was published. Combined with our substrate's Bitcoin anchor: temporal proof at two layers.</p>
+        <h3>An independently checkable time bound</h3>
+        <p>Optional anchor against public randomness beacons (<a href="https://drand.love/" target="_blank" rel="noopener">drand</a> by League of Entropy). A seal that anchors to round R proves it was created <em>after</em> the moment R was published. A verified later anchor can provide an upper time bound when it actually commits to the receipt.</p>
       </div>
       <div class="killer">
         <div class="name">04 &middot; Browser extension MV3</div>
@@ -288,8 +272,8 @@
       </div>
       <div class="killer">
         <div class="name">05 &middot; OpenAI-compatible proxy</div>
-        <h3>One env var, full conformance</h3>
-        <p>Drop-in replacement for <span class="mono">api.openai.com</span> that seals every response. <span class="mono">CROVIA_INJECT_CIM=true</span>, <span class="mono">CROVIA_BEACON_ANCHOR=true</span>, done. Your enterprise AI is provenance-compliant by default.</p>
+        <h3>Proxy integration</h3>
+        <p>Drop-in replacement for <span class="mono">api.openai.com</span> that seals every response. <span class="mono">CROVIA_INJECT_CIM=true</span>, <span class="mono">CROVIA_BEACON_ANCHOR=true</span>, configure and validate the integration in your environment. Receipts do not establish regulatory compliance.</p>
       </div>
     </div>
   </section>
@@ -297,7 +281,7 @@
   <!-- ============ FOUR ADOPTION PATHS ============ -->
   <section style="margin-top: 96px;" id="paths">
     <div class="cv-sec-head">
-      <h2>Adopt in 60 seconds</h2>
+      <h2>Choose an integration</h2>
       <span class="cv-sec-meta">five paths &middot; pick yours</span>
     </div>
 
@@ -306,7 +290,7 @@
       <div class="path-card">
         <span class="who">01 &middot; AI company</span>
         <h3>Put the proxy in front of your model</h3>
-        <p>Every response you serve carries a cryptographic receipt. Auditors, regulators, and users can prove a given output is &mdash; or is not &mdash; authentically from your system, regardless of the path it travelled.</p>
+        <p>Every response you serve carries a cryptographic receipt. Reviewers can verify whether exact bytes match a receipt signed by a trusted key. The receipt is not independent proof of model authorship.</p>
         <pre><span class="cmt"># add the proxy in front of your endpoint</span>
 pip install -e integrations/proxy
 <span class="vr">CROVIA_UPSTREAM_URL</span>=http://your-model:8000 \
@@ -318,7 +302,7 @@ crovia-proxy --port 443</pre>
       <div class="path-card">
         <span class="who">02 &middot; Individual user</span>
         <h3>Install the browser extension</h3>
-        <p>Every time you use ChatGPT / Claude / Gemini / Perplexity, a <strong>Seal</strong> button appears next to each answer. One click &mdash; the response is sealed with your local Ed25519 key and copied with an invisible Crovia mark that survives paste.</p>
+        <p>Every time you use ChatGPT / Claude / Gemini / Perplexity, a <strong>Seal</strong> button appears next to each answer. One click &mdash; the response is sealed with your local Ed25519 key and copied with an optional Crovia mark that may be stripped by downstream applications.</p>
         <pre><span class="cmt"># build the extension (Chrome/Firefox MV3)</span>
 cd integrations/browser-extension
 npm install &amp;&amp; npm run build
@@ -342,7 +326,7 @@ assert vr.ok, vr.errors</pre>
       <div class="path-card">
         <span class="who">04 &middot; Infrastructure operator</span>
         <h3>Run a transparency log</h3>
-        <p>Public append-only log of every seal an issuer commits to. Download the chain, prove inclusion, catch re-writes. Crovia runs the first mirror — conformance vectors live today; issuers onboard by publishing to the log.</p>
+        <p>Public append-only log of every seal an issuer commits to. Download the chain, inspect entries and compare signed commitments. Crovia runs the first mirror — conformance vectors live today; issuers onboard by publishing to the log.</p>
         <pre><span class="cmt"># browse the public log</span>
 curl https://croviatrust.com/registry/data/seal/public_log.jsonl
 
@@ -429,8 +413,8 @@ re seal verify
       <p>
         Substrate proves Crovia knows how to design append-only signed history.
         Seal is the productization of that knowledge for everyone else's AI
-        outputs. Together they form a complete provenance fabric: <em>what the
-        world said</em>, and <em>what every AI output proved about itself when
+        outputs. Together they provide complementary provenance records: <em>what the
+        world said</em>, and <em>what a receipt issuer asserted when
         it was uttered.</em>
       </p>
     </div>
@@ -498,9 +482,9 @@ re seal verify
         The Seal standard costs nothing and never will &mdash; Apache 2.0 code,
         CC0 spec, permissionless forever. What Crovia offers on top, as a
         service, is the <strong>Seal Ceremony</strong>: a witnessed,
-        Bitcoin-anchored certification of a model release, run with your team.
+        Bitcoin-anchored observation record of a model release, run with your team.
         Your release gets a public, independently verifiable receipt in the
-        Crovia ledger &mdash; the strongest possible answer to any future
+        Crovia ledger &mdash; a dated evidentiary record for future
         &laquo;you never disclosed&raquo; claim.
       </p>
       <p style="margin-top:18px">
@@ -508,7 +492,7 @@ re seal verify
            style="display:inline-block;padding:12px 22px;background:var(--accent);color:#000;font:700 13px var(--sans);border-radius:9px;text-decoration:none">
           Request a Seal Ceremony
         </a>
-        <span style="margin-left:14px;font:400 11px var(--mono);color:var(--text-faint)">info@croviatrust.com &middot; answered within 24h</span>
+        <span style="margin-left:14px;font:400 11px var(--mono);color:var(--text-faint)">info@croviatrust.com &middot; discuss scope</span>
       </p>
     </div>
   </section>
@@ -534,6 +518,6 @@ re seal verify
   </div>
 </footer>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g"></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230a"></script>
 </body>
 </html>

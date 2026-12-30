@@ -32,7 +32,7 @@ from typing import Any
 WEB_ROOT = Path(os.environ.get("CROVIA_WEB_ROOT", "/var/www/crovia"))
 DATA_ROOT = Path(os.environ.get("CROVIA_DATA_ROOT", "/var/www/registry/data"))
 SITE = "https://croviatrust.com"
-SHELL_V = "20260919g"
+SHELL_V = "20261230a"
 KEEP_WEEKS = 104
 
 
@@ -267,6 +267,7 @@ def shell_head(title: str, desc: str, url: str, image: str, jsonld: dict[str, An
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{image}">
 <link rel="stylesheet" href="{SITE}/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="{SITE}/assets/crovia-proof-first.css?v=20261230b">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False).replace('</', '<\\/')}</script>
 <style>
@@ -291,7 +292,7 @@ def shell_head(title: str, desc: str, url: str, image: str, jsonld: dict[str, An
   table.rp td.m{{font:500 12.5px var(--mono)}}
   table.rp a{{color:var(--accent)}}
   .rp-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}}
-  .rp-card{{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px 22px}}
+  .rp-card{{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:20px 22px}}
   .rp-card .k{{font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}}
   .rp-card h3{{font:600 16px/1.25 var(--sans);color:#fff;margin-bottom:8px}}
   .rp-card p{{font-size:13.5px;color:var(--text-soft);line-height:1.55}}
@@ -305,7 +306,7 @@ def shell_head(title: str, desc: str, url: str, image: str, jsonld: dict[str, An
   {extra_css}
 </style>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="{SITE}/" class="cv-brand-link"><img src="{SITE}/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -376,7 +377,7 @@ def render_week(f: dict[str, Any]) -> str:
         end_txt = (f"Finalized {html.escape(str(f.get('finalized_at', '')))} from the files published at that moment; this page does not change afterwards. "
                    f"A correction, if ever needed, is added below with the earlier figures kept.")
     else:
-        end_txt = f"Generated {html.escape(f['generated_at'])} from published files only; regenerated daily until the week closes, then finalized once."
+        end_txt = f"Generated {html.escape(f['generated_at'])} from retrieved public files; generation does not establish a fresh observation."
     jsonld = {
         "@context": "https://schema.org", "@type": "Report", "name": title, "headline": desc, "url": url,
         "datePublished": f["week_start"], "dateModified": f["generated_at"], "inLanguage": "en",
@@ -395,7 +396,7 @@ def render_week(f: dict[str, Any]) -> str:
     body = f"""<main class="rp-wrap">
   <section class="rp-hero">
     <div class="rp-eyebrow">Silence Report · {html.escape(wk)} · {html.escape(f['week_start'])} → {html.escape(f['week_end_exclusive'])} <span class="rp-pill">{status}</span></div>
-    <h1>{fmt_int(f['targets_observed_week'])} models observed, hour by hour. {fmt_int(f['proofs_total'])} carry a signed proof that nothing was disclosed.</h1>
+    <h1>{fmt_int(f['targets_observed_week'])} models observed. {fmt_int(f['proofs_total'])} published silence proofs.</h1>
     <p class="rp-lead">{html.escape(desc)} Every figure below is computed from files you can download and re-check: the <a href="/registry/data/tacet/index.json">epoch index</a>, the <a href="/registry/data/tacet/targets.json">target list</a>, the <a href="/registry/data/tacet/proofs/index.json">proof index</a>. Crovia records what was observed and what was not; it does not grade, rank or accuse.</p>
     <div class="rp-strip">
       <a class="rp-stat" href="/registry/data/tacet/index.json"><div class="n">{fmt_int(f['epochs_week'])}</div><div class="l">hourly epochs this week</div></a>
@@ -407,14 +408,14 @@ def render_week(f: dict[str, Any]) -> str:
     <img class="rp-cardimg" src="/report/{html.escape(wk)}.png?v={html.escape(f['generated_at'][:13])}" alt="Silence Report card {html.escape(wk)}" width="1200" height="630">
   </section>
 
-  <div class="rp-head"><h2>Longest verifiable silences</h2><div class="meta">from <a href="/registry/data/tacet/proofs/index.json">proofs/index.json</a> · each proof verifies in the browser, Bitcoin anchor included</div></div>
+  <div class="rp-head"><h2>Longest verifiable silences</h2><div class="meta">from <a href="/registry/data/tacet/proofs/index.json">proofs/index.json</a> · inspect the scope, signatures and available anchor evidence</div></div>
   <table class="rp"><thead><tr><th>model</th><th>silence</th><th>observed window</th><th>epochs</th><th>proof</th></tr></thead><tbody>{proof_rows(f)}</tbody></table>
 
   <div class="rp-head"><h2>What these numbers mean</h2><div class="meta">definitions in <a href="https://github.com/croviatrust/countersign/blob/main/CANON.md">CANON.md</a></div></div>
   <div class="rp-grid">
     {top_card}
     <div class="rp-card"><div class="k">Silence</div><h3>Observation-bounded, never wall-clock</h3><p>A model is "silent" for the hours in which Crovia looked at its public surfaces and found no disclosure matching the predicate. Hours not observed do not count. The figure is a lower bound on what was checked, not a statement about what the provider did elsewhere.</p></div>
-    <div class="rp-card"><div class="k">Epoch</div><h3>One hour, one sparse Merkle root</h3><p>Every hour the operator commits the set of negative observations to a depth-256 sparse Merkle tree, signs the sheet, opens it with a drand round and closes it with an OpenTimestamps receipt. <a href="/registry/tacet/">How TACET works</a>.</p></div>
+    <div class="rp-card"><div class="k">Epoch</div><h3>One hour, one sparse Merkle root</h3><p>An epoch sheet commits recorded observations to a depth-256 sparse Merkle tree, signs the sheet, opens it with a drand round and may be closed with an OpenTimestamps receipt when anchored. <a href="/registry/tacet/">How TACET works</a>.</p></div>
     <div class="rp-card"><div class="k">Proof</div><h3>A Crovia Seal you can verify offline</h3><p>Each proof wraps the non-inclusion paths for one model across its observed epochs in a <a href="/registry/seal/">crovia.seal.v1</a> object. <code>pip install crovia-tacet-operator crovia-seal</code>, then <code>tacet-operator verify file.seal.json</code>; or <a href="/registry/seal/verify/">paste it in the browser</a>.</p></div>
     <div class="rp-card"><div class="k">Since launch</div><h3>{fmt_int(f['totals']['epochs'])} epochs · {fmt_int(f['totals']['negative_snapshots'])} negative snapshots</h3><p>{fmt_int(f['totals']['targets'])} models on the map since {html.escape(short_ts(f['first_epoch_start']))}; {fmt_int(f['totals']['epochs_anchored'])} epochs anchored; {fmt_int(f['totals']['bitcoin_anchors_confirmed'])} Bitcoin-confirmed substrate anchors in the <a href="/registry/data/substrate/ots_anchors.json">anchor list</a>.</p></div>
     <div class="rp-card"><div class="k">Reuse</div><h3>CC-BY-4.0 · embed the card · subscribe</h3><p>Cite as "Crovia Trust, Silence Report {html.escape(wk)}, {html.escape(url)}". The card is <a href="/report/{html.escape(wk)}.png">{html.escape(wk)}.png</a>; the weekly feed is <a href="/feed.xml">/feed.xml</a>; the same facts as JSON: <a href="/report/report.json">report.json</a>.</p>
@@ -430,7 +431,7 @@ def render_week(f: dict[str, Any]) -> str:
 def render_index(current: dict[str, Any], archive: list[dict[str, Any]]) -> str:
     url = f"{SITE}/report/"
     title = "Crovia Silence Report — weekly, verifiable, from published files"
-    desc = "Every week: how many models Crovia observed hour by hour, how many hourly epochs were anchored in Bitcoin, and the longest verifiable silences, each backed by a signed proof."
+    desc = "Each published week: how many models Crovia observed, how many hourly epochs were anchored in Bitcoin, and the longest verifiable silences, each backed by a signed proof."
     jsonld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url, "description": desc,
               "publisher": {"@type": "Organization", "name": "Crovia Trust", "url": SITE},
               "hasPart": [{"@type": "Report", "name": f"Silence Report {a['week']}", "url": f"{SITE}/report/{a['week']}/"} for a in archive[:20]]}
@@ -442,7 +443,7 @@ def render_index(current: dict[str, Any], archive: list[dict[str, Any]]) -> str:
     body = f"""<main class="rp-wrap">
   <section class="rp-hero">
     <div class="rp-eyebrow">Silence Report · weekly · RSS at /feed.xml</div>
-    <h1>What Crovia saw this week, and what it verifiably did not.</h1>
+    <h1>The weekly record of observed disclosure.</h1>
     <p class="rp-lead">{html.escape(desc)} No grades, no rankings: counts and durations that anyone can recompute from the <a href="/registry/api/">public files</a>. Latest: <a href="/report/{html.escape(current['week'])}/">{html.escape(current['week'])}</a> — {html.escape(headline(current))}</p>
     <a href="/report/{html.escape(current['week'])}/"><img class="rp-cardimg" src="/report/latest.png?v={html.escape(current['generated_at'][:13])}" alt="Latest Silence Report card" width="1200" height="630"></a>
   </section>
