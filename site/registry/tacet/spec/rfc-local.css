@@ -1,0 +1,17 @@
+/* Local presentation only: retain native table layout and all draft text.
+   On narrow screens, scroll existing table wrappers, not the document. */
+@media screen and (max-width: 599px) {
+  div:has(> table.center[id]) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  /* A legacy Seal table is a direct child of a section. Keep its prose
+     outside any scrolling region; allow long cell labels to wrap instead. */
+  section > table.center[id] {
+    width: 100%;
+    min-width: 0;
+  }
+  section > table.center[id] :is(th, td) {
+    overflow-wrap: anywhere;
+  }
+}
