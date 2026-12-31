@@ -258,8 +258,8 @@
       '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4.5l3 3 3-3"/></svg></button>' +
       '<div class="cv-nav-dropdown">' +
       '<a href="https://croviatrust.com/#ecosystem">Crovia ecosystem</a>' +
-      '<a href="/m/">Model records</a>' +
-      '<a href="/report/">Silence Report</a>' +
+      '<a href="https://croviatrust.com/m/">Model records &#8599;</a>' +
+      '<a href="https://croviatrust.com/report/">Silence Report &#8599;</a>' +
       '<a href="/registry/explore/">Evidence Explorer</a>' +
       '<a href="/registry/compliance/">Compliance Hub</a>' +
       '<a href="/registry/api/">Data &amp; API</a>' +
