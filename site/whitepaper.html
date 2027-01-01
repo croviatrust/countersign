@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://croviatrust.com/whitepaper.html">
 <meta property="og:image" content="https://croviatrust.com/og-card.png?v=20260919">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   .wp{max-width:860px;margin:0 auto;padding:56px 24px 80px}
@@ -58,7 +59,7 @@
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Silence you can verify — TACET, Crovia Seal and observation-bounded absence (Crovia whitepaper v3.0)", "url": "https://croviatrust.com/whitepaper.html", "author": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "publisher": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "datePublished": "2026-09-19", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "about": ["AI training data disclosure", "verifiable absence", "transparency logs"], "citation": ["https://datatracker.ietf.org/doc/draft-crovia-seal/", "https://doi.org/10.5281/zenodo.20111130"], "isPartOf": {"@id": "https://croviatrust.com/#website"}}</script>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -69,6 +70,7 @@
 </nav>
 
 <main class="wp">
+<aside class="cv-context-note " aria-label="Versioned whitepaper"><strong>Versioned whitepaper</strong><p>This is the September 2026 whitepaper, not a current operational status report. Read the dated <a href="/registry/tacet/">TACET summary</a> and current <a href="/registry/tacet/spec/">protocol documentation</a> separately.</p></aside>
   <header class="wp-header">
     <div class="wp-eyebrow">Whitepaper · v3.0 · September 2026</div>
     <h1>Verifiable Silence for AI Training Disclosure</h1>
@@ -114,7 +116,7 @@
   <p>What is missing is an <strong>independent, continuous, tamper-evident witness of absence</strong> whose output can be checked by the party it is used against. That is the specification TACET was written to.</p>
 
   <h2 id="tacet">3. TACET in one page</h2>
-  <table>
+  <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Whitepaper table 1, scroll horizontally if needed"><table>
     <tr><th>Element</th><th>What it is</th><th>Why it is there</th></tr>
     <tr><td>Epoch</td><td>One hour, numbered from genesis <code>2026-09-19T18:00:00Z</code>.</td><td>Time is quantised so proofs are about intervals, not instants.</td></tr>
     <tr><td>Beacon</td><td>A <a href="https://drand.love" target="_blank" rel="noopener">drand</a> quicknet round fetched at epoch start; chain hash pinned in the trust root.</td><td>Unpredictable randomness that did not exist before the hour began — a lower time bound.</td></tr>
@@ -124,7 +126,7 @@
     <tr><td>Epoch sheet</td><td>Signed object: map root, previous sheet hash, beacon, snapshots root, size.</td><td>Chains hours together; the thing that gets anchored.</td></tr>
     <tr><td>Anchor</td><td>OpenTimestamps attestation of the sheet hash, confirmed in a Bitcoin block.</td><td>Upper time bound. Only anchored epochs count toward silence.</td></tr>
     <tr><td>Silence proof</td><td>Delta-encoded chain of non-inclusion paths plus negative snapshots, for one target over a range of epochs, wrapped in a Crovia Seal.</td><td>The portable object a court or regulator receives.</td></tr>
-  </table>
+  </table></div>
 
   <h2 id="sandwich">4. The temporal sandwich</h2>
   <p>Every epoch is bounded on both sides by things Crovia does not control.</p>
@@ -146,12 +148,12 @@
   <p>The predicate's source is published in the <code>countersign</code> repository with real-card conformance vectors; its SHA-256 is recorded in every snapshot. A disagreement about a verdict is a disagreement about public code on public bytes — reproducible by either party.</p>
 
   <h2 id="proofs">7. Silence proofs and strength levels</h2>
-  <table>
+  <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Whitepaper table 2, scroll horizontally if needed"><table>
     <tr><th>Level</th><th>Name</th><th>What is proven</th></tr>
     <tr><td>1</td><td><code>map-silence</code></td><td>The slot was empty in every epoch of the range. Says nothing about the world; displayed only as "map silence".</td></tr>
     <tr><td>2</td><td><code>surface-silence</code></td><td>Level 1, and for every counted epoch a negative snapshot exists, is included under that epoch's snapshots root, and carries the epoch's beacon. Only anchored epochs count. <strong>Minimum for any public statement.</strong></td></tr>
     <tr><td>3</td><td><code>witnessed-silence (k/n)</code></td><td>Level 2, and every sheet carries at least <em>k</em> countersignatures from an independent witness set of size <em>n</em>.</td></tr>
-  </table>
+  </table></div>
   <h3>The monotonicity rule</h3>
   <pre>observed_epochs = #{ e : sheet(e).closed.status == "bitcoin" ∧ ∃ negative snapshot for target in e }
 silence_seconds = Σ over observed epochs of (epoch_end − epoch_start)
@@ -178,7 +180,7 @@ print(verify_seal(seal, trust_root))   <span class="c"># signature, canonical fo
 
   <h2 id="status">12. Operational status</h2>
   <p class="fine">As of 2026-09-19. This table is maintained together with the site canon; a component is "live" only if its output file on this domain is updating on schedule.</p>
-  <table>
+  <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Whitepaper table 3, scroll horizontally if needed"><table>
     <tr><th>Component</th><th>Status</th><th>Public output</th></tr>
     <tr><td>TACET operator (hourly epochs, drand, OTS)</td><td><span class="badge badge-live">live</span></td><td><code>/registry/data/tacet/</code> — sheets, snapshots, values, changes, ots, latest.json, targets.json</td></tr>
     <tr><td>TACET predicate <code>hf-card-training-data</code> 1.0.0</td><td><span class="badge badge-live">live</span></td><td>source + vectors in <code>countersign</code></td></tr>
@@ -191,7 +193,7 @@ print(verify_seal(seal, trust_root))   <span class="c"># signature, canonical fo
     <tr><td>Transparency index, provenance graph, passports, compliance hub</td><td><span class="badge badge-arch">archive</span></td><td>derived from the ledger; read-only</td></tr>
     <tr><td>Outreach to model maintainers</td><td><span class="badge badge-off">stopped</span></td><td>voluntarily suspended; no automated contact is made</td></tr>
     <tr><td>Forensic dossiers, memorization probes</td><td><span class="badge badge-live">on request</span></td><td>professional; engagement letter first</td></tr>
-  </table>
+  </table></div>
 
   <h2 id="threats">13. Threat model</h2>
   <ul>
@@ -203,13 +205,13 @@ print(verify_seal(seal, trust_root))   <span class="c"># signature, canonical fo
   </ul>
 
   <h2 id="claims">14. What Crovia does and does not claim</h2>
-  <table>
+  <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Whitepaper table 4, scroll horizontally if needed"><table>
     <tr><th>Crovia says</th><th>Crovia does not say</th></tr>
     <tr><td>"The predicate returned false on these bytes, fetched at these times, from this URL."</td><td>"The provider deliberately kept its training data secret."</td></tr>
     <tr><td>"These hours are bounded by beacon round <em>r</em> and Bitcoin block <em>h</em>."</td><td>"The provider knew it was non-compliant."</td></tr>
     <tr><td>"This is the sum of anchored, observed hours; here is how to recompute it."</td><td>"This model is unsafe / low quality / infringing."</td></tr>
     <tr><td>"Here are the exact bytes; run the predicate yourself."</td><td>"No disclosure existed anywhere in the world."</td></tr>
-  </table>
+  </table></div>
 
   <h2 id="business">15. Public, professional, and money</h2>
   <ul>
@@ -220,14 +222,14 @@ print(verify_seal(seal, trust_root))   <span class="c"># signature, canonical fo
   </ul>
 
   <h2 id="roadmap">16. Roadmap</h2>
-  <table>
+  <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Whitepaper table 5, scroll horizontally if needed"><table>
     <tr><th>Item</th><th>Effect</th><th>Status</th></tr>
     <tr><td>Independent witnesses (countersign protocol)</td><td>Level-3 proofs; removes the single-vantage-point limitation</td><td><span class="badge badge-plan">next</span></td></tr>
     <tr><td>Second predicate: EU AI Act Art. 53 summary template</td><td>Distinguishes "some disclosure" from "the required summary" without grading</td><td><span class="badge badge-plan">planned</span></td></tr>
     <tr><td>Additional surfaces (GitHub READMEs, provider documentation pages)</td><td>Same protocol, more of the world</td><td><span class="badge badge-plan">planned</span></td></tr>
     <tr><td>Provider commitments in production</td><td>Commit-then-reveal available to any provider through the Seal service</td><td><span class="badge badge-plan">planned</span></td></tr>
     <tr><td>Browser verifier for TACET proofs</td><td>Load a <code>.seal.json</code> by URL or paste; verifies signatures, roots, snapshots, silence and the Bitcoin anchors (SPEC §8.6) without installing anything</td><td><span class="badge badge-live">live</span></td></tr>
-  </table>
+  </table></div>
 
   <h2 id="verify">17. How to verify this document's claims</h2>
   <pre><span class="c"># reference + operator (Python ≥ 3.10)</span>
@@ -260,6 +262,6 @@ tacet-operator verify <span class="a">mistralai__Mistral-7B-v0.1</span>.seal.jso
     <div class="cv-foot-meta">&copy; 2026 Crovia Trust · observation facts only · all observation data CC-BY-4.0</div>
   </div>
 </footer>
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261230c" defer></script>
 </body>
 </html>

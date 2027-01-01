@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verify Crovia — live cryptographic proof, in your browser</title>
+<title>Verify Crovia — archive seal verification, in your browser</title>
 <meta name="description" content="Don't trust Crovia — verify it. This page downloads Crovia's real signed ledger seal and checks the Ed25519 signature entirely in your browser. No Crovia server takes part in the verification.">
 <link rel="canonical" href="https://croviatrust.com/proof.html">
 <link rel="icon" type="image/png" href="https://croviatrust.com/logo.png">
-<meta property="og:title" content="Verify Crovia — live cryptographic proof">
+<meta property="og:title" content="Verify Crovia — archive seal verification">
 <meta property="og:description" content="We don't ask for trust. We hand you the math. Verify Crovia's Ed25519-signed ledger seal live, in your own browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://croviatrust.com/proof.html">
@@ -48,8 +48,9 @@
   .pf-note{margin-top:26px;font:400 13px/1.6 var(--sans,system-ui);color:var(--text-muted,#9aa0a6);border-left:2px solid var(--border,#242830);padding-left:16px}
   code{background:#0d0f12;border:1px solid var(--border,#242830);border-radius:5px;padding:1px 6px;font:400 12px var(--mono,monospace);color:#e8eaed}
 </style>
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 </head>
-<body>
+<body class="cv-proof-first">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -69,13 +70,13 @@
     its records can be altered without breaking the seal.
   </p>
   <p class="pf-lede" style="font-size:14px;margin-top:10px">
-    This seal covers the <strong>2026 archive</strong> (the AXIOM ledger of signed observations, read-only since June 2026; the record count is in the seal below).
+    This seal covers the <strong>2026 archive</strong> (the AXIOM ledger of signed observations, silence figures stop in June 2026; later envelopes may represent continued collection, and the seal states its record count).
     The live log is TACET: <a href="/registry/seal/verify/?url=https%3A%2F%2Fcroviatrust.com%2Fregistry%2Fdata%2Ftacet%2Fproofs%2FQwen__Qwen3-32B.seal.json" style="color:var(--accent,#1ec5ff)">verify a silence proof</a>,
     Bitcoin anchors included, on the same principle.
   </p>
 
   <div class="pf-card">
-    <div class="pf-status">
+    <div class="pf-status" role="status" aria-live="polite">
       <span id="dot" class="pf-dot busy"></span>
       <div>
         <div id="verdict" class="pf-verdict">Verifying&hellip;</div>
@@ -127,6 +128,7 @@
   </div>
 </div>
 
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261231a"></script>
 <script>
 const SEAL_URL = "https://croviatrust.com/registry/data/substrate/latest_seal.json";
 const TRUST_URL = "https://croviatrust.com/registry/data/substrate/trust_root.json";
@@ -161,14 +163,19 @@ async function ed25519Verify(sig, msg, pub){
   }
 }
 
-function fail(msg, sub){
-  $('#dot').className = 'pf-dot bad';
+function fail(msg, sub, unavailable){
+  $('#dot').className = unavailable ? 'pf-dot unavailable' : 'pf-dot bad';
   $('#verdict').textContent = msg;
   $('#subverdict').textContent = sub || '';
 }
 
 async function run(){
   $('#rerun').disabled = true;
+  try { await checkArchive(); } catch(e) { fail('Verification unavailable','The archive check could not complete. No signature verdict.',true); } finally { $('#rerun').disabled=false; }
+}
+async function checkArchive(){
+  $('#facts').style.display='none';
+  $('#msg').textContent='';
   $('#dot').className = 'pf-dot busy';
   $('#verdict').textContent = 'Verifying\u2026';
   $('#subverdict').textContent = 'fetching the signed seal';
@@ -177,13 +184,9 @@ async function run(){
   let seal, trust;
   try{
     const [sr, tr] = await Promise.all([fetch(SEAL_URL,{cache:'no-store'}), fetch(TRUST_URL,{cache:'no-store'})]);
-    for (const r of [sr, tr]) {
-      if (r.status === 429) return fail('Rate limited', 'the public data endpoint allows a few requests per second per IP — wait a moment and press "Run it again"');
-      if (!r.ok) return fail('Could not load the seal', 'HTTP ' + r.status + ' from ' + new URL(r.url).pathname);
-    }
-    seal = await sr.json();
-    trust = await tr.json();
-  }catch(e){ return fail('Could not load the seal', String(e)); }
+    seal=await window.CroviaHealth.read(sr);trust=await window.CroviaHealth.read(tr);
+  }catch(e){ return fail('Could not load archive evidence',String(e.message||e)+'. No signature verdict; retry or read the source files.',true); }
+  if(!seal||typeof seal.public_key_hex!=='string'||!seal.public_key_hex.match(/^[0-9a-f]{64}$/i)||typeof seal.signature!=='string'||!seal.signature.match(/^[0-9a-f]{128}$/i)||!trust||typeof trust.public_key_hex!=='string'||!trust.public_key_hex.match(/^[0-9a-f]{64}$/i)) return fail('Incomplete archive evidence','Required public key or signature fields are missing or malformed. No signature verdict.',true);
   stepDone('fetch');
 
   const payload = {}; Object.keys(seal).forEach(k=>{ if(k!=='signature' && k!=='sig_algorithm') payload[k]=seal[k]; });
@@ -199,13 +202,13 @@ async function run(){
 
   const res = await ed25519Verify(sig, msg, pub);
   if(res.ok === null){
-    fail('Your browser can\u2019t run Ed25519 here', 'Use the offline CLI to verify (see note below)');
+    fail('Your browser can\u2019t run Ed25519 here', 'Use the offline CLI to verify (see note below)',true);
     $('#f-engine').textContent = 'not available in this browser';
   } else if(res.ok){
     stepDone('verify');
-    $('#dot').className = 'pf-dot ok';
-    $('#verdict').textContent = 'Signature valid';
-    $('#subverdict').textContent = 'Crovia\u2019s key attested to this exact ledger state';
+    const match=trust.public_key_hex.toLowerCase()===seal.public_key_hex.toLowerCase();
+    if(match){$('#dot').className='pf-dot ok';$('#verdict').textContent='Signature valid · key matches published trust root';$('#subverdict').textContent='The signature matches the bytes and the published key. Independently pin the trust root.';}
+    else{fail('Signature valid · trust root mismatch','The signature checks against its supplied key, but that key differs from the published trust root. No Crovia attribution.',true);}
   } else {
     $('#dot').className = 'pf-dot bad';
     $('#verdict').textContent = 'Signature INVALID';
@@ -219,17 +222,16 @@ async function run(){
   $('#f-pk').textContent = seal.public_key_hex + (keyMatch ? '  \u2713 matches trust root' : '  \u26a0 differs from trust root');
   $('#f-kid').textContent = seal.key_id || '\u2014';
   $('#f-root').textContent = seal.merkle_root;
-  $('#f-leaves').textContent = (seal.leaf_count||0).toLocaleString('en-US');
+  $('#f-leaves').textContent = window.CroviaHealth.format(seal.leaf_count);
   $('#f-at').textContent = seal.sealed_at || '\u2014';
   $('#f-alg').textContent = seal.sig_algorithm || 'ed25519';
   $('#f-engine').textContent = res.engine;
   $('#facts').style.display = 'grid';
-  $('#rerun').disabled = false;
 }
 
 $('#rerun').addEventListener('click', run);
 run();
 </script>
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+
 </body>
 </html>

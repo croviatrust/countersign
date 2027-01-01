@@ -37,7 +37,7 @@ from typing import Any, Dict, List, Optional
 WEB_ROOT = Path(os.environ.get("CROVIA_WEB_ROOT", "/var/www/crovia"))
 DATA_ROOT = Path(os.environ.get("CROVIA_DATA_ROOT", "/var/www/registry/data"))
 SITE = "https://croviatrust.com"
-SHELL_V = "20260919g"
+SHELL_V = "20261230a"
 PREDICATE = "crovia.pred.hf-card-training-data 1.0.0"
 ARCHIVE_PAUSED = "2026-06-01"
 
@@ -163,14 +163,18 @@ def live_verdict(live: Dict[str, Any]) -> Dict[str, str]:
     if live["observations"] == 0:
         return {"key": "pending", "short": "not yet observed", "color": "6c7988",
                 "headline": "In the watch list, not yet observed.",
-                "sentence": "This model is in the current TACET watch list but no epoch has fetched its card yet."}
+                "sentence": "The retrieved TACET watch list records no observations for this model."}
     if live["last_result"] is True:
         return {"key": "found", "short": "disclosure found", "color": "3ddc84",
                 "headline": "A training-data disclosure was found on the model card.",
                 "sentence": "At the last check the published predicate returned true: the card names its training data."}
+    if live.get("last_result") is not False:
+        return {"key": "unknown", "short": "result unknown", "color": "6c7988",
+                "headline": "Last predicate result is unavailable.",
+                "sentence": "No positive or negative outcome can be assigned from the available summary."}
     return {"key": "absent", "short": f"not found \u00b7 {live['observations']} checks", "color": "1ec5ff",
             "headline": "No training-data disclosure found on the model card.",
-            "sentence": "At every check so far the published predicate returned false: the card does not name its training data."}
+            "sentence": "At the last recorded check the published predicate returned false: no matching disclosure was found on the monitored card."}
 
 
 # --------------------------------------------------------------------------- badge
@@ -244,6 +248,7 @@ HEAD_TPL = Template("""<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="$site/og-card.png?v=20260919">
 <link rel="stylesheet" href="$site/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="$site/assets/crovia-proof-first.css?v=20261230c">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">$jsonld</script>
 <style>
@@ -267,7 +272,7 @@ HEAD_TPL = Template("""<!doctype html>
   .mr-head h2{font:700 22px/1.15 var(--sans);letter-spacing:-.02em}
   .mr-head .meta{font:400 11.5px var(--mono);color:var(--text-muted)}
   .mr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-  .mr-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+  .mr-card{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:20px 22px}
   .mr-card .k{font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
   .mr-card h3{font:600 16px/1.25 var(--sans);color:#fff;margin-bottom:8px}
   .mr-card p{font-size:13.5px;color:var(--text-soft);line-height:1.55}
@@ -292,7 +297,7 @@ HEAD_TPL = Template("""<!doctype html>
   @media (max-width:640px){.mr-kv td.k{width:120px}}
 </style>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="$site/" class="cv-brand-link"><img src="$site/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -354,7 +359,7 @@ def render_record(rec: Dict[str, Any]) -> str:
 
     if live:
         v = live_verdict(live)
-        eyebrow = 'Model record <span class="st live">\u25cf live \u00b7 TACET</span>'
+        eyebrow = 'Model record <span class="st">TACET summary</span>'
         verdict_cls = v["key"]
         verdict = v["headline"]
         lead = (f"{v['sentence']} Crovia fetches the <a href=\"{html.escape(hf_url, quote=True)}\" rel=\"noopener\">Hugging Face model card</a> "
@@ -367,10 +372,10 @@ def render_record(rec: Dict[str, Any]) -> str:
         strip = (stat(live["observations"], "signed observations", f"since {short_day(live['first_seen'])}")
                  + stat(live["negative"], "returned \u201cnot found\u201d", "predicate false")
                  + stat(live["anchored"], "epochs confirmed in Bitcoin", "only these count")
-                 + stat(short_ts(live["last_seen"])[:16], "last check (UTC)", "hourly cadence")
-                 + stat(meta.get("epoch") if meta.get("epoch") is not None else "\u2014", "current TACET epoch", "map: " + str(meta.get("map_id") or "").rsplit(":", 1)[-1]))
-        claim_text = (f"As of {meta['generated_at']}, the Hugging Face model card of {tid} "
-                      + ("contained a training-data disclosure" if v["key"] == "found" else "contained no training-data disclosure")
+                 + stat(short_ts(live["last_seen"])[:16], "last recorded check (UTC)", "not a live check")
+                 + stat(meta.get("epoch") if meta.get("epoch") is not None else "\u2014", "latest recorded TACET epoch", "map: " + str(meta.get("map_id") or "").rsplit(":", 1)[-1]))
+        claim_text = (f"At the last recorded check ({live.get('last_seen') or 'unknown time'}), the Hugging Face model card of {tid} "
+                      + ({"found": "returned a positive disclosure predicate", "absent": "returned a negative disclosure predicate"}.get(v["key"], "has no established predicate outcome"))
                       + f" according to predicate {PREDICATE}; {live['observations']} signed observations, {live['anchored']} anchored in Bitcoin.")
     else:
         eyebrow = 'Model record <span class="st">2026 archive \u00b7 read-only</span>'
@@ -415,6 +420,7 @@ def render_record(rec: Dict[str, Any]) -> str:
     <h1><span class="org">{html.escape(org)} /</span> {html.escape(model)}</h1>
     <div class="mr-verdict {verdict_cls}">{html.escape(verdict)}</div>
     <p class="mr-lead">{lead}</p>
+    <aside class="cv-context-note"><strong>Recorded evidence</strong><p>Read the observation dates below. Generating this page does not constitute a new observation.</p></aside>
     <div class="mr-strip">{strip}</div>
   </section>
 """)
@@ -426,7 +432,7 @@ def render_record(rec: Dict[str, Any]) -> str:
         vurl = f"/registry/seal/verify/?url={html.escape(purl, quote=True).replace('&', '%26')}"
         parts.append(f"""
   <div class="mr-card"><div class="k">Level-2 silence proof</div><h3>A signed proof exists for this model</h3>
-    <p>The proof wraps every negative observation of <b>{tid_e}</b> in a <a href="/registry/seal/">Crovia Seal</a>: sparse-Merkle non-inclusion for each epoch, the drand round that opened it and the OpenTimestamps receipt that closed it. Your browser checks all of it, Bitcoin anchor included.</p>
+    <p>The proof wraps every negative observation of <b>{tid_e}</b> in a <a href="/registry/seal/">Crovia Seal</a>: sparse-Merkle non-inclusion for each epoch, the drand round that opened it and the OpenTimestamps receipt that closed it. The verifier checks the supplied proof and available temporal evidence; network anchor checks are optional.</p>
     <div class="mr-btns"><a class="mr-btn pri" href="{vurl}">Verify in your browser</a><a class="mr-btn" href="{html.escape(purl, quote=True)}">proof .seal.json</a></div>
     <pre>pip install crovia-tacet-operator crovia-seal
 curl -sO {html.escape(purl)}
@@ -434,14 +440,14 @@ tacet-operator verify {html.escape(slug(tid))}.seal.json</pre>
   </div>""")
     elif live:
         parts.append(f"""
-  <div class="mr-card"><div class="k">Epoch sheets</div><h3>Every observation is in the public log</h3>
-    <p>Each hourly epoch sheet lists the snapshot of <b>{tid_e}</b> with its signature and its leaf in the sparse Merkle map. Featured models get a wrapped level-2 proof automatically; for any other model you can <a href="/registry/lacuna/#request">request a certificate</a> and receive the same object.</p>
+  <div class="mr-card"><div class="k">Epoch sheets</div><h3>Inspect published epoch records</h3>
+    <p>A recorded epoch sheet can list the snapshot of <b>{tid_e}</b> with its signature and its leaf in the sparse Merkle map. When evidence is available, featured models may have a wrapped proof; for another model you can <a href="/registry/lacuna/#request">request a certificate</a> to assess what evidence is available.</p>
     <div class="mr-btns"><a class="mr-btn pri" href="/registry/data/tacet/latest.json">latest epoch sheet</a><a class="mr-btn" href="/registry/data/tacet/targets.json">targets.json</a><a class="mr-btn" href="/registry/tacet/#verify">how to verify</a></div>
   </div>""")
     else:
         parts.append(f"""
   <div class="mr-card"><div class="k">Archive ledger</div><h3>Signed observations in the AXIOM ledger</h3>
-    <p>The 2026 archive is a signed, append-only ledger sealed with Ed25519 and anchored in Bitcoin. The observations of <b>{tid_e}</b> are in it; the seal over the whole ledger verifies in your browser.</p>
+    <p>The 2026 archive is a signed, append-only ledger sealed with Ed25519 and anchored in Bitcoin. The observations of <b>{tid_e}</b> are in it; open the verifier to check the available archive seal.</p>
     <div class="mr-btns"><a class="mr-btn pri" href="/proof.html">Verify the ledger seal</a><a class="mr-btn" href="/registry/explore/?subject={html.escape(tid.replace('/', '%2F'), quote=True)}">open in Evidence Explorer</a></div>
   </div>""")
     parts.append(f"""
@@ -449,7 +455,7 @@ tacet-operator verify {html.escape(slug(tid))}.seal.json</pre>
     <ul class="mr-list">
       <li><b>Surface:</b> the raw model card on Hugging Face{' (' + link(live['surface'], 'last fetched URL') + ')' if live and live.get('surface') else ''}. A disclosure published elsewhere is not seen here.</li>
       <li><b>Predicate:</b> <code>{PREDICATE}</code> &mdash; a pure function of the bytes, published with its hash. It accepts thin disclosures; it never rates quality.</li>
-      <li><b>Time:</b> {'each epoch is opened by a drand round and closed by a Bitcoin block, so the window is not chosen by Crovia' if live else 'the day count is bounded by the first and last observation and stopped when observation paused'}.</li>
+      <li><b>Time:</b> {'counted anchored epochs have the required temporal evidence; gaps are not observations' if live else 'the day count is bounded by the first and last observation and stopped when observation paused'}.</li>
       <li><b>Not a grade.</b> Crovia does not rank, score or accuse. It records what was observable, signs it, and lets anyone check.</li>
     </ul>
   </div>
@@ -471,7 +477,7 @@ tacet-operator verify {html.escape(slug(tid))}.seal.json</pre>
     badge_svg_url = f"{SITE}/badge/m/{tid}.svg"
     badge_json_url = f"{SITE}/badge/m/{tid}.json"
     parts.append(f"""
-<div class="mr-head"><h2>Embed the record</h2><div class="meta">badge regenerates hourly \u00b7 links back here</div></div>
+<div class="mr-head"><h2>Embed the record</h2><div class="meta">badge reflects its last generation \u00b7 links back here</div></div>
 <div class="mr-grid">
   <div class="mr-card"><div class="k">Badge</div><h3><img src="{html.escape(badge_svg_url, quote=True)}" alt="Crovia badge for {tid_q}" style="vertical-align:middle;height:20px"></h3>
     <pre>[![Crovia]({html.escape(badge_svg_url)})]({html.escape(canonical)})</pre>
@@ -525,18 +531,18 @@ def render_index(records: Dict[str, Dict[str, Any]], meta: Dict[str, Any]) -> st
                         f'<link rel="alternate" type="application/json" href="{SITE}/registry/data/model_records.json">')
     body = f"""
   <section class="mr-hero">
-    <div class="mr-eyebrow">Model records <span class="st live">\u25cf {len(live)} live</span> <span class="st">{len(arch_only)} archive</span></div>
+    <div class="mr-eyebrow">Model records <span class="st live">\u25cf {len(live)} watch-list entries</span> <span class="st">{len(arch_only)} archive</span></div>
     <h1>Training-data disclosure, <span style="color:var(--accent)">model by model</span>.</h1>
     <p class="mr-lead">One page per observed model: what the Hugging Face card said about its training data at every signed check, how many of those checks are confirmed in Bitcoin, and how to verify it without trusting Crovia. Models in the current <a href="/registry/tacet/">TACET</a> watch list are observed hourly; the rest are read-only records from the 2026 archive.</p>
-    <div class="mr-strip">{stat(len(live), "models observed live", "TACET watch list")}{stat(n_absent, "no disclosure found", "at the last check")}{stat(n_found, "disclosure found", "predicate true")}{stat(n_anch, "with Bitcoin-anchored epochs")}{stat(len(arch_only), "archive-only records", f"paused {ARCHIVE_PAUSED}")}</div>
+    <div class="mr-strip">{stat(len(live), "watch-list entries", "TACET watch list")}{stat(n_absent, "no disclosure found", "at the last check")}{stat(n_found, "disclosure found", "predicate true")}{stat(len(live)-n_found-n_absent, "not classified", "pending or unknown")}{stat(n_anch, "with Bitcoin-anchored epochs")}{stat(len(arch_only), "archive-only records", f"paused {ARCHIVE_PAUSED}")}</div>
   </section>
   <div class="mr-head"><h2>Find a model</h2><div class="meta">filters both tables \u00b7 <a href="/registry/data/model_records.json" style="color:var(--accent)">model_records.json</a></div></div>
-  <input id="q" type="search" placeholder="org/model \u2026" autocomplete="off" style="width:100%;max-width:520px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font:500 14px var(--mono);color:#fff;outline:none">
-  <div class="mr-head"><h2>Live \u00b7 TACET watch list</h2><div class="meta">sorted by anchored epochs</div></div>
+  <input id="q" type="search" aria-label="Filter model records" placeholder="org/model \u2026" autocomplete="off" style="width:100%;max-width:520px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font:500 14px var(--mono);color:#fff;outline:none">
+  <div class="mr-head"><h2>TACET watch-list summary</h2><div class="meta">sorted by anchored epochs</div></div>
   <table class="mr-kv" id="t-live"><thead><tr><td class="k">model</td><td class="k">training data on card</td><td class="k">anchored epochs</td></tr></thead><tbody>{live_rows}</tbody></table>
   <div class="mr-head"><h2>2026 archive \u00b7 read-only</h2><div class="meta">observation-bounded days \u00b7 observation paused {ARCHIVE_PAUSED}</div></div>
   <table class="mr-kv" id="t-arch"><thead><tr><td class="k">model</td><td class="k">archive record</td><td class="k">observations</td></tr></thead><tbody>{arch_rows}</tbody></table>
-  <p class="mr-end">Generated {html.escape(short_ts(meta['generated_at']))}. A model missing here was never observed by Crovia; <a href="/registry/lacuna/#request">request a witness</a> to add it.</p>
+  <p class="mr-end">Generated {html.escape(short_ts(meta['generated_at']))}. A missing model has no record in this generated index; <a href="/registry/lacuna/#request">request a witness</a> to add it.</p>
 <script>
 (function(){{var q=document.getElementById('q');var rows=document.querySelectorAll('tr[data-t]');q.addEventListener('input',function(){{var v=q.value.trim().toLowerCase();rows.forEach(function(r){{r.style.display=(!v||r.getAttribute('data-t').indexOf(v)>=0)?'':'none';}});}});}})();
 </script>

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 <style>
 :root {
   --ink:#000; --panel:#0a1018; --line:rgba(30,197,255,0.16);
@@ -59,7 +60,7 @@ article strong{color:#fff}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://croviatrust.com/og-seal.png?v=20260919">
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -90,6 +91,6 @@ const r = await fetch('/registry/seal/threat-model/THREAT_MODEL.md', { cache: 'n
 const md = await r.text();
 document.getElementById('md').innerHTML = marked.parse(md);
 </script>
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261231a" defer></script>
 </body>
 </html>

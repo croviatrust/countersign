@@ -51,12 +51,12 @@
     var burger = e.target.closest("[data-cv-burger]");
     if (burger) {
       var links = document.getElementById("cv-nav-links");
-      if (links) links.classList.toggle("is-open");
+      if (links) {var open=links.classList.toggle("is-open");burger.setAttribute("aria-expanded",String(open));burger.setAttribute("aria-controls","cv-nav-links");}
       return;
     }
     // close 'More' dropdown when clicking outside
     var more = document.querySelector(".cv-nav-more.is-open");
-    if (more && !more.contains(e.target)) more.classList.remove("is-open");
+    if (more && !more.contains(e.target)){more.classList.remove("is-open");var control=more.querySelector("[data-cv-more]");if(control)control.setAttribute("aria-expanded","false");}
   });
 
   // ---- nav: more dropdown ----
@@ -64,7 +64,7 @@
     var btn = e.target.closest("[data-cv-more]");
     if (!btn) return;
     var p = btn.parentElement;
-    if (p) p.classList.toggle("is-open");
+    if (p) {var open=p.classList.toggle("is-open");btn.setAttribute("aria-expanded",String(open));}
   });
 
   // ---- status pill ----
@@ -77,49 +77,64 @@
     if (label && text) label.textContent = text;
   }
 
-  function minutesSince(iso) {
-    if (!iso) return null;
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return null;
-    return Math.round((Date.now() - d.getTime()) / 60000);
-  }
+  // ---- Read-only presentation health. HTTP success is not a valid data object. ----
+  var Health = (function () {
+    function object(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
+    function number(v) { return typeof v === "number" && Number.isFinite(v) && v >= 0; }
+    function time(v) { return typeof v === "string" && v !== "" ? Date.parse(v) : NaN; }
+    function iso(v) { return Number.isFinite(time(v)) ? new Date(time(v)).toISOString().replace("T", " ").replace(".000Z", " UTC") : "Unavailable"; }
+    function age(v, now) { var t = time(v); return Number.isFinite(t) && t <= now + 5*60000 ? Math.max(0, Math.floor((now-t)/60000)) : null; }
+    function format(v) { return number(v) ? v.toLocaleString("en-US") : "Unavailable"; }
+    function validLatest(v) {
+      var s = object(v) && v.latest_sheet;
+      return object(s) && Number.isSafeInteger(v.latest_epoch) && v.latest_epoch >= 0 && s.epoch === v.latest_epoch &&
+        Number.isSafeInteger(s.snapshots) && s.snapshots >= 0 && Number.isSafeInteger(s.negative) && s.negative >= 0 && s.negative <= s.snapshots &&
+        number(v.epochs) && number(v.anchored_epochs) && v.anchored_epochs <= v.epochs && number(v.negative_snapshots_total) &&
+        Number.isFinite(time(s.epoch_start)) && Number.isFinite(time(s.epoch_end)) && time(s.epoch_end) > time(s.epoch_start);
+    }
+    function classify(v, now) {
+      now = now == null ? Date.now() : now;
+      var empty = {state: "unavailable", label: "Data unavailable", reason: "The latest summary could not be read as a valid object.", observed: "Unavailable", epoch: "Unavailable", generated: "Unavailable"};
+      if (!validLatest(v)) return empty;
+      var s=v.latest_sheet, st=object(v.status)?v.status:null, o=st&&object(st.observation)?st.observation:null;
+      var fresh=[age(s.epoch_end,now),age(v.generated_at,now),age(st&&st.as_of,now),age(o&&o.last_observed_at,now)];
+      var state="unknown", reason="Freshness cannot be established; a missing timestamp or operator status is not a live check.";
+      if (fresh.some(function(a){return a!==null&&a>=120;}) || (st&&st.state==="stale")) {state="stale";reason="Observation or publication is overdue. Unobserved hours contribute no silence.";}
+      else if (fresh.some(function(a){return a===null;})) { /* unknown */ }
+      else if (st.state==="degraded" || s.snapshots===0) {state="degraded";reason=s.snapshots===0?"The latest epoch has no observations. No additional silence is established by an empty epoch.":"The operator reports reduced coverage or pending work.";}
+      else if (st.state==="ok" && s.snapshots>0) {state="ok";reason="Recent observations and publication timestamps; independent verification is separate.";}
+      var labels={ok:"Recent observations",stale:"Observation delayed",degraded:"Observation degraded",unknown:"Freshness unknown"};
+      return {state:state,label:labels[state],reason:reason,observed:iso(o&&o.last_observed_at),epoch:"#"+v.latest_epoch+" · "+iso(s.epoch_end),generated:iso(v.generated_at)};
+    }
+    async function read(response) {
+      if(!response.ok) throw new Error("HTTP "+response.status);
+      var body=await response.text();
+      if(!body.trim()) throw new Error("Empty response");
+      var v; try{v=JSON.parse(body);}catch(e){throw new Error("Invalid JSON response");}
+      if(!object(v)) throw new Error("Expected a JSON object");
+      return v;
+    }
+    function pulseValid(v) { return object(v) && object(v.ledger) && object(v.silence) && object(v.anchors) && [v.ledger.n_envelopes_total,v.silence.n_targets,v.silence.total_days,v.silence.median_silence_days,v.anchors.distinct_roots].every(number); }
+    function text(id,value) { var el=document.getElementById(id);if(el)el.textContent=value; }
+    function paint(id,h) { var el=document.getElementById(id);if(!el)return;el.dataset.state=h.state;el.textContent=h.label; }
+    return {read:read,object:object,number:number,format:format,iso:iso,age:age,validLatest:validLatest,classify:classify,pulseValid:pulseValid,text:text,paint:paint};
+  })();
+  window.CroviaHealth=Health;
 
   var TACET_URL = IS_CROVIA_ROOT ? "/registry/data/tacet/latest.json" : ORIGIN_PUBLIC + "/registry/data/tacet/latest.json";
-
   async function probe() {
-    if (!document.getElementById("cv-nav-status")) return;
-    // Primary signal: the TACET log. One sheet per hour; >2h without a sheet is a warning.
+    var pill=document.getElementById("cv-nav-status");if(!pill)return;
+    pill.setAttribute("role","status");
     try {
-      var rt = await fetch(TACET_URL, { cache: "no-store", headers: { "Accept": "application/json" } });
-      if (!rt.ok) throw new Error("HTTP " + rt.status);
-      var t = await rt.json();
-      var sh = t.latest_sheet || {};
-      var sinceEnd = minutesSince(sh.epoch_end);
-      var label = "epoch #" + t.latest_epoch;
-      if (sinceEnd != null && sinceEnd > 125) setPill("warn", label + " · " + Math.round(sinceEnd / 60) + "h ago");
-      else setPill("ok", label + " · live");
-      return;
-    } catch (e0) { /* fall through to the legacy registry stats */ }
-    try {
-      var r = await fetch(STATS_URL, { cache: "no-store", headers: { "Accept": "application/json" } });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      var s = await r.json();
-      var ageMin = minutesSince(s.updated_at);
-      if (ageMin != null && ageMin > 240) setPill("warn", "stale " + ageMin + "m");
-      else setPill("ok", ageMin != null ? "live · " + ageMin + "m" : "live");
+      var response=await fetch(TACET_URL,{cache:"no-store",headers:{Accept:"application/json"}});
+      var t=await Health.read(response), h=Health.classify(t);
+      setPill(h.state==="ok"?"ok":h.state==="unavailable"?"down":"warn",h.label+(Health.validLatest(t)?" · #"+t.latest_epoch:""));
+      pill.title=h.reason+" Last observed: "+h.observed+". Latest epoch: "+h.epoch+".";
     } catch (e) {
-      try {
-        var r2 = await fetch("/data/substrate/stats.json", { cache: "no-store" });
-        if (!r2.ok) throw new Error("HTTP " + r2.status);
-        var s2 = await r2.json();
-        var age2 = minutesSince(s2.latest_issued_at);
-        if (age2 != null && age2 > 1440) setPill("warn", "stale " + Math.round(age2 / 60) + "h");
-        else setPill("ok", "live");
-      } catch (e2) {
-        setPill("down", "offline");
-      }
+      setPill("down","TACET data unavailable");pill.title="The summary could not be retrieved or parsed. No live status claimed.";
     }
   }
+
   probe();
   setInterval(probe, 60 * 1000);
 
@@ -131,7 +146,16 @@
         return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
       });
     }
-    function onKey(e) { if (e.key === "Escape") close(); }
+    function onKey(e) {
+      if (!back || !back.classList.contains("is-on")) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key !== "Tab") return;
+      var items = Array.from(card.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){return el.getClientRects().length > 0;});
+      if (!items.length) { e.preventDefault(); card.focus(); return; }
+      var first=items[0],last=items[items.length-1],active=document.activeElement;
+      if (e.shiftKey && (active===first || !card.contains(active))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (active===last || !card.contains(active))) { e.preventDefault(); first.focus(); }
+    }
     function ensure() {
       if (back) return;
       back = document.createElement("div");
@@ -140,6 +164,8 @@
       card.className = "cv-proof";
       card.setAttribute("role", "dialog");
       card.setAttribute("aria-modal", "true");
+      card.setAttribute("aria-labelledby", "cv-proof-dialog-title");
+      card.setAttribute("tabindex", "-1");
       back.appendChild(card);
       document.body.appendChild(back);
       back.addEventListener("click", function (e) { if (e.target === back) close(); });
@@ -167,7 +193,7 @@
       }).join("");
       card.innerHTML =
         '<div class="cv-proof-head"><div><div class="cv-proof-eyebrow">Cryptographic proof</div>' +
-        '<div class="cv-proof-title">' + esc(data.title || "Signed observation") + '</div>' +
+        '<div class="cv-proof-title" id="cv-proof-dialog-title">' + esc(data.title || "Signed observation") + '</div>' +
         (data.subtitle ? '<div class="cv-proof-sub">' + esc(data.subtitle) + '</div>' : "") + '</div>' +
         '<button class="cv-proof-x" data-proof-close aria-label="Close">&times;</button></div>' +
         '<div class="cv-proof-rows">' + rows + '</div>' +
@@ -228,11 +254,12 @@
       a('/agents/', 'For agents') +
       a('https://causari.dev', 'Causari &#8599;', true) +
       '<div class="cv-nav-more">' +
-      '<button class="cv-nav-more-btn" data-cv-more>More' +
+      '<button class="cv-nav-more-btn" data-cv-more aria-expanded="false">More' +
       '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4.5l3 3 3-3"/></svg></button>' +
       '<div class="cv-nav-dropdown">' +
-      '<a href="/m/">Model records</a>' +
-      '<a href="/report/">Silence Report</a>' +
+      '<a href="https://croviatrust.com/#ecosystem">Crovia ecosystem</a>' +
+      '<a href="https://croviatrust.com/m/">Model records &#8599;</a>' +
+      '<a href="https://croviatrust.com/report/">Silence Report &#8599;</a>' +
       '<a href="/registry/explore/">Evidence Explorer</a>' +
       '<a href="/registry/compliance/">Compliance Hub</a>' +
       '<a href="/registry/api/">Data &amp; API</a>' +

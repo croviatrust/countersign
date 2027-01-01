@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crovia for AI agents — proof that your agents did not leak secrets or customer data</title>
-<meta name="description" content="PNX (Proof of Non-Exfiltration) gives security and compliance teams a signed, offline-verifiable statement that none of their protected assets appeared in an AI agent's outbound traffic during a run. Open specification, open-source verifiers, a 4-week pilot for agent fleets.">
+<title>Crovia for AI agents — verifiable evidence of witnessed outbound traffic</title>
+<meta name="description" content="PNX produces independently checkable, signed claims about protected-asset fingerprints within witnessed outbound traffic. The proof does not establish capture completeness.">
 <link rel="canonical" href="https://croviatrust.com/agents/">
 <link rel="icon" type="image/png" href="https://croviatrust.com/logo.png">
 <meta property="og:title" content="Crovia for AI agents — proof of non-exfiltration">
-<meta property="og:description" content="When your auditor asks whether anything left during an agent run, hand them a proof they can verify without trusting you, the agent vendor or Crovia.">
+<meta property="og:description" content="Verify a signed, scoped statement about witnessed traffic. Assess witness identity and completeness separately.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://croviatrust.com/agents/">
 <meta property="og:image" content="https://croviatrust.com/og-card.png?v=20260919">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://croviatrust.com/agents/#pilot","name":"Agent Evidence Pilot","serviceType":"AI agent non-exfiltration evidence (PNX witnessing)","provider":{"@type":"Organization","name":"Crovia Trust","url":"https://croviatrust.com/","email":"info@croviatrust.com"},"areaServed":"Worldwide","description":"Four-week engagement: a PNX egress witness on a team's AI agents, signed proofs of non-exfiltration per run, and an evidence pack for the team's auditor."},{"@type":"WebPage","@id":"https://croviatrust.com/agents/","url":"https://croviatrust.com/agents/","name":"Crovia for AI agents","isPartOf":{"@type":"WebSite","url":"https://croviatrust.com/","name":"Crovia"},"about":{"@id":"https://croviatrust.com/agents/#pilot"}}]}</script>
 <style>
@@ -58,7 +59,7 @@
   .ag-steps .x{color:#ff8a80}
 </style>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -69,26 +70,28 @@
 </nav>
 <main class="ag-wrap">
   <section class="ag-hero">
+<aside class="cv-context-note " aria-label="Evidence boundary"><strong>Evidence boundary</strong><p>Verification, witness identity and completeness are different questions. A cryptographically valid proof is not a guarantee of zero leakage.</p></aside>
     <div class="ag-eyebrow">For security, platform and compliance teams running AI agents</div>
-    <h1>Prove what your agents <em>did not</em> send.</h1>
-    <p class="ag-lead">Your coding and support agents read source, secrets and customer data. When an auditor, a customer or an incident asks <i>"did any of this leave?"</i>, today the only answer is the agent vendor's own log. <b>PNX</b> (Proof of Non-Exfiltration) turns every agent run into a signed proof that none of your protected assets appeared in its outbound traffic, which anyone can verify offline without trusting you, the vendor or Crovia.</p>
+    <h1>Know what the witness <em>actually saw</em>.</h1>
+    <p class="ag-lead">Your coding and support agents read source, secrets and customer data. When an auditor, a customer or an incident asks <i>"did any of this leave?"</i>, a vendor log may not be enough. <b>PNX</b> (Proof of Non-Exfiltration) produces a signed, independently checkable statement about protected-asset fingerprints within the captured outbound traffic. It does not establish that the witness captured all traffic or that its claims are true.</p>
     <div class="ag-cta">
-      <a class="cv-btn cv-btn-primary" href="mailto:info@croviatrust.com?subject=Agent%20Evidence%20Pilot">Book a pilot</a>
-      <a class="cv-btn" href="#demo">See a live proof</a>
-      <a class="cv-btn" href="#try">Try it in CI in 5 minutes</a>
+      <a class="cv-btn cv-btn-primary" href="mailto:info@croviatrust.com?subject=Agent%20Evidence%20Pilot">Discuss a pilot</a>
+      <a class="cv-btn" href="#demo">Inspect a conformance proof</a>
+      <a class="cv-btn" href="#try">Explore integrations</a>
       <a class="cv-btn" href="/registry/tacet/spec/#pnx">Read the specification</a>
     </div>
-    <p class="ag-quote">"During this run, none of these protected assets appeared in the agent's outbound traffic." That is a statement your auditor can check alone.</p>
+    <p class="cv-evidence-boundary">For complementary developer tools, see <a href="/#ecosystem">the Crovia Trust ecosystem</a>: code survival, configuration evidence and command preview are different questions.</p>
+    <p class="ag-quote">"These fingerprints were absent from the witnessed run, within the declared detection scope." Check the proof, witness key and scope separately.</p>
   </section>
 
   <div class="ag-head"><h2 id="how">How it works</h2><p>Same construction as TACET, our production transparency log: salted fingerprints, a sparse Merkle map, signed sheets, offline verifiers.</p></div>
   <div class="ag-grid">
-    <div class="ag-card"><div class="k">1 · Witness</div><h3>Everything the agent sends is fingerprinted</h3><p>A witness sits where outbound bytes are visible: Causari's local proxy (<code>re proxy --pnx</code>), your LLM gateway logs, or a CI step. Request bodies are cut into k-grams, hashed with a per-run salt and committed to a sparse Merkle map. The witness signs the <b>run sheet</b>, and an optional <b>reach record</b> lists every destination the run tried to reach under your allowlist.</p></div>
-    <div class="ag-card"><div class="k">2 · Prove</div><h3>Per asset: absent, or exposed</h3><p>For each protected asset (API keys, customer files, source directories) the prover attaches a non-inclusion path against the run root. If an asset <i>did</i> appear, the same object becomes signed evidence of the exposure. Any shared substring of <b>47 bytes or more</b> is always detected, including inside JSON request bodies.</p></div>
-    <div class="ag-card"><div class="k">3 · Verify</div><h3>Offline, by anyone, with open code</h3><p>The auditor gets the proof, a ~kilobyte <a href="/registry/seal/">Crovia Seal</a>, and optionally the assets. Three independent verifiers (Python, JavaScript in the browser, Rust) agree byte for byte on public conformance vectors. The proof contains no traffic bytes and nothing about the assets except their SHA-256.</p></div>
+    <div class="ag-card"><div class="k">1 · Witness</div><h3>Captured outbound traffic is fingerprinted</h3><p>A witness sits where outbound bytes are visible: Causari's local proxy (<code>re proxy --pnx</code>), your LLM gateway logs, or a CI step. Request bodies are cut into k-grams, hashed with a per-run salt and committed to a sparse Merkle map. The witness signs the <b>run sheet</b>, and an optional <b>reach record</b> lists every destination the run tried to reach under your allowlist.</p></div>
+    <div class="ag-card"><div class="k">2 · Prove</div><h3>A scoped finding for each asset</h3><p>For each protected asset (API keys, customer files, source directories) the prover attaches a non-inclusion path against the run root. If an asset <i>did</i> appear, the same object becomes signed evidence of the exposure. Detection guarantees apply only to the representations and capture boundary defined by the PNX specification.</p></div>
+    <div class="ag-card"><div class="k">3 · Verify</div><h3>Offline, by anyone, with open code</h3><p>The auditor gets the proof, a ~kilobyte <a href="/registry/seal/">Crovia Seal</a>, and optionally the assets. Three independent verifiers (Python, JavaScript in the browser, Rust) agree byte for byte on public conformance vectors. The proof carries commitments rather than raw traffic; assess the disclosed metadata before sharing it.</p></div>
   </div>
 
-  <div class="ag-head"><h2 id="demo">Verify a real proof, here, now</h2><p>These are the public PNX conformance proofs from the specification, verified in your browser by the same open-source code as <a href="/registry/seal/verify/">/registry/seal/verify/</a>. Nothing is sent to any server: open the network tab and check.</p></div>
+  <div class="ag-head"><h2 id="demo">Inspect a signed conformance example</h2><p>These are the public PNX conformance proofs from the specification, verified in your browser by the same open-source code as <a href="/registry/seal/verify/">/registry/seal/verify/</a>. The examples are downloaded; verification runs in the browser. These are conformance examples, not customer traffic.</p></div>
   <div class="ag-demo-btns">
     <button class="cv-btn" data-case="clean">1 · Clean run</button>
     <button class="cv-btn" data-case="exposure">2 · Leaky run</button>
@@ -103,15 +106,15 @@
 
   <div class="ag-head"><h2 id="why">Why teams need this now</h2></div>
   <div class="ag-grid">
-    <div class="ag-card"><div class="k">Audit</div><h3>Evidence, not screenshots</h3><p>SOC 2, ISO/IEC 42001 and customer security questionnaires now ask how AI agents are controlled. A per-run proof is an artefact you can attach to the control, and it holds up without asking anyone to trust your logs.</p></div>
-    <div class="ag-card"><div class="k">Regulation</div><h3>DORA, GDPR, EU AI Act</h3><p>Financial entities under DORA and every controller under GDPR Art. 33 must be able to show what happened, and what did not, around an ICT incident. PNX gives you a dated, signed statement for each agent run.</p></div>
-    <div class="ag-card"><div class="k">Sales</div><h3>For agent platforms</h3><p>If you sell an agent to enterprises, ship proofs of non-exfiltration as a feature. Your customers verify them without trusting you. We work with platforms that want to embed the witness.</p></div>
+    <div class="ag-card"><div class="k">Audit</div><h3>Evidence, not screenshots</h3><p>SOC 2, ISO/IEC 42001 and customer security questionnaires now ask how AI agents are controlled. A per-run proof is an artefact you can attach to the control, and it lets reviewers verify the signed statement and assess witness coverage independently.</p></div>
+    <div class="ag-card"><div class="k">Regulation</div><h3>DORA, GDPR, EU AI Act</h3><p>A scoped, dated record can support incident documentation and audit evidence. PNX does not determine legal compliance or replace an incident investigation.</p></div>
+    <div class="ag-card"><div class="k">Sales</div><h3>For agent platforms</h3><p>If you sell an agent to enterprises, ship proofs of non-exfiltration as a feature. Customers can validate the cryptographic record against a trusted witness key and assess coverage. We work with platforms that want to embed the witness.</p></div>
   </div>
 
   <div class="ag-head"><h2 id="pilot">The Agent Evidence Pilot</h2><p>Four weeks, fixed scope, fixed price. For one team and one fleet of agents.</p></div>
   <div class="ag-grid">
     <div class="ag-card"><div class="k">Week 1</div><h3>Scope and wiring</h3><ul><li>Choose agents and runs: Claude Code, Codex, Cursor, CI review bots, your own</li><li>Define protected assets and the egress allowlist</li><li>Install the witness at your gateway, proxy or CI. Keys stay with you</li></ul></div>
-    <div class="ag-card"><div class="k">Weeks 2–3</div><h3>Live witnessing</h3><ul><li>A PNX proof for every witnessed run</li><li>Reach records: blocked and unexpected destinations, signed</li><li>Weekly review of exposures and gaps, if any</li></ul></div>
+    <div class="ag-card"><div class="k">Weeks 2–3</div><h3>Live witnessing</h3><ul><li>PNX proofs for supported witnessed runs</li><li>Reach records: blocked and unexpected destinations, signed</li><li>Weekly review of exposures and gaps, if any</li></ul></div>
     <div class="ag-card"><div class="k">Week 4</div><h3>Evidence pack</h3><ul><li>All proofs, verifiable offline</li><li>A report mapping the evidence to your controls (SOC 2, ISO/IEC 42001, DORA)</li><li>A walkthrough with your auditor or security reviewer</li><li>A plan for production</li></ul></div>
   </div>
 
@@ -152,12 +155,12 @@ tacet-pnx verify pnx.proof.json --asset ...</div></div>
     <b>Bytes the witness did not see.</b> Traffic that bypassed the witness, TLS it could not read and side channels are outside the proof. The proof is only as complete as the boundary that forces traffic through the witness, and it says which capture was used.<br>
     <b>Transformations it does not normalise.</b> Paraphrase, translation, summaries, base64, URL-encoding and UTF-16 are outside the proof. Raw bytes and JSON string values are covered.<br>
     <b>Very short assets.</b> Assets under 32 bytes cannot be covered. Assets that are short or only partly covered are reported as <code>undetectable</code> or <code>absent-partial</code> and are never counted as clean.<br>
-    <b>A single witness is one statement.</b> Countersigning by several independent witnesses (Countersign) removes that single point of trust.
+    <b>A single witness is one statement.</b> Countersigning by independent witnesses can reduce reliance on one witness; independence and coverage still matter.
   </div>
 
   <section class="ag-final">
     <h2>Your auditor will ask. Have the proof ready.</h2>
-    <p>Tell us which agents you run and what must never leave. We reply within one business day with a pilot scope.</p>
+    <p>Tell us which agents you run and what must never leave. Contact us to discuss scope and availability.</p>
     <div class="ag-cta">
       <a class="cv-btn cv-btn-primary" href="mailto:info@croviatrust.com?subject=Agent%20Evidence%20Pilot">info@croviatrust.com</a>
       <a class="cv-btn" href="https://github.com/croviatrust/pnx-action">pnx-action on GitHub</a>
@@ -223,6 +226,6 @@ tacet-pnx verify pnx.proof.json --asset ...</div></div>
   document.querySelectorAll("[data-case]").forEach(b => b.addEventListener("click", () => show(b.dataset.case)));
 })();
 </script>
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261231a" defer></script>
 </body>
 </html>

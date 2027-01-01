@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://croviatrust.com/og-tacet.png?v=20260919">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap" rel="stylesheet">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TACET Specification — verifiable silence proofs, with the PNX profile", "alternativeHeadline": "TACET 0.1-draft · crovia.pnx.v1 draft 0.4", "url": "https://croviatrust.com/registry/tacet/spec/", "author": {"@type": "Organization", "name": "Crovia Trust", "url": "https://croviatrust.com"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "inLanguage": "en", "isBasedOn": "https://datatracker.ietf.org/doc/draft-crovia-tacet/", "encodingFormat": "text/html", "identifier": ["sha256:7e36d4231084b235bf817f93129d83346406311fdf9f347ebf1f2ef135603d80", "sha256:89340b05334f681e74f312159342b1ec8d002af845dfe645bc41518cf86ff20b"], "dateModified": "2026-09-28", "about": [{"@type": "DefinedTerm", "name": "TACET", "description": "Verifiable silence proofs: offline-checkable evidence that a key stayed absent from a sparse Merkle transparency map across a contiguous range of anchored epochs."}, {"@type": "DefinedTerm", "name": "PNX", "description": "Proof of Non-Exfiltration: a TACET profile proving that none of a set of protected assets appeared in an AI agent's egress during a run."}]}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "crovia-tacet", "version": "0.5.1", "codeRepository": "https://github.com/croviatrust/countersign", "programmingLanguage": "Python", "license": "https://www.apache.org/licenses/LICENSE-2.0", "url": "https://pypi.org/project/crovia-tacet/", "author": {"@type": "Organization", "name": "Crovia Trust", "url": "https://croviatrust.com"}}]</script>
 <style>
@@ -98,7 +99,7 @@
   @media print{.cv-topbar,.sp-toc,.cv-foot{display:none}article.sp-doc{border:0;padding:0}}
 </style>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -108,6 +109,7 @@
   </div>
 </nav>
 <main class="sp-wrap">
+<aside class="cv-context-note " aria-label="Specification and releases"><strong>Specification and releases</strong><p>The normative text and vectors below are preserved. The reference version shown here is a documentation snapshot; see <a href="https://pypi.org/project/crovia-tacet/">published package history</a> for subsequent releases.</p></aside>
   <section class="sp-hero">
     <div class="sp-eyebrow">Specification · TACET 0.1-draft · PNX crovia.pnx.v1 · CC0</div>
     <h1>TACET: <em>verifiable silence</em>, and the PNX profile</h1>
@@ -169,7 +171,7 @@ auditability debt with a defined, reproducible unit.</p>
    the log and of committed surface snapshots. It carries no verdict field.</li>
 </ol>
 <h2 id="tacet-3-terminology">3. Terminology</h2>
-<table>
+<div class="cv-table-scroll" role="region" tabindex="0" aria-label="Specification table 1, scroll horizontally if needed"><table>
 <thead>
 <tr>
 <th>Term</th>
@@ -218,7 +220,7 @@ auditability debt with a defined, reproducible unit.</p>
 <td>The party running the map and issuing epoch sheets (initially Crovia Trust).</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Requirement words (MUST, SHOULD, MAY) are used as in RFC 2119.</p>
 <h2 id="tacet-4-canonical-encoding">4. Canonical encoding</h2>
 <h3 id="tacet-41-target-identifiers">4.1 Target identifiers</h3>
@@ -238,7 +240,7 @@ integers within ±(2⁵³−1), no insignificant whitespace). Hashes of objects 
 <h3 id="tacet-43-domain-separation">4.3 Domain separation</h3>
 <p>Every signature and every hash of a TACET structure is domain-separated by a
 fixed ASCII prefix followed by a single <code>0x0A</code>:</p>
-<table>
+<div class="cv-table-scroll" role="region" tabindex="0" aria-label="Specification table 2, scroll horizontally if needed"><table>
 <thead>
 <tr>
 <th>Purpose</th>
@@ -271,7 +273,7 @@ fixed ASCII prefix followed by a single <code>0x0A</code>:</p>
 <td><code>TACET-SNAPSHOT-v1\n</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="tacet-5-the-verifiable-map">5. The verifiable map</h2>
 <h3 id="tacet-51-structure">5.1 Structure</h3>
 <p>The map is a <strong>sparse Merkle tree of depth 256</strong>. A key's slot is the leaf
@@ -442,7 +444,7 @@ intermediate summary.</p>
 <p>The proof MUST include every sheet in <code>[from_epoch, to_epoch]</code>; sheets chain
 via <code>prev_sheet_hash</code>, so a gap is detectable.</p>
 <h3 id="tacet-83-strength-levels">8.3 Strength levels</h3>
-<table>
+<div class="cv-table-scroll" role="region" tabindex="0" aria-label="Specification table 3, scroll horizontally if needed"><table>
 <thead>
 <tr>
 <th>Level</th>
@@ -471,7 +473,7 @@ via <code>prev_sheet_hash</code>, so a gap is detectable.</p>
 <td>+ witnesses</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>A level-1 proof states only that nobody put a disclosure <em>in this map</em>. It
 MUST be displayed as "map silence", never as evidence about the world. Level 2
 is the minimum for any public statement about a target's disclosure.</p>
@@ -571,7 +573,7 @@ that of Crovia Countersign; TACET specifies only the signed bytes.</p>
 <h2 id="tacet-10-seal-wrapping-portable-proof">10. Seal wrapping (portable proof)</h2>
 <p>A silence proof is delivered as a <code>crovia.seal.v1</code> object, unmodified from
 <code>draft-crovia-seal-01</code>:</p>
-<table>
+<div class="cv-table-scroll" role="region" tabindex="0" aria-label="Specification table 4, scroll horizontally if needed"><table>
 <thead>
 <tr>
 <th>Seal field</th>
@@ -624,7 +626,7 @@ that of Crovia Countersign; TACET specifies only the signed bytes.</p>
 <td><code>{"tacet": {"strength": 2, "silence_days": 86.96, "last_negative_snapshot_at": …}}</code> — a human-readable summary; non-normative</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The proof file is <code>{"seal": &lt;seal&gt;, "query": &lt;query&gt;, "proof": &lt;silence proof&gt;}</code>.
 Verification: <code>verify_seal(seal)</code> per the Seal specification; then check
 <code>seal.subject.input_hash == H(CSC-1(query))</code> and <code>output_hash ==
@@ -717,7 +719,7 @@ disclose training data during a Bitcoin-bounded window). PNX applies the same
 construction — salted fingerprints, a sparse Merkle map, signed sheets, drand
 opening and Bitcoin closing — to the outbound traffic of an agent.</p>
 <h2 id="pnx-2-roles">2. Roles</h2>
-<table>
+<div class="cv-table-scroll" role="region" tabindex="0" aria-label="Specification table 5, scroll horizontally if needed"><table>
 <thead>
 <tr>
 <th>Role</th>
@@ -747,7 +749,7 @@ opening and Bitcoin closing — to the outbound traffic of an agent.</p>
 <td>drand round before, Bitcoin block after</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Only the run sheet and the proof ever leave the perimeter. Neither contains
 traffic bytes or asset bytes.</p>
 <h2 id="pnx-3-fingerprinting">3. Fingerprinting</h2>
@@ -973,7 +975,7 @@ and <code>conformance/run_conformance_js.cjs</code> (the browser verifier
 the vectors are hex; every pseudo-random input is <code>SHA-256("tacet-pnx-fixture:"
 ‖ label ‖ ":" ‖ i)</code> for <code>i = 0, 1, …</code>, concatenated and truncated, so a runner in
 any language can rebuild the inputs from the labels.</p>
-<table>
+<div class="cv-table-scroll" role="region" tabindex="0" aria-label="Specification table 6, scroll horizontally if needed"><table>
 <thead>
 <tr>
 <th>Vector</th>
@@ -1002,7 +1004,7 @@ any language can rebuild the inputs from the labels.</p>
 <td>The reach record of §4a: a policy document with an exact, a wildcard and a port-less rule and its hash; a connection log of seven attempts; the signed sheet an enforcing witness derives from it (three destinations, one blocked); the same log under <code>observe</code> mode (verdict <code>outside-policy</code> once the document is supplied, <code>unchecked</code> without it); the same record under <code>salted</code> disclosure with the host hashes; the sheet without a policy (<code>unpoliced</code>). Invalid cases that MUST fail with the stated reason: unsorted destinations, duplicate destination, wrong summary, unknown capture, unknown outcome, <code>blocked</code> under <code>none</code>, <code>host</code> under <code>salted</code>, policy hash that does not match the supplied document, a <code>blocked</code> destination the document allows, a tampered record under an unchanged signature. A draft 0.3 verifier accepts every valid sheet of this vector.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Run both suites from the repository root:</p>
 <pre><code>python3 tacet/conformance/run_conformance.py
 node tacet/conformance/run_conformance_js.cjs
@@ -1013,10 +1015,10 @@ node tacet/conformance/run_conformance_js.cjs
 
   <div class="sp-head"><h2 id="vectors">Test vectors</h2><div class="meta">normative · <a href="/registry/tacet/spec/vectors/v1/manifest.json">manifest.json</a> with the SHA-256 of every file · byte-identical to the repository</div></div>
   <p class="sp-lead" style="margin-bottom:18px">A conformant verifier MUST accept every valid proof below with the stated strength level, MUST reproduce the map roots and sheet hashes, and MUST reject each case in the <code>invalid</code> files with the stated reason. The live OpenTimestamps vectors let a verifier prove it matches a Bitcoin block header without running a node. Regenerate with <code>tacet/conformance/generate_vectors.py</code>; the output is deterministic.</p>
-  <table class="sp-files">
+  <div class="cv-table-scroll" role="region" tabindex="0" aria-label="Specification table 7, scroll horizontally if needed"><table class="sp-files">
     <thead><tr><th>vector</th><th>what it exercises</th><th>bytes · sha256</th></tr></thead>
     <tbody><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/invalid_001.json">invalid_001.json</a></td><td class="d"><strong>MUST fail</strong> · MUST fail: tampered root, tampered delta, missing sheet, overstated silence, key/target mismatch, insufficient witnesses</td><td class="t">289,917 B · <span title="sha256">34f102038d09…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/map_001_primitives.json">map_001_primitives.json</a></td><td class="d">sparse Merkle map: empty leaf, empty root, inclusion and non-inclusion paths</td><td class="t">4,329 B · <span title="sha256">72c3e3d1e3ba…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/ots_001_live_anchors.json">ots_001_live_anchors.json</a></td><td class="d">live OpenTimestamps proofs: merkle root matched to the Bitcoin block header (SPEC §8.6)</td><td class="t">14,658 B · <span title="sha256">85c4a85958fb…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/pnx_001_fingerprints.json">pnx_001_fingerprints.json</a></td><td class="d">PNX: salted k-gram hashes, winnowing, detection classes, json-strings-v1, the 47-byte guarantee at every offset (PNX §3)</td><td class="t">9,277 B · <span title="sha256">19092bcbdfa6…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/pnx_002_proofs.json">pnx_002_proofs.json</a></td><td class="d">PNX: a witnessed run, its signed sheet, a clean proof and an exposure proof with the asset bytes; hash-only mode warns (PNX §4–6)</td><td class="t">76,311 B · <span title="sha256">cf828477037c…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/pnx_003_invalid.json">pnx_003_invalid.json</a></td><td class="d"><strong>MUST fail</strong> · PNX: tampered sheet, forged verdicts, foreign root, relabelled inclusion, wrong or missing assets, substituted fingerprints, unknown layer, bad params, wrong profile</td><td class="t">444,317 B · <span title="sha256">9fe265facd8d…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/pnx_004_sealed.json">pnx_004_sealed.json</a></td><td class="d">PNX: proofs delivered inside an unmodified crovia.seal.v1, and four sealed faults a verifier that stops at the Seal would accept</td><td class="t">225,369 B · <span title="sha256">441009a6bf85…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/pnx_005_reach.json">pnx_005_reach.json</a></td><td class="d">PNX: the reach record — policy document and hash, a connection log, the sheets an enforcing / observing / salted / unpoliced witness derives, host hashes, and ten faults that MUST fail (PNX §4a, §6 step 1b)</td><td class="t">57,861 B · <span title="sha256">bcc8e87ea5ea…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/sheets_001_chain.json">sheets_001_chain.json</a></td><td class="d">epoch sheets chained by prev_sheet_hash, drand round below, Bitcoin anchor above</td><td class="t">20,269 B · <span title="sha256">be048cfd6952…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/silence_001_level1.json">silence_001_level1.json</a></td><td class="d">silence proof, strength level 1 (sheets only)</td><td class="t">23,455 B · <span title="sha256">abce91189a6f…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/silence_002_level2.json">silence_002_level2.json</a></td><td class="d">silence proof, strength level 2 (sheets + witnesses)</td><td class="t">37,365 B · <span title="sha256">904866e55c19…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/silence_003_level3.json">silence_003_level3.json</a></td><td class="d">silence proof, strength level 3 (sheets + witnesses + negative snapshots)</td><td class="t">51,067 B · <span title="sha256">dc12f566e75d…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/silence_004_before_disclosure.json">silence_004_before_disclosure.json</a></td><td class="d">silence that ends at a disclosure: paths after the disclosure epoch MUST fail</td><td class="t">13,757 B · <span title="sha256">ea6a2d933357…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/snapshots_001_negative.json">snapshots_001_negative.json</a></td><td class="d">negative surface snapshots and the per-epoch snapshot hash they bind to</td><td class="t">12,781 B · <span title="sha256">140c2d10f3fb…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/wrapped_001_level3.json">wrapped_001_level3.json</a></td><td class="d">level-3 proof wrapped in an unmodified crovia.seal.v1 with its query</td><td class="t">52,702 B · <span title="sha256">b3df92613ee8…</span></td></tr><tr><td class="f"><a href="/registry/tacet/spec/vectors/v1/wrapped_002_invalid.json">wrapped_002_invalid.json</a></td><td class="d"><strong>MUST fail</strong> · MUST fail: the same six faults, delivered inside a Seal</td><td class="t">301,149 B · <span title="sha256">552343a176c7…</span></td></tr></tbody>
-  </table>
+  </table></div>
   <div class="sp-grid" style="margin-top:22px">
     <div class="sp-card"><div class="k">Run the suite</div><h3>Python and JavaScript</h3><pre>git clone https://github.com/croviatrust/countersign && cd countersign
 pip install crovia-seal -e tacet/reference/python
@@ -1031,7 +1033,7 @@ node tacet/conformance/run_conformance_js.cjs</pre></div>
     <div class="sp-card"><div class="k">Reference implementation</div><h3>crovia-tacet 0.5.1</h3><p>Python, Apache-2.0: sparse Merkle map, epoch sheets, silence proofs at three strength levels, PNX egress fingerprinting and run sheets, OpenTimestamps verification without a node. <a href="https://github.com/croviatrust/countersign/tree/main/tacet" rel="noopener">countersign/tacet ↗</a> · <a href="https://pypi.org/project/crovia-tacet/" rel="noopener">PyPI</a></p><pre>pip install crovia-tacet            # verifier + primitives, Python ≥ 3.10
 pip install crovia-tacet-operator   # run an observatory of your own</pre></div>
     <div class="sp-card"><div class="k">Built on</div><h3>Crovia Seal</h3><p>Every TACET proof travels as an unmodified <code>crovia.seal.v1</code>. The Seal text, its Internet-Draft and its vectors: <a href="/registry/seal/spec/">/registry/seal/spec/</a>. Anchors: <a href="https://opentimestamps.org" rel="noopener">OpenTimestamps</a> above, <a href="https://drand.love" rel="noopener">drand</a> below.</p></div>
-    <div class="sp-card"><div class="k">Companions</div><h3>Observatory, report, API</h3><p><a href="/registry/tacet/">TACET live</a> · <a href="/report/">Weekly Silence Report</a> · <a href="/m/">Model records</a> · <a href="/registry/api/">Data &amp; API</a> · <a href="/registry/seal/threat-model/">Seal threat model</a> · <a href="/llms.txt">llms.txt</a></p></div>
+    <div class="sp-card"><div class="k">Companions</div><h3>Observatory, report, API</h3><p><a href="/registry/tacet/">TACET published log</a> · <a href="https://croviatrust.com/report/">Weekly Silence Report</a> · <a href="https://croviatrust.com/m/">Model records</a> · <a href="/registry/api/">Data &amp; API</a> · <a href="/registry/seal/threat-model/">Seal threat model</a> · <a href="/llms.txt">llms.txt</a></p></div>
   </div>
   <p class="sp-end">Specification text dedicated to the public domain under CC0 1.0. Built from SPEC.md <span class="mono">sha256:7e36d4231084b235bf817f93129d83346406311fdf9f347ebf1f2ef135603d80</span> and PNX.md <span class="mono">sha256:89340b05334f681e74f312159342b1ec8d002af845dfe645bc41518cf86ff20b</span>. Corrections: <a href="https://github.com/croviatrust/countersign/issues" rel="noopener">open an issue</a> or write to <a href="mailto:info@croviatrust.com">info@croviatrust.com</a>.</p>
 </main>
@@ -1042,14 +1044,14 @@ pip install crovia-tacet-operator   # run an observatory of your own</pre></div>
       <a href="/registry/lacuna/">LACUNA</a>
       <a href="/registry/seal/">Seal</a>
       <a href="/registry/seal/verify/">Verify</a>
-      <a href="/m/">Model records</a>
+      <a href="https://croviatrust.com/m/">Model records</a>
       <a href="/registry/api/">Data &amp; API</a>
       <a href="mailto:info@croviatrust.com">Contact</a>
     </div>
     <div class="cv-foot-meta">&copy; 2026 Crovia Trust · observation facts only · all observation data CC-BY-4.0</div>
   </div>
 </footer>
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261231a" defer></script>
 <script>
 (function(){
   var d=document.querySelector('.sp-toc details'); if(d&&window.matchMedia('(max-width:900px)').matches)d.removeAttribute('open');

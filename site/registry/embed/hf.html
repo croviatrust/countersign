@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <title>Crovia on Hugging Face — Silence overlay</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Inject Crovia Silence Index on any Hugging Face model page. One click. Live ledger data. No extension store.">
+<meta name="description" content="View the selected Hugging Face model's available archive record and observation dates; no continuous monitoring claim.">
 <link rel="icon" type="image/png" href="https://croviatrust.com/logo.png">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   .hf-pill{display:inline-flex;padding:6px 14px;border:1px solid rgba(30,197,255,.35);background:rgba(30,197,255,.08);color:var(--accent);font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;border-radius:999px;margin-bottom:20px}
@@ -24,7 +25,7 @@
   .hf-demo iframe{border:0;border-radius:8px;width:100%;max-width:420px;height:220px}
 </style>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
@@ -38,21 +39,21 @@
 <main class="cv-main">
 
   <section class="hf-hero">
-    <span class="hf-pill">viral · zero install · live ledger</span>
+    <span class="hf-pill">bookmarklet · archive-based view</span>
     <h1>Crovia on<br><em>Hugging Face</em>.</h1>
-    <p class="cv-lede">Every model card is a claim. Crovia shows how long that claim has gone <strong>without verifiable disclosure</strong> — pulled from 270k+ signed ledger envelopes. Drag one bookmark. Done.</p>
+    <p class="cv-lede">Crovia displays recorded observation windows <strong>without verifiable disclosure</strong> when the selected model has an available archive record.</p>
   </section>
 
   <div class="hf-steps">
     <div class="hf-step">
       <div><h3>Drag this to your bookmarks bar</h3>
-      <p>On any <code>huggingface.co/*</code> model page, click the bookmark. A live Silence Index panel appears in the corner.</p>
+      <p>On any <code>huggingface.co/*</code> model page, click the bookmark. An archive-based Silence Index panel appears in the corner.</p>
       <a class="hf-bookmark" id="bookmarklet" href="#">Crovia · HF Silence</a>
       <p style="font-size:11px;color:var(--text-faint);margin-top:8px">Or right-click → Bookmark link</p></div>
     </div>
     <div class="hf-step">
       <div><h3>Open a model page</h3>
-      <p>Try <a href="https://huggingface.co/meta-llama/Llama-3.1-8B" style="color:var(--accent)" target="_blank" rel="noopener">meta-llama/Llama-3.1-8B</a>, click the bookmark, watch the silence counter load from Crovia's live index.</p></div>
+      <p>Try <a href="https://huggingface.co/meta-llama/Llama-3.1-8B" style="color:var(--accent)" target="_blank" rel="noopener">meta-llama/Llama-3.1-8B</a>, click the bookmark, inspect the archived record and its dates.</p></div>
     </div>
     <div class="hf-step">
       <div><h3>Embed on your site instead</h3>
@@ -86,7 +87,7 @@
   </div>
 </footer>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g"></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261231a"></script>
 <script>
 (function(){
   var js = "(function(){if(document.getElementById('cv-hf-overlay'))return;var m=location.pathname.match(/^\\/([^/]+\\/[^/]+)/);if(!m)return;var t=decodeURIComponent(m[1]);var d=document.createElement('div');d.id='cv-hf-overlay';d.style.cssText='position:fixed;bottom:20px;right:20px;z-index:99999;width:420px;max-width:calc(100vw - 24px);box-shadow:0 20px 60px rgba(0,0,0,.6);border-radius:12px;overflow:hidden';d.innerHTML='<iframe src=\"https://croviatrust.com/registry/embed/silence.html?target='+encodeURIComponent(t)+'\" width=\"420\" height=\"220\" style=\"border:0;display:block\" title=\"Crovia Silence Index\"></iframe><button onclick=\"this.parentElement.remove()\" style=\"position:absolute;top:6px;right:8px;background:rgba(0,0,0,.7);border:0;color:#fff;width:24px;height:24px;border-radius:6px;cursor:pointer;font-size:14px\">×</button>';document.body.appendChild(d);})();";

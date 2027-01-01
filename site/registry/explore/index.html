@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://croviatrust.com/assets/crovia.css?v=20260919c">
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 <style>
 :root{
   --bg:#050a12;--surface:#0c1524;--surface-2:#111e33;--surface-3:#162640;
@@ -206,7 +207,7 @@ input,select{font:inherit;color:inherit}
 .explain-body .step{display:inline-block;padding:1px 7px;background:var(--accent-soft);color:var(--accent);border-radius:4px;font:600 10px var(--mono);letter-spacing:.04em;margin-right:5px}
 </style>
 </head>
-<body>
+<body class="cv-proof-first cv-phase-two">
 
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
@@ -231,7 +232,7 @@ input,select{font:inherit;color:inherit}
   <!-- ============ FILTER RAIL ============ -->
   <aside class="rail">
     <h2>Filter</h2>
-    <div class="rail-sub">Query the entire signed evidence layer. All filters reflected in URL.</div>
+    <div class="rail-sub">Search the retrieved evidence feed. Filters are reflected in the URL.</div>
 
     <div class="rail-section">
       <div class="rail-label">Stream <span class="count" id="cnt-stream">—</span></div>
@@ -281,7 +282,7 @@ input,select{font:inherit;color:inherit}
     <div class="page-head">
       <div>
         <h1>Evidence <span class="accent">Explorer</span></h1>
-        <div class="page-head-sub">Query · filter · correlate. One tool, every signed evidence stream.</div>
+        <div class="page-head-sub">Query, filter and correlate the available records. A correlation is not proof of cause.</div>
       </div>
       <div class="perma-row" style="max-width:520px;flex:1">
         <span class="perma-url" id="perma-url">/registry/explore/</span>
@@ -304,7 +305,7 @@ input,select{font:inherit;color:inherit}
       </div>
       <div style="font-size:11px">
         Source: <a href="/registry/data/observatory/feed.json" target="_blank">feed.json</a>
-        · refreshed every 5 min · <span id="updated-meta">—</span>
+        · source publication cadence does not establish freshness · <span id="updated-meta">—</span>
       </div>
     </div>
 
@@ -1331,6 +1332,6 @@ async function boot(){
 
 boot();
 </script>
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261231a" defer></script>
 </body>
 </html>

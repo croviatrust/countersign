@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crovia Registry — everything observed, signed and anchored</title>
-<meta name="description" content="The public Crovia Registry: the live TACET log of AI training-data disclosure, LACUNA candidates, the Crovia Seal standard, the 2026 AXIOM archive, compliance and provenance views, and every public data file. All observation data CC-BY-4.0.">
+<title>Crovia Registry — find the evidence behind each claim</title>
+<meta name="description" content="Crovia Registry: public TACET observations, LACUNA candidates, Crovia Seal verification, the 2026 archive and source data. Inspect record freshness and anchor status separately.">
 <link rel="canonical" href="https://croviatrust.com/registry/">
 <link rel="icon" type="image/png" href="https://croviatrust.com/logo.png">
 <meta property="og:title" content="Crovia Registry">
-<meta property="og:description" content="Live TACET log, LACUNA candidates, Seal standard, 2026 archive, open data. Everything Crovia observed, signed and anchored.">
+<meta property="og:description" content="TACET observations, LACUNA candidates, Seal verification and the 2026 archive. Find the evidence behind each claim; inspect anchor status and freshness separately.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://croviatrust.com/registry/">
 <meta property="og:image" content="https://croviatrust.com/og-card.png?v=20260919">
@@ -53,9 +53,10 @@
   .rg-end{margin:26px 0 72px}
   @media (max-width:640px){.rg-files td.d{display:none}.rg-files th:nth-child(2){display:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Crovia Registry — live TACET data, LACUNA, Seal, model records, public files", "url": "https://croviatrust.com/registry/", "publisher": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "about": {"@id": "https://croviatrust.com/registry/data/tacet/#dataset"}, "hasPart": [{"@type": "WebPage", "url": "https://croviatrust.com/registry/tacet/", "name": "TACET"}, {"@type": "WebPage", "url": "https://croviatrust.com/registry/lacuna/", "name": "LACUNA"}, {"@type": "WebPage", "url": "https://croviatrust.com/registry/seal/", "name": "Crovia Seal"}, {"@type": "WebPage", "url": "https://croviatrust.com/m/", "name": "Model records"}, {"@type": "WebPage", "url": "https://croviatrust.com/report/", "name": "Silence Report"}, {"@type": "WebPage", "url": "https://croviatrust.com/registry/api/", "name": "Data & API"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Crovia Registry — published TACET data, LACUNA, Seal, model records, public files", "url": "https://croviatrust.com/registry/", "publisher": {"@type": "Organization", "@id": "https://croviatrust.com/#organization", "name": "Crovia Trust", "url": "https://croviatrust.com/"}, "about": {"@id": "https://croviatrust.com/registry/data/tacet/#dataset"}, "hasPart": [{"@type": "WebPage", "url": "https://croviatrust.com/registry/tacet/", "name": "TACET"}, {"@type": "WebPage", "url": "https://croviatrust.com/registry/lacuna/", "name": "LACUNA"}, {"@type": "WebPage", "url": "https://croviatrust.com/registry/seal/", "name": "Crovia Seal"}, {"@type": "WebPage", "url": "https://croviatrust.com/m/", "name": "Model records"}, {"@type": "WebPage", "url": "https://croviatrust.com/report/", "name": "Silence Report"}, {"@type": "WebPage", "url": "https://croviatrust.com/registry/api/", "name": "Data & API"}]}</script>
+<link rel="stylesheet" href="https://croviatrust.com/assets/crovia-proof-first.css?v=20261230c">
 </head>
-<body>
+<body class="cv-proof-first">
 <nav class="cv-topbar">
   <div class="cv-topbar-inner">
     <a href="https://croviatrust.com/" class="cv-brand-link"><img src="https://croviatrust.com/logo.png" alt="" class="cv-brand-mark"><span class="cv-brand-name">CROVIA</span></a>
@@ -68,24 +69,25 @@
 <main class="rg-wrap">
   <section class="rg-hero">
     <div class="rg-eyebrow">The Crovia Registry · public · CC-BY-4.0</div>
-    <h1>Everything observed, <em>signed and anchored.</em></h1>
-    <p class="rg-lead">One place for every public object Crovia produces: the live <a href="/registry/tacet/">TACET</a> log, the <a href="/registry/lacuna/">LACUNA</a> candidates it yields, the <a href="/registry/seal/">Crovia Seal</a> standard that wraps every proof, the read-only 2026 archive, and the raw files behind every number on this site.</p>
+    <h1>Find the evidence <em>behind each claim.</em></h1>
+    <p class="rg-lead">One place for every public object Crovia produces: the public <a href="/registry/tacet/">TACET</a> log, the <a href="/registry/lacuna/">LACUNA</a> candidates it yields, the <a href="/registry/seal/">Crovia Seal</a> standard that wraps every proof, the 2026 archive, and the raw files behind every number on this site.</p>
+    <div class="cv-evidence-panel cv-evidence-inline"><div class="cv-evidence-top"><h2>Observation status</h2><span class="cv-health-chip" id="registry-health" data-state="unknown" role="status">Checking data</span></div><p id="registry-detail">Freshness has not been evaluated.</p><p id="registry-archive" role="status">Archive summary: checking…</p><a href="/registry/data/tacet/latest.json">Source JSON ↗</a> · <a href="/proof.html">Archive verifier ↗</a></div>
     <div class="rg-strip">
       <div class="rg-stat"><a href="/registry/tacet/"><div class="n" id="s-epochs">—</div><div class="l">TACET epochs</div><div class="s" id="s-epochs-sub">—</div></a></div>
-      <div class="rg-stat"><a href="/registry/tacet/#latest"><div class="n" id="s-models">—</div><div class="l">models in the map</div><div class="s">since 2026-09-19</div></a></div>
+      <div class="rg-stat"><a href="/registry/tacet/#latest"><div class="n" id="s-models">—</div><div class="l">targets in published summary</div><div class="s" id="s-models-sub">Summary date unavailable</div></a></div>
       <div class="rg-stat"><a href="/registry/lacuna/"><div class="n" id="s-neg">—</div><div class="l">signed observations of absence</div><div class="s">TACET snapshots</div></a></div>
-      <div class="rg-stat"><a href="/registry/explore/"><div class="n" id="s-env">—</div><div class="l">archive observations</div><div class="s">AXIOM ledger · Jan–Jun 2026</div></a></div>
+      <div class="rg-stat"><a href="/registry/explore/"><div class="n" id="s-env">—</div><div class="l">archive envelopes</div><div class="s">AXIOM ledger · silence figures Jan–Jun 2026</div></a></div>
       <div class="rg-stat"><a href="/registry/data/substrate/ots_anchors.json"><div class="n" id="s-btc">—</div><div class="l">Bitcoin-confirmed roots</div><div class="s">distinct · OpenTimestamps</div></a></div>
     </div>
   </section>
 
-  <div class="rg-head"><h2>Live</h2><span class="meta">updated every hour</span></div>
+  <div class="rg-head"><h2>Observation records</h2><span class="meta">Hourly schedule · actual freshness shown above</span></div>
   <div class="rg-grid">
-    <a class="rg-card" href="/registry/tacet/"><div class="k">TACET <span class="st live">● live</span></div><h3>The verifiable-silence log</h3><p>Hourly epochs opened by drand, closed by Bitcoin. Every model card fetched, every predicate verdict signed, every hour committed to one sparse Merkle map.</p><div class="sub"><span>latest epoch</span><span>snapshots</span><span>proofs</span><span>verify offline</span></div></a>
-    <a class="rg-card" href="/registry/lacuna/"><div class="k">LACUNA <span class="st live">● live</span></div><h3>Loss-of-auditability candidates</h3><p>Models whose cards have stayed silent, ranked by anchored hours of silence. A signed certificate is a TACET level-2 proof for a named window.</p><div class="sub"><span>candidates</span><span>featured proof</span><span>request certificate</span></div></a>
-    <a class="rg-card" href="/m/"><div class="k">Model records <span class="st live">● live</span></div><h3>One page per observed model</h3><p>What the Hugging Face card said about training data at every signed check, how many checks are confirmed in Bitcoin, and how to verify it. Live watch list plus the 2026 archive. No grades.</p><div class="sub"><span>all models</span><span>badge</span><span>model_records.json</span></div></a>
-    <a class="rg-card" href="/report/"><div class="k">Silence Report <span class="st live">● weekly</span></div><h3>What Crovia saw this week, and what it verifiably did not</h3><p>Models observed hour by hour, epochs anchored in Bitcoin, the longest verifiable silences with their proofs. One card, one page, one RSS item per week; every number links to a signed file.</p><div class="sub"><span>/report/</span><span>report.json</span><span>RSS</span></div></a>
-    <a class="rg-card" href="/registry/embed/silence.html"><div class="k">Silence Index <span class="st live">● live</span></div><h3>One number per model</h3><p>Observation-bounded days of silence. Embed it on any page with one iframe; it reads the public file directly.</p><div class="sub"><span>embed</span><span>silence_index.json</span></div></a>
+    <a class="rg-card" href="/registry/tacet/"><div class="k">TACET <span class="st">PUBLIC RECORD</span></div><h3>The verifiable-silence log</h3><p>Inspect published epochs, signed observations and predicate outcomes; check the confirmed or pending Bitcoin anchor status separately.</p><div class="sub"><span>latest epoch</span><span>snapshots</span><span>proofs</span><span>verify offline</span></div></a>
+    <a class="rg-card" href="/registry/lacuna/"><div class="k">LACUNA <span class="st">PUBLIC RECORD</span></div><h3>Loss-of-auditability candidates</h3><p>Models whose cards have stayed silent, ranked by anchored hours of silence. A signed certificate is a TACET level-2 proof for a named window.</p><div class="sub"><span>candidates</span><span>featured proof</span><span>request certificate</span></div></a>
+    <a class="rg-card" href="https://croviatrust.com/m/"><div class="k">Model records <span class="st">PUBLIC RECORD</span></div><h3>Published per-model records</h3><p>Browse dated observations from TACET and the 2026 archive. A regenerated model index does not establish a new observation. Check the observation timestamps and anchor status. No grades.</p><div class="sub"><span>model directory ↗</span><span>badge</span><span>model_records.json</span></div></a>
+    <a class="rg-card" href="https://croviatrust.com/report/"><div class="k">Silence Report <span class="st">PUBLISHED REPORT</span></div><h3>Latest published weekly report</h3><p>Read the report for its stated week, coverage and anchor counts. Publication can be delayed; the latest report is not evidence that observations continued. Check actual observation freshness above.</p><div class="sub"><span>report ↗</span><span>report.json</span></div></a>
+    <a class="rg-card" href="/registry/embed/silence.html"><div class="k">Silence Index <span class="st">PUBLIC RECORD</span></div><h3>One number per model</h3><p>Observation-bounded days of silence. Embed it on any page with one iframe; it reads the public file directly.</p><div class="sub"><span>embed</span><span>silence_index.json</span></div></a>
   </div>
 
   <div class="rg-head"><h2>The standard</h2><span class="meta">crovia.seal.v1 · IETF Internet-Draft</span></div>
@@ -95,7 +97,7 @@
     <a class="rg-card" href="/registry/seal/verify/"><div class="k">Verifier</div><h3>Verify a Seal in your browser</h3><p>Paste any Seal. Canonicalization, hash chain and signature are checked locally — zero network calls.</p><div class="sub"><span>verify</span><span>transparency log</span></div></a>
   </div>
 
-  <div class="rg-head"><h2>The 2026 archive</h2><span class="meta">AXIOM ledger · observation paused 2026-06-01 · read-only</span></div>
+  <div class="rg-head"><h2>The 2026 archive</h2><span class="meta">AXIOM ledger · silence figures pause 2026-06-01</span></div>
   <div class="rg-grid">
     <a class="rg-card" href="/registry/explore/"><div class="k">Explore</div><h3>Evidence Explorer</h3><p>Browse the signed observations of the first-generation collectors, per model and per source, with the lineage graph.</p><div class="sub"><span>observations</span><span>graph</span></div></a>
     <a class="rg-card" href="/registry/verify/"><div class="k">Verify</div><h3>Provenance passport</h3><p>Per-model view of what was disclosed, when, and how the archive observed it. Includes the passport export.</p><div class="sub"><span>passport</span></div></a>
@@ -116,7 +118,7 @@
       <tr><td class="f"><a href="/registry/data/substrate/">substrate/</a></td><td class="d">AXIOM ledger: latest seal, anchors, collectors, recent envelopes. Browsable.</td><td class="t">public</td></tr>
       <tr><td class="f"><a href="/registry/data/seal/transparency_log.json">seal/transparency_log.json</a></td><td class="d">Seals issued by seal.croviatrust.com, Merkle-logged.</td><td class="t">public</td></tr>
       <tr><td class="f"><a href="/registry/data/global_ranking.json">global_ranking.json</a></td><td class="d">2026 archive: model-card checklist coverage (20 items) per model and organisation. Counts of what is present and absent, not grades.</td><td class="t">public</td></tr>
-      <tr><td class="f"><a href="/report/report.json">/report/report.json</a> · <a href="/feed.xml">/feed.xml</a></td><td class="d">Weekly Silence Report: models observed, epochs anchored, longest verifiable silences. JSON and RSS.</td><td class="t">public</td></tr>
+      <tr><td class="f"><a href="https://croviatrust.com/report/report.json">/report/report.json</a> · <a href="https://croviatrust.com/feed.xml">/feed.xml</a></td><td class="d">Weekly Silence Report JSON and Crovia’s separate public RSS feed. Check each published timestamp and TACET observation freshness; a recent feed item is not proof of a current TACET observation.</td><td class="t">public</td></tr>
       <tr><td class="f">forensic_dossiers.json · forensic_report.json</td><td class="d">Court-ready dossiers and memorization probes. Engagement letter first.</td><td class="t pro">professional</td></tr>
     </tbody>
   </table>
@@ -138,17 +140,19 @@
   </div>
 </footer>
 
-<script src="https://croviatrust.com/assets/crovia-shell.js?v=20260919g" defer></script>
+<script src="https://croviatrust.com/assets/crovia-shell.js?v=20261231a"></script>
 <script>
 (function(){
   function $(id){return document.getElementById(id)}
-  function n(x){return (x==null||typeof x!=='number')?'—':x.toLocaleString('en-US')}
-  function j(p){return fetch(p,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  var H=window.CroviaHealth;
+  function n(x){return H.format(x)}
+  function j(p){return fetch(p,{cache:'no-store'}).then(H.read)}
   Promise.allSettled([j('/registry/data/tacet/latest.json'),j('/registry/data/tacet/targets.json'),j('/registry/data/_home_pulse.json')]).then(function(res){
     var L=res[0].status==='fulfilled'?res[0].value:null, T=res[1].status==='fulfilled'?res[1].value:null, PU=res[2].status==='fulfilled'?res[2].value:null;
-    if(L){ $('s-epochs').textContent=n(L.epochs); $('s-epochs-sub').textContent=n(L.anchored_epochs)+' confirmed in Bitcoin'; $('s-neg').textContent=n(L.negative_snapshots_total); }
-    if(T){ $('s-models').textContent=n(T.count); }
-    if(PU){ $('s-env').textContent=n(PU.ledger&&PU.ledger.n_envelopes_total); $('s-btc').textContent=n(PU.anchors&&PU.anchors.distinct_roots); }
+    var h=H.classify(L);H.paint('registry-health',h);H.text('registry-detail',h.reason+' Latest epoch: '+h.epoch+' · Last observation: '+h.observed+' · Summary generated: '+h.generated);
+    if(H.validLatest(L)){ $('s-epochs').textContent=n(L.epochs); $('s-epochs-sub').textContent=n(L.anchored_epochs)+' confirmed in Bitcoin'; $('s-neg').textContent=n(L.negative_snapshots_total); }else{['s-epochs','s-epochs-sub','s-neg'].forEach(function(id){H.text(id,'Unavailable');});}
+    H.text('s-models',n(T&&T.count));H.text('s-models-sub','Summary: '+H.iso(T&&T.generated_at));
+    if(H.pulseValid(PU)){ H.text('s-env',n(PU.ledger.n_envelopes_total));H.text('s-btc',n(PU.anchors.distinct_roots));H.text('registry-archive','Archive summary retrieved; verification is separate.'); }else{H.text('s-env','Unavailable');H.text('s-btc','Unavailable');H.text('registry-archive','Archive summary unavailable or invalid; missing data is not zero.');}
   });
 })();
 </script>
